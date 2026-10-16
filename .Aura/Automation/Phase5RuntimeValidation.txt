@@ -1,0 +1,48 @@
+PASS
+PASS: Level01_CursedForest: runtime counts verified — 1 player, 1 camera, 1 AudioListener, 1 GameSession, 1 WaveManager, 8 owned input actions, no duplicate ownership.
+PASS: Level01_CursedForest: WaveManager configuration verified (Waves: 3/4/5, spawnDelay: 1.5s, interWaveDelay: 6.0s, maxAlive: 5, 4 valid NavMesh spawn markers).
+PASS: Level01_CursedForest: R retry during active wave reloaded current scene, restored player 100 HP, cleared old enemies, restarted WaveManager from Wave 1/3, and preserved global clock at 541,70242164330557.
+PASS: Level01_CursedForest: runtime counts verified — 1 player, 1 camera, 1 AudioListener, 1 GameSession, 1 WaveManager, 8 owned input actions, no duplicate ownership.
+PASS: Level01_CursedForest Wave 1: spawned exactly 3 enemies with intervals [1,503s, 1,502s] (mean 1,502s, expected ~1.5s).
+PASS: Level01_CursedForest Wave 1: all 3 enemies use approved BasicEnemy config (75 HP, 3 m/s, 60m, 1.6m, 10 dmg, 1s), stand on valid arena NavMesh, and actively chase the player.
+PASS: Evidence .Aura/Automation/Phase5Screenshots/Level01_CursedForest_Wave1_Active.png (Day, 636,5 min, HUD 'WAVE 1/3 / ENEMIES: 3').
+PASS: Level01_CursedForest: wave enemy melee verified (10 damage/hit, cooldown 1,003s).
+PASS: Level01_CursedForest: Wave 2 did not begin while 1 enemy from Wave 1 remained alive over a 2.5s hold check.
+PASS: Level01_CursedForest: Wave 1 cleared (3/3 enemies defeated); HUD shows 'WAVE 2/3 / NEXT WAVE...'.
+PASS: Evidence .Aura/Automation/Phase5Screenshots/Level01_CursedForest_BetweenWaves_1_2.png (Day, 636,5 min, HUD 'WAVE 2/3 / NEXT WAVE...').
+PASS: Level01_CursedForest: T independence verified — clock rate 4,250 -> 34,000 game-min/s (8x), while walk (4,50/4,50 m/s), weapon cadence (0,252/0,251 s), and physics (1,02/1,01 m/s) were unchanged.
+PASS: Level01_CursedForest: Inter-wave 1->2 waited 6,005 real seconds (unaffected by T acceleration) before starting Wave 2.
+PASS: Level01_CursedForest Wave 2: spawned exactly 4 enemies with intervals [1,505s, 1,502s, 1,504s] (mean 1,504s, expected ~1.5s).
+PASS: Level01_CursedForest Wave 2: all 4 enemies use approved BasicEnemy config (75 HP, 3 m/s, 60m, 1.6m, 10 dmg, 1s), stand on valid arena NavMesh, and actively chase the player.
+PASS: Level01_CursedForest: Wave 2 cleared (4/4 defeated) and Wave 3 started after 6,001s inter-wave delay.
+PASS: Level01_CursedForest Wave 3: spawned exactly 5 enemies with intervals [1,502s, 1,500s, 1,501s, 1,501s] (mean 1,501s, expected ~1.5s).
+PASS: Level01_CursedForest Wave 3: all 5 enemies use approved BasicEnemy config (75 HP, 3 m/s, 60m, 1.6m, 10 dmg, 1s), stand on valid arena NavMesh, and actively chase the player.
+PASS: Evidence .Aura/Automation/Phase5Screenshots/Level01_CursedForest_Wave3_Max5Alive.png (Day, 669,5 min, HUD 'WAVE 3/3 / ENEMIES: 5').
+PASS: Level01_CursedForest: Wave 3 (5/5 enemies) cleared; peak simultaneous alive = 5 (limit 5); AllWavesCompleted=true and OnAllWavesCompleted fired once; HUD shows 'WAVE 3/3 / AREA CLEARED'.
+PASS: Evidence .Aura/Automation/Phase5Screenshots/Level01_CursedForest_AllWavesCompleted_HUD.png (Day, 669,5 min, HUD 'WAVE 3/3 / AREA CLEARED').
+PASS: Level 01 -> Level 02 test-only scene load preserved GameSession and destroyed Level 01 WaveManager and enemies.
+PASS: Level02_CorruptedRuins: runtime counts verified — 1 player, 1 camera, 1 AudioListener, 1 GameSession, 1 WaveManager, 8 owned input actions, no duplicate ownership.
+PASS: Level02_CorruptedRuins: WaveManager configuration verified (Waves: 3/4/5, spawnDelay: 1.5s, interWaveDelay: 6.0s, maxAlive: 5, 4 valid NavMesh spawn markers).
+PASS: Level02_CorruptedRuins: R retry during active wave reloaded current scene, restored player 100 HP, cleared old enemies, restarted WaveManager from Wave 1/3, and preserved global clock at 1080,6013045501895.
+PASS: Level02_CorruptedRuins: runtime counts verified — 1 player, 1 camera, 1 AudioListener, 1 GameSession, 1 WaveManager, 8 owned input actions, no duplicate ownership.
+PASS: Level 02 set to 1260 game minutes (21:00 Night) for full wave sequence validation.
+PASS: Level02_CorruptedRuins Wave 1: spawned exactly 3 enemies with intervals [1,503s, 1,503s] (mean 1,503s, expected ~1.5s).
+PASS: Level02_CorruptedRuins Wave 1: all 3 enemies use approved BasicEnemy config (75 HP, 3 m/s, 60m, 1.6m, 10 dmg, 1s), stand on valid arena NavMesh, and actively chase the player.
+PASS: Evidence .Aura/Automation/Phase5Screenshots/Level02_CorruptedRuins_Wave1_Active.png (Night, 1260,0 min, HUD 'WAVE 1/3 / ENEMIES: 3').
+PASS: Level02_CorruptedRuins: wave enemy melee verified (10 damage/hit, cooldown 1,001s).
+PASS: Level02_CorruptedRuins: Wave 2 did not begin while 1 enemy from Wave 1 remained alive over a 2.5s hold check.
+PASS: Level02_CorruptedRuins: Wave 1 cleared (3/3 enemies defeated); HUD shows 'WAVE 2/3 / NEXT WAVE...'.
+PASS: Evidence .Aura/Automation/Phase5Screenshots/Level02_CorruptedRuins_BetweenWaves_1_2.png (Night, 1260,0 min, HUD 'WAVE 2/3 / NEXT WAVE...').
+PASS: Level02_CorruptedRuins: T independence verified — clock rate 1,500 -> 12,000 game-min/s (8x), while walk (4,50/4,50 m/s), weapon cadence (0,263/0,268 s), and physics (0,97/1,00 m/s) were unchanged.
+PASS: Level02_CorruptedRuins: Inter-wave 1->2 waited 6,003 real seconds (unaffected by T acceleration) before starting Wave 2.
+PASS: Level02_CorruptedRuins Wave 2: spawned exactly 4 enemies with intervals [1,509s, 1,501s, 1,504s] (mean 1,504s, expected ~1.5s).
+PASS: Level02_CorruptedRuins Wave 2: all 4 enemies use approved BasicEnemy config (75 HP, 3 m/s, 60m, 1.6m, 10 dmg, 1s), stand on valid arena NavMesh, and actively chase the player.
+PASS: Level02_CorruptedRuins: Wave 2 cleared (4/4 defeated) and Wave 3 started after 6,002s inter-wave delay.
+PASS: Level02_CorruptedRuins Wave 3: spawned exactly 5 enemies with intervals [1,504s, 1,501s, 1,502s, 1,503s] (mean 1,503s, expected ~1.5s).
+PASS: Level02_CorruptedRuins Wave 3: all 5 enemies use approved BasicEnemy config (75 HP, 3 m/s, 60m, 1.6m, 10 dmg, 1s), stand on valid arena NavMesh, and actively chase the player.
+PASS: Evidence .Aura/Automation/Phase5Screenshots/Level02_CorruptedRuins_Wave3_Max5Alive.png (Night, 1260,0 min, HUD 'WAVE 3/3 / ENEMIES: 5').
+PASS: Level02_CorruptedRuins: Wave 3 (5/5 enemies) cleared; peak simultaneous alive = 5 (limit 5); AllWavesCompleted=true and OnAllWavesCompleted fired once; HUD shows 'WAVE 3/3 / AREA CLEARED'.
+PASS: Evidence .Aura/Automation/Phase5Screenshots/Level02_CorruptedRuins_AllWavesCompleted_HUD.png (Night, 1260,0 min, HUD 'WAVE 3/3 / AREA CLEARED').
+PASS: Level02_CorruptedRuins: runtime counts verified — 1 player, 1 camera, 1 AudioListener, 1 GameSession, 1 WaveManager, 8 owned input actions, no duplicate ownership.
+PASS: All temporary probes removed; no portal, upgrade or Phase 6 feature created.
+PASS: Time.timeScale stayed 1 and Time.fixedDeltaTime stayed 0.0199999921 for the whole run; no runtime errors or exceptions were produced. Warnings observed: none.

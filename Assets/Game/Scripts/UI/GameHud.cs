@@ -1,5 +1,6 @@
 using JuegoTI.Game;
 using JuegoTI.Player;
+using JuegoTI.Waves;
 using JuegoTI.World;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,13 +13,19 @@ namespace JuegoTI.UI
     {
         [SerializeField] private PlayerHealth health;
         [SerializeField] private DayNightCycle clock;
+        [SerializeField] private WaveManager waveManager;
         [SerializeField] private Font font;
-        private Text healthText, clockText, stateText;
-        private GameObject deathOverlay, crosshair;
+        private Text healthText, clockText, stateText, waveTitleText, waveDetailText;
+        private GameObject deathOverlay, crosshair, wavePanel;
         private float nextRefresh;
         public string DisplayedHealth => healthText != null ? healthText.text : "";
         public string DisplayedClock => clockText != null ? clockText.text : "";
         public string DisplayedDayState => stateText != null ? stateText.text : "";
+        public string DisplayedWaveTitle => waveTitleText != null ? waveTitleText.text : "";
+        public string DisplayedWaveDetail => waveDetailText != null ? waveDetailText.text : "";
+        public string DisplayedWaveStatus => wavePanel != null && wavePanel.activeSelf
+            ? (string.IsNullOrEmpty(DisplayedWaveDetail) ? DisplayedWaveTitle : $"{DisplayedWaveTitle}\n{DisplayedWaveDetail}")
+            : "";
         public bool DeathVisible => deathOverlay != null && deathOverlay.activeSelf;
 
         private void Awake()
@@ -34,6 +41,10 @@ namespace JuegoTI.UI
             RectTransform left = Panel("HealthPanel", root, new Vector2(0,1), new Vector2(0,1), new Vector2(24,-24), new Vector2(220,82), new Color(.025f,.035f,.055f,.9f));
             Label("HealthTitle", left, "SALUD", 14, new Vector2(16,-10), new Vector2(190,20), new Color(.65f,.84f,.87f));
             healthText = Label("HealthValue", left, "100 / 100", 30, new Vector2(16,-31), new Vector2(190,42), Color.white);
+            RectTransform waveRect = Panel("WavePanel", root, new Vector2(0,1), new Vector2(0,1), new Vector2(24,-116), new Vector2(220,76), new Color(.025f,.035f,.055f,.9f));
+            wavePanel = waveRect.gameObject;
+            waveTitleText = Label("WaveTitle", waveRect, "WAVE 1/3", 18, new Vector2(16,-10), new Vector2(190,26), new Color(.65f,.84f,.87f));
+            waveDetailText = Label("WaveDetail", waveRect, "ENEMIES: 0", 22, new Vector2(16,-38), new Vector2(190,30), Color.white);
             RectTransform right = Panel("ClockPanel", root, new Vector2(1,1), new Vector2(1,1), new Vector2(-24,-24), new Vector2(220,82), new Color(.025f,.035f,.055f,.9f));
             clockText = Label("GlobalTime", right, "09:00", 30, new Vector2(16,-7), new Vector2(190,42), Color.white);
             stateText = Label("DayState", right, "Day", 16, new Vector2(16,-50), new Vector2(190,24), new Color(.65f,.84f,.87f));
@@ -54,13 +65,44 @@ namespace JuegoTI.UI
             deathOverlay.SetActive(false);
             RefreshHealth(health.CurrentHealth, health.MaxHealth);
         }
-        private void OnEnable() { health.HealthChanged += RefreshHealth; health.Died += ShowDeath; }
+        private void OnEnable()
+        {
+            health.HealthChanged += RefreshHealth;
+            health.Died += ShowDeath;
+            if (waveManager != null) waveManager.StateChanged += RefreshWave;
+        }
         private void Start()
         {
             if (clock == null) clock = GetComponent<FpsInput>().Clock;
+            BindWaveManager();
             RefreshClock();
+            RefreshWave();
         }
-        private void Update() { if (Time.unscaledTime >= nextRefresh) { RefreshClock(); nextRefresh = Time.unscaledTime + .1f; } }
+        private void Update()
+        {
+            if (Time.unscaledTime >= nextRefresh)
+            {
+                RefreshClock();
+                RefreshWave();
+                nextRefresh = Time.unscaledTime + .1f;
+            }
+        }
+        private void BindWaveManager()
+        {
+            if (waveManager == null)
+            {
+                foreach (GameObject root in gameObject.scene.GetRootGameObjects())
+                {
+                    waveManager = root.GetComponentInChildren<WaveManager>(true);
+                    if (waveManager != null) break;
+                }
+            }
+            if (waveManager != null)
+            {
+                waveManager.StateChanged -= RefreshWave;
+                waveManager.StateChanged += RefreshWave;
+            }
+        }
         public void RefreshClock()
         {
             if (GameSession.Instance == null || clock == null) return;
@@ -68,9 +110,41 @@ namespace JuegoTI.UI
             clockText.text = $"{(minutes / 60) % 24:00}:{minutes % 60:00}";
             stateText.text = clock.VisualStateName;
         }
+        public void RefreshWave()
+        {
+            if (wavePanel == null) return;
+            if (waveManager == null) BindWaveManager();
+            if (waveManager == null)
+            {
+                wavePanel.SetActive(false);
+                return;
+            }
+            wavePanel.SetActive(true);
+            if (waveManager.AllWavesCompleted)
+            {
+                waveTitleText.text = $"WAVE {waveManager.TotalWaveCount}/{waveManager.TotalWaveCount}";
+                waveDetailText.text = "AREA CLEARED";
+            }
+            else if (waveManager.IsWaitingBetweenWaves)
+            {
+                int nextWave = Mathf.Min(waveManager.TotalWaveCount, waveManager.CurrentWaveNumber + 1);
+                waveTitleText.text = $"WAVE {nextWave}/{waveManager.TotalWaveCount}";
+                waveDetailText.text = "NEXT WAVE...";
+            }
+            else
+            {
+                int waveNum = Mathf.Max(1, waveManager.CurrentWaveNumber);
+                waveTitleText.text = $"WAVE {waveNum}/{waveManager.TotalWaveCount}";
+                waveDetailText.text = $"ENEMIES: {waveManager.EnemiesAlive}";
+            }
+        }
         private void RefreshHealth(float value, float maximum) { if (healthText != null) healthText.text = $"{Mathf.CeilToInt(value)} / {Mathf.CeilToInt(maximum)}"; }
         private void ShowDeath() { deathOverlay.SetActive(true); crosshair.SetActive(false); }
-        private void OnDisable() { if (health != null) { health.HealthChanged -= RefreshHealth; health.Died -= ShowDeath; } }
+        private void OnDisable()
+        {
+            if (health != null) { health.HealthChanged -= RefreshHealth; health.Died -= ShowDeath; }
+            if (waveManager != null) waveManager.StateChanged -= RefreshWave;
+        }
         private RectTransform Panel(string name, RectTransform parent, Vector2 anchor, Vector2 pivot, Vector2 position, Vector2 size, Color color)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image)); go.layer = 5; go.transform.SetParent(parent, false);

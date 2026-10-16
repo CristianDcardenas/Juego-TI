@@ -1,0 +1,4 @@
+Phase 5 install
+scene Level01_CursedForest: WaveManager installed (waves 3/4/5, spawnDelay 1.5s, interWaveDelay 6.0s, maxAlive 5), 4 markers wired, HUD wired, saved.
+scene Level02_CorruptedRuins: removed temporary Phase4TestEnemies.
+scene Level02_CorruptedRuins: WaveManager installed (waves 3/4/5, spawnDelay 1.5s, interWaveDelay 6.0s, maxAlive 5), 4 markers wired, HUD wired, saved.
