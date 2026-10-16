@@ -1,0 +1,1 @@
+Scene Assets/Scenes/Level01_CursedForest.unity; minutes 1050; state Sunset; HUD 17:30; emission RGBA(0.020350, 0.029600, 0.051800, 1.000000); albedo RGBA(0.200000, 0.110000, 0.110000, 1.000000); Screen 1920x1080

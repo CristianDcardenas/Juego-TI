@@ -1,0 +1,77 @@
+FAIL - 1 acceptance check(s) failed during the run
+PASS: Runtime counts: one player, one enabled gameplay camera, one AudioListener, one GameSession, one Phase 4 test enemy and eight owned input actions with no duplicate ownership.
+PASS: Level01_CursedForest: the installed enemy configuration and agent settings are unchanged.
+PASS: Level01_CursedForest: one NavMeshSurface on LevelRoot/Environment, Assets/Game/Navigation/Level01_CursedForest_NavMesh.asset assigned, bake bounds (41.10, 8.90, 41.10).
+PASS: Level01_CursedForest: runtime NavMesh 579 verts / 259 tris, confined to the arena (max |x|=19,83, max |z|=19,00).
+PASS: Level01_CursedForest: the Phase 4 test enemy begins on the baked NavMesh at (-14.40, 0.07, 12.88).
+PASS: Level01_CursedForest EnemySpawn_1 ((-15.00, 0.00, 13.00)): samples onto NavMesh 0,067 m away and reaches the player region over 34,63 m with every corner inside the arena (status PathComplete).
+PASS: Level01_CursedForest EnemySpawn_2 ((0.00, 0.00, 16.00)): samples onto NavMesh 0,067 m away and reaches the player region over 29,00 m with every corner inside the arena (status PathComplete).
+PASS: Level01_CursedForest EnemySpawn_3 ((15.00, 0.00, 10.00)): samples onto NavMesh 0,067 m away and reaches the player region over 27,47 m with every corner inside the arena (status PathComplete).
+PASS: Level01_CursedForest EnemySpawn_4 ((-16.00, 0.00, -3.00)): samples onto NavMesh 0,067 m away and reaches the player region over 18,87 m with every corner inside the arena (status PathComplete).
+PASS: Level01_CursedForest: baked cover blocks the straight 29,62 m spawn->player line (Raycast hit at (-7.05, 0.07, -0.33)), so navigation turns through 4 corners over 34,03 m.
+PASS: Level 01 boot: one scene-local player, one enabled gameplay camera, one AudioListener, one GameSession, one Phase 4 test enemy and eight owned input actions (no duplicate input ownership).
+PASS: Evidence .Aura/Automation/Phase4Screenshots/Level01_Enemy_Chasing.png (Day, 540,0 min, player 100 HP).
+PASS: Level01_CursedForest: player walk speed 4,500 / 4,500 m/s normal/T (expected 4.5 m/s both).
+PASS: Level01_CursedForest: weapon cadence 0,2728 / 0,2627 s normal/T (25 damage, 0.25 s interval).
+PASS: Level01_CursedForest: rigidbody physics 0,968 / 0,958 m/s normal/T, unchanged by the clock accelerator.
+PASS: Level01_CursedForest: the authoritative clock ran at 4,250 game-min/s normally and 34,000 with T held (x8), while physics, player movement, weapon cadence and enemy navigation stayed untouched; Time.timeScale stayed 1 and fixedDeltaTime 0,0199999921.
+PASS: Level01_CursedForest: the player at 25,00 m was detected and the enemy entered Chase with an active NavMeshAgent; no attack fired at that range.
+PASS: Level01_CursedForest: closed 30,02 m to melee range in 8,00 s with a peak clearance of 7,63 m around baked cover, a cruise speed of 2,942 m/s (2,692 m/s with T) from 1704/601 samples, never stalling more than 1.5 s and never leaving the arena (max |x|,|z| = 15,00).
+PASS: Level01_CursedForest: the enemy entered Attack only at valid melee range (1,285 m) with clear line of sight.
+PASS: Level01_CursedForest: melee health progression 100 -> 90 -> 80 HP (exactly 10 damage per hit) with 2 attack events, cooldown 1,0010 s, stand-off 1,204 m within the 1,60 m melee range (closest 1,204 m, floor 0,625 m), facing 0,0 deg and HUD '80 / 100'.
+PASS: Evidence .Aura/Automation/Phase4Screenshots/Level01_Melee_Damage.png (Day, 736,4 min, player 80 HP).
+PASS: Evidence .Aura/Automation/Phase4Screenshots/Level01_Player_Damaged_HUD.png (Day, 736,4 min, player 80 HP).
+PASS: Level01_CursedForest: with T held the enemy landed 2 attacks (2 damage ticks) on the same 1,0042 s cooldown as the measured 1,0010 s without T; the player went 80 -> 60 HP.
+PASS: Level01_CursedForest: clear line of sight with the player in range dealt exactly 10 damage (60 -> 50 HP).
+PASS: Level01_CursedForest: with cover across the eye->chest line the player stayed at 50 HP for 1.8 s (longer than the 1.0 s cooldown) and the enemy produced no attack event: no damage through cover.
+PASS: Level01_CursedForest: damage resumed at exactly 10 per hit once the line was clear again (50 -> 40 HP).
+PASS: Evidence .Aura/Automation/Phase4Screenshots/Level01_CursedForest_Melee_ClearLOS.png (Day, 764,4 min, player 40 HP).
+PASS: Level01_CursedForest: retreating 11,78 m out of reach returned the enemy to Chase within one sense tick and suppressed damage at 40 HP.
+PASS: Level01_CursedForest: the enemy re-engaged only after closing back inside the 1,6 m attack range (1,37 m), and no attack event or damage landed beyond the 2,0 m release range while it closed the 11,78 m gap.
+PASS: Level01_CursedForest: 3 enemy melee hits at 10 damage each took the player from 30 HP to 0; one death event and the death HUD were observed.
+PASS: Evidence .Aura/Automation/Phase4Screenshots/Level01_PlayerDeath_HUD.png (Day, 767,6 min, player 0 HP).
+PASS: Runtime counts: one player, one enabled gameplay camera, one AudioListener, one GameSession, one Phase 4 test enemy and eight owned input actions with no duplicate ownership.
+PASS: Level01_CursedForest: R reloaded only the current level, destroyed the old player and enemy, restored 100 HP with one fresh enemy at 75 HP and preserved the session clock at 767,64270601177122 (not reset to 09:00).
+PASS: Level01_CursedForest: first weapon hit through the real LMB path took the enemy 75 -> 50 HP on its own capsule.
+PASS: Evidence .Aura/Automation/Phase4Screenshots/Level01_Enemy_HitByWeapon.png (Day, 790,9 min, player 90 HP).
+PASS: Level01_CursedForest: weapon sequence 75 -> 50 -> 25 -> 0 over exactly three hits totalling 75 damage, with exactly one death event.
+PASS: Level01_CursedForest: post-death behaviour clean: attacks stopped, navigation and collision disabled, one death event, no further player damage, the visual hidden after 0.75 s and no recurring exceptions.
+PASS: Evidence .Aura/Automation/Phase4Screenshots/Level01_Enemy_Dead.png (Day, 802,7 min, player 90 HP).
+PASS: Runtime counts: one player, one enabled gameplay camera, one AudioListener, one GameSession, one Phase 4 test enemy and eight owned input actions with no duplicate ownership.
+PASS: Level 01 complete: the same scene-local enemy was used for navigation, melee, line of sight, player death/retry and the weapon sequence.
+PASS: Level 01 -> Level 02 test-only load preserved the session; the previous scene's enemy was destroyed with its scene.
+PASS: Runtime counts: one player, one enabled gameplay camera, one AudioListener, one GameSession, one Phase 4 test enemy and eight owned input actions with no duplicate ownership.
+PASS: Level02_CorruptedRuins: the installed enemy configuration and agent settings are unchanged.
+PASS: Level02_CorruptedRuins: one NavMeshSurface on LevelRoot/Environment, Assets/Game/Navigation/Level02_CorruptedRuins_NavMesh.asset assigned, bake bounds (41.10, 6.98, 41.10).
+PASS: Level02_CorruptedRuins: runtime NavMesh 453 verts / 203 tris, confined to the arena (max |x|=19,00, max |z|=19,00).
+PASS: Level02_CorruptedRuins: the Phase 4 test enemy begins on the baked NavMesh at (-0.27, 0.07, 15.39).
+PASS: Level02_CorruptedRuins EnemySpawn_1 ((-16.75, 0.00, 12.00)): samples onto NavMesh 0,089 m away and reaches the player region over 33,52 m with every corner inside the arena (status PathComplete).
+PASS: Level02_CorruptedRuins EnemySpawn_2 ((0.00, 0.00, 16.00)): samples onto NavMesh 0,067 m away and reaches the player region over 29,32 m with every corner inside the arena (status PathComplete).
+PASS: Level02_CorruptedRuins EnemySpawn_3 ((15.00, 0.00, 10.00)): samples onto NavMesh 0,070 m away and reaches the player region over 28,35 m with every corner inside the arena (status PathComplete).
+PASS: Level02_CorruptedRuins EnemySpawn_4 ((-16.00, 0.00, -3.00)): samples onto NavMesh 0,067 m away and reaches the player region over 19,84 m with every corner inside the arena (status PathComplete).
+PASS: Level02_CorruptedRuins: baked cover blocks the straight 28,39 m spawn->player line (Raycast hit at (-0.25, 0.07, 13.33)), so navigation turns through 4 corners over 28,65 m.
+PASS: Level02_CorruptedRuins: player walk speed 4,500 / 4,500 m/s normal/T (expected 4.5 m/s both).
+PASS: Level02_CorruptedRuins: weapon cadence 0,2606 / 0,2599 s normal/T (25 damage, 0.25 s interval).
+PASS: Level02_CorruptedRuins: rigidbody physics 1,012 / 1,013 m/s normal/T, unchanged by the clock accelerator.
+PASS: Level02_CorruptedRuins: the authoritative clock ran at 1,500 game-min/s normally and 12,000 with T held (x8), while physics, player movement, weapon cadence and enemy navigation stayed untouched; Time.timeScale stayed 1 and fixedDeltaTime 0,0199999921.
+PASS: Level 02 reached 1260 game minutes / 21:00 with the HUD and visual state agreeing.
+PASS: Level02_CorruptedRuins: the player at 15,48 m was detected and the enemy entered Chase with an active NavMeshAgent; no attack fired at that range.
+PASS: Level 02 night readability .Aura/Automation/Phase4Screenshots/Level02_Night_Enemy_Readable.png (21:00, graybox enemy at 3,8 m): enemy luminance mean 0,132 / max 0,933; adjacent background mean 0,132 / max 0,231; ground patch max 0,075; wall/pillar patch max 0,405 (sampled 175x375 px in 1920x1080).
+FAIL: Level 02 night silhouette readability .Aura/Automation/Phase4Screenshots/Level02_Night_SilhouetteSample.png (21:00, enemy body silhouette at 2,9 m): Level02_CorruptedRuins: the enemy body does not read lighter than the ground and background it is seen against at 21:00 - masked body mean 0,147 / max 1,000 / min 0,023 from 114647 px; accent mean 0,112 / max 0,253 from 5008 px (excluded from the body mean); isolated background mean 0,171 / max 1,000 / min 0,051 from 41232 px outside a 8 px margin and inside a 20 px band (beside/between 0,159 from 30768 px, below the feet 0,251 from 6664 px, above the head 0,132 from 3800 px); body - background -0,024 (frame mean 0,134 / max 1,000); the mask covers 114647 body px and 5008 accent px in rows 69..655 and columns 824..1095 of the 1920x1080 frame; emission control (the same mask on a frame with _EMISSION disabled on runtime instances): body mean 0,066 (down 0,081), accent mean 0,063, background mean 0,171 (down 0,000); masked body mean - isolated background mean = -0,024, required >= 0.020.
+PASS: Level02_CorruptedRuins: closed 29,00 m to melee range in 5,76 s with a peak clearance of 1,42 m around baked cover, a cruise speed of 2,913 m/s (2,906 m/s with T) from 1133/589 samples, never stalling more than 1.5 s and never leaving the arena (max |x|,|z| = 16,00).
+PASS: Level02_CorruptedRuins: the enemy entered Attack only at valid melee range (1,233 m) with clear line of sight.
+PASS: Level02_CorruptedRuins: melee health progression 100 -> 90 -> 80 HP (exactly 10 damage per hit) with 2 attack events, cooldown 1,0006 s, stand-off 1,185 m within the 1,60 m melee range (closest 1,185 m, floor 0,625 m), facing 0,0 deg and HUD '80 / 100'.
+PASS: Evidence .Aura/Automation/Phase4Screenshots/Level02_Night_Melee_Damage.png (Night, 1260,0 min, player 80 HP).
+PASS: Level02_CorruptedRuins: with T held the enemy landed 2 attacks (2 damage ticks) on the same 1,0050 s cooldown as the measured 1,0006 s without T; the player went 80 -> 60 HP.
+PASS: Level02_CorruptedRuins: clear line of sight with the player in range dealt exactly 10 damage (60 -> 50 HP).
+PASS: Level02_CorruptedRuins: with cover across the eye->chest line the player stayed at 50 HP for 1.8 s (longer than the 1.0 s cooldown) and the enemy produced no attack event: no damage through cover.
+PASS: Level02_CorruptedRuins: damage resumed at exactly 10 per hit once the line was clear again (50 -> 40 HP).
+PASS: Evidence .Aura/Automation/Phase4Screenshots/Level02_CorruptedRuins_Melee_ClearLOS.png (Night, 1260,0 min, player 40 HP).
+PASS: Level02_CorruptedRuins: first weapon hit through the real LMB path took the enemy 75 -> 50 HP on its own capsule.
+PASS: Evidence .Aura/Automation/Phase4Screenshots/Level02_Enemy_HitByWeapon.png (Night, 1260,0 min, player 30 HP).
+PASS: Level02_CorruptedRuins: weapon sequence 75 -> 50 -> 25 -> 0 over exactly three hits totalling 75 damage, with exactly one death event.
+PASS: Level02_CorruptedRuins: post-death behaviour clean: attacks stopped, navigation and collision disabled, one death event, no further player damage, the visual hidden after 0.75 s and no recurring exceptions.
+PASS: Runtime counts: one player, one enabled gameplay camera, one AudioListener, one GameSession, one Phase 4 test enemy and eight owned input actions with no duplicate ownership.
+PASS: Level 02 complete: night navigation, detection, melee, obstructed and clear line of sight and the weapon sequence all reproduced in the second scene.
+PASS: Temporary probes and blockers cleared; no gameplay enemy, wave, portal or upgrade object was created.
+PASS: Time.timeScale stayed 1 and Time.fixedDeltaTime stayed 0.0199999921 for the whole run; no runtime errors or exceptions were produced. Warnings observed: none.

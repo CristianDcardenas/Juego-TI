@@ -1,0 +1,2 @@
+Emission_B: original RGB x 1,7; RGBA(0.017600, 0.025600, 0.044800, 1.000000) -> RGBA(0.018700, 0.027200, 0.047600, 1.000000)
+Shader Universal Render Pipeline/Lit; keywords _EMISSION; GI RealtimeEmissive; emission RGBA(0.018700, 0.027200, 0.047600, 1.000000); base RGBA(0.200000, 0.110000, 0.110000, 1.000000); collider radius 0,4; height 1,8; center (0.000000, 0.900000, 0.000000); direction 1; trigger False; enabled True

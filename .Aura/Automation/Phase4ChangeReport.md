@@ -1,352 +1,268 @@
-# Phase 4 — Acceptance Change Report
+# Phase 4 — Final Acceptance and Developer Handoff
 
-**Project:** Juego TI (Unity 6000.6.3f1, URP) · **Run id:** run 13 — the run executed after the criterion-3 measurement was replaced with a silhouette mask · **Supersedes:** the run-12 edition of this report
+**Project:** Juego TI / Juego-TI, Unity 6000.6.3f1, URP  
+**Final acceptance run:** Run 15  
+**Verdict: PASS — 76 PASS / 0 FAIL. Phase 4 COMPLETE.**  
+**Phase 5: NOT STARTED. Stop here.**
 
-**Verdict: FAIL — 1 acceptance check failed (the corrected NightReadability criterion 3). Everything else passed.**
+This report supersedes the Run 13 report, preserved verbatim in `.Aura/Automation/Phase4Run13Archive/Phase4ChangeReport.md`. It records continuation of the existing implementation, not a rebuild. Phases 1–3 were retained.
 
-Terminal evidence: `.Aura/Automation/Phase4RuntimeValidation.txt`. Live mirror: `.Aura/Automation/Phase4Progress.txt`.
-Run-12 evidence, preserved before run 13 overwrote it: `.Aura/Automation/Phase4Run12RuntimeValidation.txt`, `.Aura/Automation/Phase4Run12_Level02_Night_Enemy_Readable.png`.
+## 1. Authoritative evidence
 
-Final line of the latest completed run:
+- Final full-suite terminal evidence: `.Aura/Automation/Phase4RuntimeValidation.txt`.
+- Final full-suite progress mirror: `.Aura/Automation/Phase4Progress.txt`.
+- Both files begin `PASS` and contain 76 `PASS:` lines, no `FAIL:` lines.
+- Final quantitative frames and raw values:
+  - `.Aura/Automation/Phase4Screenshots/Level02_Night_SilhouetteSample.png`
+  - `.Aura/Automation/Phase4Screenshots/Level02_Night_SilhouetteSample_EmissionOff.png`
+  - the corresponding `.png.measurement.json` files (full-precision sampler values).
+- Final Day and Sunset regression evidence:
+  - `.Aura/Automation/Phase4Screenshots/Run15_Level01_Day_Enemy_Material.png`
+  - `.Aura/Automation/Phase4Screenshots/Run15_Level01_Sunset_Enemy_Material.png`
+  - each has a `.png.txt` sidecar with scene, exact clock, visual state, material values and resolution.
+- Protected-file snapshots/audit: `.Aura/Automation/Phase4Run14Target/ProtectedBefore.txt` and `ProtectedAfter.txt`.
+- Final editor/console state: `.Aura/Automation/Phase4Run15FinalEditorState.txt`.
+- Historical evidence:
+  - `.Aura/Automation/Phase4Run13Archive/`: original report, terminal/progress evidence and all original screenshots.
+  - `.Aura/Automation/Phase4Run14FullArchive/`: failed intermediate full run at emission x1.70, 75 PASS / 1 FAIL, with screenshots.
+  - `.Aura/Automation/Phase4Run14Target/`: HUD-free baseline and controlled fixed-pose A/B results, raw precision exports and material-change records.
 
-```
-FAIL - 1 acceptance check(s) failed during the run
-...
-PASS: Time.timeScale stayed 1 and Time.fixedDeltaTime stayed 0.0199999921 for the whole run;
-      no runtime errors or exceptions were produced. Warnings observed: none.
-```
+The unprefixed full-suite screenshots are now Run 15. Older `Level01_Day_Enemy_Material.png` and `Level01_Sunset_Enemy_Material.png` remain historical; the **Run15_** versions above are the final-material visual regressions.
 
-**Final acceptance count: 75 PASS / 1 FAIL.**
+## 2. Inspection completed before modifications
 
----
+Read the existing Run 13 report, latest runtime validation and progress files, the silhouette sampler/harness, GameHud implementation, existing automation drivers and baseline tools. Inspected the Run 13 Level02 Night and Level01 Day/Sunset screenshots, material metadata and BasicEnemy prefab components/dependencies.
 
-## 1. Phase 4 status
+Confirmed:
 
-- **Phase 4 installation is complete.**
-- **Phase 4 functional validation is effectively complete.** Every functional assertion in both levels passed in run 13 (75 of 76 results). No functional check failed and none regressed (see §4).
-- **Phase 4 overall acceptance is still FAIL**, because the night readability criterion 3 remains unsatisfied — now measured correctly, and now measured as a **negative** contrast.
-- **Phase 5 has not started and must not start.**
+- Editor initially stopped; no compile errors.
+- Run 13 terminal/progress evidence agreed: 75 PASS / 1 FAIL, criterion 3 only.
+- Both scenes and both enemy materials matched the exact Run 13 SHA256 values.
+- Body material used URP/Lit, genuinely enabled `_EMISSION`, RealtimeEmissive GI flags, emission `(0.011, 0.016, 0.028, 1)` and albedo `(0.2, 0.11, 0.11, 1)`.
+- The existing silhouette mask, accent exclusion, 8 px margin / 20 px background band and +0.020 threshold matched the handoff.
+- Existing protected Phase 1/2/2.1 baseline: 33 files, 0 mismatches.
+- No gameplay reconstruction or assumption of missing functionality was made.
 
-Plan step 4 in `Assets/.Aura/plans/juego_ti_university_mvp_v1.md` remains unchecked. Phase 4 is **not** marked complete.
+## 3. Exact changes
 
----
+### 3.1 Harness HUD suppression — corrected root cause
 
-## 2. What was changed in this run — and what was not
+`GameHud` is on the player. In `Awake`, it constructs **GameHudCanvas as a child of the player**, with every health/clock/hint/crosshair element beneath that canvas.
 
-The only change set for run 13 is the **criterion-3 measurement**. Nothing in the product was touched.
+`NightSilhouette` had searched `hud.GetComponentInParent<Canvas>()`, which cannot find that child canvas. Thus the old code silently skipped suppression when the result was null; this was a hierarchy lookup defect, not evidence of an unknown canvas re-enabling race.
 
-| File | Change |
-|---|---|
-| `Assets/Game/Editor/NightSilhouetteSampler.cs` | **New** silhouette-mask sampler (rasterised enemy triangles → body / accent / other; Chebyshev distance field → isolated background band) |
-| `Assets/Game/Editor/Phase4ValidationTools.cs` | **Added** `NightSilhouette` / `CaptureFile` / `Saved` / `LoadFrame` and the `SilhouetteMargin = 8` / `SilhouetteBand = 20` constants; **added** the `NightSilhouette` call in the `ApproachTrial` night block; **removed** the criterion-C gate from `NightReadability` |
-| `.Aura/Automation/Phase4Run13.cs` | **New** read-only run driver (arm / poll / hash) |
-| `.Aura/Automation/Phase4OrientationProbe.cs`, `Phase4NightFrameProbe.cs` | **New** read-only probes (frame-origin and run-12 frame statistics) |
+Changes in `Assets/Game/Editor/Phase4ValidationTools.cs`:
 
-**Not changed:** `Enemy_GrayboxBody.mat`, `Enemy_GrayboxAccent.mat`, Level 02 lighting, fog, exposure, `DayNightCycle`, gameplay code, NavMesh, the collider, the enemy configuration, the harness's existing assertions, and the thresholds 0.20 / 0.06 / 0.02.
+1. Find all HUD-owned child canvases with `hud.GetComponentsInChildren<Canvas>(true)`.
+2. Require at least one canvas; otherwise reject a potentially contaminated sample.
+3. Snapshot each canvas's enabled state and disable every owned canvas across both captures.
+4. After settling frames, require that no active scene canvas is enabled before the quantitative capture.
+5. Restore every canvas's original state in the existing `finally` block, together with material/enemy/navigation restoration.
+6. Export the unchanged sampler's sample/control `Measurement` objects as JSON for full precision. This is evidence output only, not a new measurement or acceptance rule.
 
-Exact pre-run → post-run file digests (`.Aura/Automation/Phase4Run13.cs`, `Digest()`), taken before arming and again after Play Mode stopped:
+Both final sample and control were visually inspected: **no health panel, clock, hint or crosshair is drawn**. The HUD is restored afterwards, and subsequent functional HUD/death/retry checks pass.
 
-| File | SHA256 (before **and** after) | Bytes |
+### 3.2 Product change — body emission only
+
+`Assets/Game/Materials/Enemy_GrayboxBody.mat`:
+
+| Property | Inspected Run 13 state | Final state |
 |---|---|---|
-| `Assets/Game/Materials/Enemy_GrayboxBody.mat` | `9AADEFD09A59BF63ADC0765091224A921FC47CE8387225D0EB6A19941AD08E32` | 3956 |
-| `Assets/Game/Materials/Enemy_GrayboxAccent.mat` | `E127A2558564316E96D1DFF03E797DFEF0FAF5452405E6C9CB0C3174B3BEEA91` | 3939 |
-| `Assets/Scenes/Level01_CursedForest.unity` | `761574D0BE2F86A4320E7DD98E994E66A797284056C335C7C6CECB626E05D466` | 276710 |
-| `Assets/Scenes/Level02_CorruptedRuins.unity` | `1CFCE4F9BAF366FC06C36E369A17FB3DBC99D97447091054332A5853C4A264AA` | 271173 |
+| `_EmissionColor` | `(0.011, 0.016, 0.028, 1)` | **`(0.02035, 0.0296, 0.0518, 1)`** |
+| Emission RGB multiplier | 1.00 | **1.85**, same channel ratio |
+| `_BaseColor` | `(0.2, 0.11, 0.11, 1)` | **unchanged** |
+| `_EMISSION` | enabled | **unchanged, enabled** |
+| GI flags | RealtimeEmissive | **unchanged** |
 
-All four are byte-identical before and after. The `Level01_CursedForest` digest and byte length are the same values this report has carried since the run-11 edition, so the scene is unchanged from its original protected state and no `SaveScene` occurred.
+The serialized green emission value is `0.029600002` due to float representation. Values above express the intended decimal controls. No accent material property was edited. No other body property was deliberately changed. Edits used Unity's material API and saved only that material asset.
 
-The run-12 material change (enabling `_EMISSION` + `m_LightmapFlags: 1` on `Enemy_GrayboxBody.mat`, with `_EmissionColor` left at `{0.011, 0.016, 0.028, 1}` and the albedo untouched) is **still in force and unchanged**; its full record, the source-level reason both fields are needed, and the URP emission gate are in the run-12 edition of this report and are not repeated here.
+The retained correction is a low-intensity lift of the existing emission, not a shader replacement, new light, albedo brightening or HDR/neon effect. It is the smallest tested step that passed the **full acceptance pose**; it is not claimed to be a mathematically optimized global minimum.
 
-**No emission was added or increased in this run.** The criterion-3 failure was not answered by brightening the enemy.
+### 3.3 Editor-only helpers / automation
 
----
+Added:
 
-## 3. The criterion-3 measurement, corrected
+- `Assets/Game/Editor/Phase4NightTargetTools.cs`: opt-in, editor-only targeted driver calling the original `NightSilhouette` coroutine and sampler. Provides a fixed runtime pose for sequential comparisons; not included in player builds or saved scenes.
+- `.Aura/Automation/Phase4Run14.cs`: archive, material controls, targeted/full harness invocation, raw-value exports and protected audit driver. Its name covers both intermediate Run 14 work and the final Run 15 correction.
+- `.Aura/Automation/Phase4Run15Visuals.cs`: runtime-only Day/Sunset visual regression fixture.
+- `.Aura/Automation/Phase4Run15Audit.cs`: direct editor-console/state check and safe reload of the unchanged saved Forest scene.
 
-### 3.1 Why the projected-AABB/ring was replaced
+No runtime gameplay C# file was edited. No additional gameplay architecture or feature was introduced.
 
-The previous method sampled every pixel inside the enemy's projected capsule AABB and compared that mean with a ring drawn around the same rectangle. **A projected capsule AABB is not a silhouette:**
+## 4. Measurement rules — unchanged
 
-- its corners project outside the mesh, so they are background pixels counted as "enemy";
-- it encloses the ground visible between and beneath the legs, and the space the mesh does not cover;
-- the HUD crosshair is drawn inside it, at the exact centre of frame.
+`Assets/Game/Editor/NightSilhouetteSampler.cs` is **byte-identical** to its inspected state.
 
-The run-12 edition already recorded this as the §4 finding, and recorded the symptom: the ring mean rose +0.014 with a provably static environment. That made `bodyMean` a statistic about a rectangle rather than about the enemy, which is not a defensible basis for a readability verdict either way.
+- Real renderer-triangle screen-space silhouette, not projected AABB.
+- Body classified by the shared body material asset path.
+- Accent renderers measured separately and excluded from body mean.
+- Bottom-origin screen/texture mapping unchanged.
+- Background: non-enemy pixels with Chebyshev distance **>8 and <=28** from the silhouette (8 px margin, 20 px band).
+- Luma: `0.2126r + 0.7152g + 0.0722b`.
+- Criterion 3: **maskedBodyMean - isolatedBackgroundMean >= +0.020**, unchanged.
+- Emission-off control: throwaway runtime material instances, same mask, restored afterwards, no control-state asset writes.
+- No threshold, mask rasterization, background selection, fog, exposure, DayNightCycle or Level02 lighting adjustment.
 
-There was a second, structural defect in the same method. `NightReadability` maps the enemy's viewport bounds to texture rows as `top = (1 - maxY) * h`, `bottom = (1 - minY) * h`. The frame-origin probe showed the frame is **bottom-origin**, so that mapping samples the **vertically mirrored** region — not the enemy's box at all. It went unnoticed because the enemy is near the vertical centre of the frame and the box is nearly symmetric about it.
+## 5. Controlled sequence and decisions
 
-### 3.2 The frame-origin proof
+| Trial | Body emission multiplier of original | Body mean | Background mean | Difference | Decision |
+|---|---:|---:|---:|---:|---|
+| Run 13, prior HUD-contaminated acceptance pose | 1.00 | 0.147 | 0.171 | -0.024 | FAIL, retained as historical evidence |
+| HUD-free full-HD fixed-pose baseline | 1.00 | 0.145630270 | 0.157461181 | **-0.011830911** | FAIL: material defect remains after HUD correction |
+| Fixed-pose A | 1.60 | 0.174002990 | 0.157461181 | **+0.016541809** | FAIL; measured before next change |
+| Fixed-pose B | 1.70 | 0.177985922 | 0.157461181 | **+0.020524740** | Target PASS; proceed to full regression |
+| Full Run 14, actual chase pose | 1.70 | 0.174 (rounded harness value) | 0.158 | **+0.016** | 75 PASS / 1 FAIL; do not close Phase 4 |
+| **Full Run 15, actual chase pose** | **1.85** | **0.178257421** | **0.157900572** | **+0.020356849** | **76 PASS / 0 FAIL** |
 
-`ScreenCapture` PNGs loaded through `ImageConversion.LoadImage` come back bottom-origin: **texture row 0 holds the bottom of the picture.** Measured on `Level02_Night_Enemy_Readable.png` (1080 rows):
+Each retained material change was followed by measurement; no unmeasured change was made after Run 15.
 
-| Feature | Known screen position | Measured rows |
+### Fixture/framing disclosure
+
+The first preliminary HUD-free target used an inherited 1366x768 Game View and clipped the feet/background band. It was retained but **not used for final acceptance or material comparison**. The existing fixed 1920x1080 preset was restored. Only the runtime target player/camera was moved 0.9 m farther back to include the entire silhouette and band; the enemy and environment were not changed. A new original-material baseline was then taken before adjusting emission.
+
+The valid fixed-pose baseline/A/B masks were identical: 108364 body pixels, 5128 accent pixels, 40802 background pixels, rows 149..720, columns 825..1094 at 1920x1080. Their background and emission-off control values were identical across steps. Old target `DistanceToTarget` text is cached enemy state after the controller was frozen, not an updated camera-distance measurement.
+
+**The fixed-pose comparison and full acceptance pose are not interchangeable.** Run 14 demonstrated that: x1.70 passed the target pose but failed the real suite pose. That failed full run was preserved and the material corrected, not excused. Final acceptance uses Run 15's actual chase sample at reported 3.4 m.
+
+## 6. Final exact Level02 Night result — 21:00 / 1260 minutes
+
+Source: `Level02_Night_SilhouetteSample.png.measurement.json` and its emission-off counterpart.
+
+1920x1080 frame; mask rows **144..646**, columns **844..1075**. Full silhouette and band fit within the frame.
+
+| Statistic | Final sample | Emission-off control |
+|---|---:|---:|
+| Body pixels | 84286 | 84286 |
+| Body mean | **0.17825742065906525** | **0.06917973607778549** |
+| Body max | 0.28225332498550415 | 0.23098039627075195 |
+| Body min | 0.05524705722928047 | 0.026875294744968414 |
+| Accent pixels (excluded) | 3608 | 3608 |
+| Accent mean | 0.1329950988292694 | 0.06201291084289551 |
+| Accent max | 0.2696392238140106 | 0.22862274944782257 |
+| Other enemy pixels | 0 | 0 |
+| Background pixels | 35300 | 35300 |
+| Background mean | **0.15790057182312012** | **0.1577577292919159** |
+| Background max | 0.23098039627075195 | 0.23098039627075195 |
+| Background min | 0.09425412118434906 | 0.09425412118434906 |
+| Body minus background | **+0.02035684883594513 — PASS** | -0.0885779932141304 |
+| Frame mean | 0.13488876819610596 | 0.1304202377796173 |
+| Frame max | 0.4054972529411316 | 0.4054972529411316 |
+
+Background breakdown, sample:
+
+| Region | Pixels | Mean |
+|---|---:|---:|
+| Beside/between | 25754 | 0.16099756956100464 |
+| Below feet | 5920 | 0.16144292056560516 |
+| Above head | 3626 | 0.13005337119102478 |
+| Total | 35300 | 0.15790057182312012 |
+
+Control response:
+
+- Body drop: **0.10907768458127976**.
+- Background drop: **0.00014284253120422363** — small but **not exactly zero** in this final full-suite pair. Do not describe this pair as bit-identical background. The earlier fixed-pose baseline/A/B background controls were exactly unchanged.
+- Both quantitative frames are HUD/crosshair-free. The body responds strongly to its own emission; the background changes by only approximately 0.000143.
+- Threshold headroom is **0.00035684883594513**. This is a genuine but narrow pass for the specified sample, **not a guarantee of generous contrast at every possible distance, pose or background**. No threshold was lowered and no further brightening was made merely to increase the safety margin.
+
+## 7. Final visual regressions
+
+All three final-material images were inspected.
+
+| Scene/time | Evidence | Verdict |
 |---|---|---|
-| `TimeHint` ("Mantén T…", bottom-centre) | bottom | 0–107 |
-| Crosshair | screen centre | 432–647 |
-| `HealthPanel` (anchor (0,1), top-left) | top | 937–1020 |
-| `ClockPanel` (anchor (1,1), top-right) | top | 937–1020 |
+| Level01 Day, 563.643650568847 minutes / HUD 09:23 | `Run15_Level01_Day_Enemy_Material.png` | PASS: dark slate/plum body, hostile dark-red accents, visible shading; not neon or washed out |
+| Level01 Sunset, **1050 minutes / exactly 17:30** | `Run15_Level01_Sunset_Enemy_Material.png` | PASS: remains dark, silhouette legible against warm sky; no bloom halo or obvious luminous-body effect |
+| Level02 Night, **1260 minutes / exactly 21:00** | `Level02_Night_SilhouetteSample.png` | PASS: body is modestly lifted off immediate surroundings, still dark and appropriate; quantitative criterion passes |
 
-Therefore **mask row y == `WorldToScreenPoint` y is the identity**, and no `(1 - y)` mirror belongs anywhere in this path. The corrected sampler uses the identity. (`NightReadability`'s mirrored mapping was left untouched, as instructed; it still affects only criteria 1 and 2.)
+The cool body tone is somewhat more noticeable against the warm Sunset environment. It was assessed as coherent enough for the temporary graybox visual, not neon, washed out or obviously self-illuminated. No production-art quality claim is made.
 
-### 3.3 The corrected metric — mathematical definition
+Day/Sunset used one runtime-only frozen prefab probe about 4.5 m in front of the camera. The installed enemy's renderers were temporarily hidden to avoid duplicate bodies; normal input/controllers were disabled only in that visual-test session. All of this was discarded on exiting Play Mode. No scene or prefab was saved with the fixture.
 
-`NightSilhouetteSampler.Build` rasterises **every triangle of the enemy's own enabled renderers** through the gameplay camera with an edge-function fill into a screen-space mask:
+## 8. Full functional regression — Run 15
 
-```
-kind(x,y) = Body   if that pixel is covered by a renderer whose sharedMaterial asset is Enemy_GrayboxBody.mat
-          = Accent if covered by a renderer whose sharedMaterial asset is Enemy_GrayboxAccent.mat
-          = Other  if covered by any other material on the enemy
-          = None   otherwise
-```
+All functional checks passed in both existing scenes. Terminal evidence contains the exact results; highlights:
 
-Classification is by **material asset path** (`AssetDatabase.GetAssetPath`), so it is the enemy's real geometry that fills the mask, not a bounding volume. `Build` returns null if fewer than 500 body pixels are covered.
-
-`distance(x,y)` = Chebyshev pixel distance to the nearest non-`None` pixel, by two-pass chamfer, clamped at `margin + band + 1` (the clamp only affects pixels already beyond the band, so no selectable pixel is changed by it).
-
-`Measure(frame, mask, margin=8, band=20)` then reports, over a 1920×1080 frame:
-
-| Statistic | Pixel set |
-|---|---|
-| `bodyMean` / `bodyMax` / `bodyMin` | `kind == Body` **only** |
-| `accentMean` / `accentMax` | `kind == Accent` — reported separately, **never folded into the body mean** |
-| `backgroundMean` / `Max` / `Min` | `kind == None && distance > 8 && distance <= 28` |
-| `belowMean` / `besideMean` / `aboveMean` | that same band split by row: below `mask.minY`, inside the mask's rows (including the inter-leg gap), above `mask.maxY` |
-| `difference` | `bodyMean − backgroundMean` |
-
-Luma is `0.2126r + 0.7152g + 0.0722b`, unchanged. The requirement is unchanged:
-
-```
-bodyMean − backgroundMean >= +0.020
-```
-
-`margin = 8` px and `band = 20` px were declared as constants before any sample was taken and were not adjusted afterwards. The margin exists to clear the silhouette's own edge, its antialiasing and any bloom that belongs to the enemy rather than to its surroundings; the band is wide enough to average a real patch of surroundings.
-
-### 3.4 The validity control
-
-A second frame is captured through the **same mask** with `_EMISSION` disabled on throwaway runtime instances of the body renderers (`renderer.material` + `DisableKeyword("_EMISSION")`, restored and destroyed in a `finally`; **no asset is written**). This is a reduction from the shipped state, and it is what makes the verdict evidence about the enemy instead of an assertion about a rectangle.
-
-`bodyDrop = masked.bodyMean − unlit.bodyMean` must be `> 0` — a physical precondition, not a readability threshold. If switching the enemy's own emission off does not darken the pixels the mask calls the body, the mask is not measuring the enemy.
-
-**The control passed, decisively:**
-
-| Frame | Body mean | Background mean |
+| Area | Level01 | Level02 |
 |---|---|---|
-| Masked (shipped state) | **0.147** | **0.171** |
-| `_EMISSION` disabled on runtime instances | **0.066** | **0.171** |
+| Installed enemy config | Approved 75 HP / 3 m/s / 60 m detection / 1.6 m melee / 10 damage / 1 s cooldown unchanged | Same, PASS |
+| Runtime NavMesh | 579 vertices / 259 triangles, arena-confined | 453 vertices / 203 triangles, arena-confined |
+| Spawn sampling / paths | All four spawn markers sampled; PathComplete, corners within arena | All four sampled; PathComplete, corners within arena |
+| Cover navigation / chase | 30.02 m closed, 8.09 s, cover clearance 7.63 m, no stall or arena escape | 29.00 m closed, 5.99 s, clearance 1.43 m, no stall or escape |
+| Walk normal / T | 4.500 / 4.500 m/s | 4.500 / 4.500 m/s |
+| Weapon cadence normal / T | 0.2575 / 0.2614 s | 0.2580 / 0.2613 s |
+| Clock normal / T | 4.250 / 34.000 game-min/s, x8 | 1.500 / 12.000 game-min/s, x8 |
+| Melee damage | 100 -> 90 -> 80, exactly 10/hit, HUD 80/100 | Same, PASS |
+| Melee cooldown normal / T | 1.0008 / 1.0008 s | 1.0055 / 1.0050 s |
+| Clear LOS | Exactly 10 damage | Exactly 10 damage |
+| Blocked LOS | 50 HP held for 1.8 s, no attack event; damage resumed on clear LOS | Same, PASS |
+| Weapon damage/death | 75 -> 50 -> 25 -> 0, exactly three hits and exactly one death event | Same, PASS |
+| Post-death | Attack/nav/collision shutdown, no further damage, visual hidden after 0.75 s | Same, PASS |
 
-- `bodyDrop = +0.081` — the body pixels respond to the enemy's own emission, so the mask **is** on the enemy.
-- `backgroundDrop = 0.000` — the background band is completely independent of the enemy, so it contains no enemy pixels, no edge bleed and **no bloom spill from the emissive body**. The margin is adequate.
+Additional Level01 regression checks passed:
 
-This is the check the old AABB/ring method never had, and it is why the run-13 number can be read as a measurement rather than as an instrument artifact.
+- Out-of-range disengagement and re-engagement; no attacks beyond release range.
+- Player death 30 -> 0 in three hits at 10 damage, one death event and death HUD.
+- R retry reloads only the current level, destroys old player/enemy, restores player 100 HP and fresh enemy 75 HP.
+- Retry preserves authoritative session clock at **767.6466059780214**, not a reset to 09:00.
+- Test-only Level01 -> Level02 load preserves the same GameSession and destroys the previous scene's enemy.
 
----
+Across the suite:
 
-## 4. Run 12 → Run 13 comparison
+- One scene-local player, one enabled gameplay camera, one AudioListener, one GameSession, one test enemy and eight owned input actions; no duplicate ownership.
+- T accelerates only the clock, not movement, weapon cadence, physics, navigation or melee cooldown.
+- `Time.timeScale` remained 1; `Time.fixedDeltaTime` remained 0.0199999921.
+- Temporary blockers/probes cleared. No waves, portal gameplay, upgrades or Phase 5 implementation created.
+- No runtime errors or exceptions; harness-observed warnings: none.
 
-### 4.1 The corrected measurement (run 13, Level 02 night, 21:00)
+Phase 1–3 preservation is supported by the 33-file historical protected baseline, the expanded continuation baseline, and the regression checks above. Sprint/jump were not newly remeasured in this continuation; their code/prefab settings were not changed and the approved prior Phase 3 validation remains authoritative.
 
-Reproduced verbatim from `.Aura/Automation/Phase4RuntimeValidation.txt`:
+## 9. Protected-state audit
 
-```
-FAIL: Level 02 night silhouette readability .../Level02_Night_SilhouetteSample.png
-(21:00, enemy body silhouette at 2,9 m): Level02_CorruptedRuins: the enemy body does not read lighter
-than the ground and background it is seen against at 21:00 -
-masked body mean 0,147 / max 1,000 / min 0,023 from 114647 px;
-accent mean 0,112 / max 0,253 from 5008 px (excluded from the body mean);
-isolated background mean 0,171 / max 1,000 / min 0,051 from 41232 px outside a 8 px margin and
-inside a 20 px band (beside/between 0,159 from 30768 px, below the feet 0,251 from 6664 px,
-above the head 0,132 from 3800 px);
-body - background -0,024 (frame mean 0,134 / max 1,000);
-the mask covers 114647 body px and 5008 accent px in rows 69..655 and columns 824..1095 of the 1920x1080 frame;
-emission control (the same mask on a frame with _EMISSION disabled on runtime instances):
-body mean 0,066 (down 0,081), accent mean 0,063, background mean 0,171 (down 0,000);
-masked body mean - isolated background mean = -0,024, required >= 0.020.
-```
+### Game/scene protection
 
-**The enemy body is measured as darker than the surroundings it is seen against.** The requirement is +0.020; the measurement is **−0.024**, a shortfall of **0.044**.
+The expanded snapshot covers 173 existing files under Game (excluding editor harnesses), Scenes, Settings, ProjectSettings, plus the original silhouette sampler and input asset/meta. **171 are byte-identical**; the body material is the only intended product change. One unrelated project-setting difference is disclosed separately below.
 
-The background band decomposes as:
-
-| Part of the band | Pixels | Mean luma |
+| Asset | Inspected SHA256 | Final SHA256 |
 |---|---|---|
-| Below the feet (the floor at the enemy's own position) | 6664 | **0.251** |
-| Beside / between the legs | 30768 | 0.159 |
-| Above the head | 3800 | 0.132 |
-| **Whole band** | **41232** | **0.171** |
+| Body material | `9AADEFD09A59BF63ADC0765091224A921FC47CE8387225D0EB6A19941AD08E32` | `FF83001D212DC5C4BCAB531F76F79365C4D6235FDC0F2669ADC0B62B95814AEA` |
+| Accent material | `E127A2558564316E96D1DFF03E797DFEF0FAF5452405E6C9CB0C3174B3BEEA91` | unchanged |
+| Level01 scene | `761574D0BE2F86A4320E7DD98E994E66A797284056C335C7C6CECB626E05D466` | unchanged |
+| Level02 scene | `1CFCE4F9BAF366FC06C36E369A17FB3DBC99D97447091054332A5853C4A264AA` | unchanged |
 
-The band is dominated by a **bright floor immediately below and behind the enemy (0.251)**, which is far brighter than the enemy's emissive body (0.147). That, not the ring, is what defeats criterion 3.
+- `BasicEnemy.prefab`, enemy config, NavMesh assets, runtime scripts, DayNightCycle, day/night settings, lighting/render-pipeline/volume assets, input and player prefab are byte-identical in the expanded audit.
+- **Collider unchanged:** CapsuleCollider radius **0.4**, height **1.8**, Y direction **1**, center **(0, 0.9, 0)**, non-trigger, enabled. Prefab hash equality additionally protects its full serialized layout.
+- Level02 lighting, fog, exposure and scene file were not edited.
+- Historical Phase3Baseline audit: **33 protected files / 0 mismatches**, rechecked after all runtime sessions.
 
-### 4.2 Criterion summary
+### Unrelated setting discrepancy — not concealed or guessed away
 
-| # | Criterion | Run 12 (AABB/ring) | Run 13 (silhouette mask) | Result |
-|---|---|---|---|---|
-| 1 | `enemyMax >= 0.20` | 0.933 | 0.933 | **PASS** — but HUD-derived (see 4.4) |
-| 2 | `enemyMax − ringMean >= 0.06` | 0.800 | 0.800 | **PASS** — but HUD-derived (see 4.4) |
-| 3 | `bodyMean − backgroundMean >= +0.020` | 0.000 (AABB box vs ring) | **−0.024** (body silhouette vs isolated band) | **FAIL** — shortfall 0.044 |
+`ProjectSettings/VersionControlSettings.asset` changed during the continuation window:
 
-### 4.3 What run 12's 0.000 actually was
+- baseline: `E7BDA45BF7A394745FEE1316E6C71FA676004D591AD1F3AA247FD3E4CEB86071`
+- final: `E8884DACDC17EBF61EFF77D6AA150FB644F4D7132682DFEDD1A84F56B21F3DEC`
+- current mode: **Unity Version Control**, `m_TrackPackagesOutsideProject: 0`.
 
-Run 12's `enemyMean 0.133` and `ringMean 0.133` were **both** the emissive body level. The night-frame probe measured the body's emissive pixel value independently: sRGB of the linear emission `{0.011, 0.016, 0.028}` is **0.1324**, and 14.8 % of the frame sits at luma 0.12–0.15 — the body's own level. So the run-12 difference of exactly 0.000 was **not** an artifact of the rectangle symmetric-error-cancelling; it was, coincidentally, close to the truth.
+No VCS-setting operation was issued by this continuation. Its cause/original setting content was **not established**. A read-only candidate-hash check did not match the original hash, so no speculative restoration was made. This is an explicit handoff discrepancy, not a claimed protected-file equality or a Phase 4 gameplay change.
 
-The corrected measurement does not confirm that reading; it **worsens** it. The AABB box's background mixture had been flattering the enemy, because the box's corners fell on dark sky and dark mid-frame wall, while the enemy's real surroundings at its feet are the bright floor (0.251). Run 13 measures the real thing: **the emissive body is 0.024 darker than its surroundings.**
+## 10. Compilation, errors and final editor state
 
-Note also that the run-12 `ground patch max 0,078` — used in earlier editions to argue the environment was static — was sampled through the **mirrored** mapping (§3.1), i.e. not at the enemy's feet at all. The first correct measurement of the floor at the enemy's position is 0.251 (below-the-feet band mean).
+- Compilation checks clean after harness edits, after full Run 15 and after visual regressions.
+- Run 15 terminal evidence explicitly records no runtime errors/exceptions and no observed warnings.
+- The normal console retrieval connection was intermittently inconclusive during the final visual session. This was **not** interpreted as a clean result by itself.
+- A subsequent direct in-editor `UnityEditor.LogEntries.GetCountsByType` check completed successfully: **0 errors, 0 warnings**. `EditorUtility.scriptCompilationFailed` was false. Evidence driver: `.Aura/Automation/Phase4Run15Audit.cs`; result file: `.Aura/Automation/Phase4Run15FinalEditorState.txt`.
+- After Play Mode, transient in-memory scene dirtiness was discarded by reopening the saved Forest scene **only after verifying its original SHA256**. It was not saved over the protected scene.
+- Final state: **Edit Mode, Level01_CursedForest open, sceneDirty false, compiling false, compileFailed false, console errors 0 / warnings 0**. Runtime probes and hidden-renderer changes were discarded with their Play session.
 
-### 4.4 Criteria 1 and 2 remain HUD-derived
+## 11. Existing caveats retained, not silently redefined
 
-In the night frame the maximum possible body pixel is the emissive level, ≈0.132. An `enemyMax` of 0.933 **cannot** be an enemy pixel; it is the white crosshair and the HUD text, which lie inside the old sampled box. Criteria 1 and 2 therefore still pass on interface pixels, not on the enemy. They were left exactly as they were, per instruction, and are unchanged between runs. They are not evidence that the enemy is readable.
+1. The **old** frame-wide `NightReadability` criteria 1 and 2 still use the legacy projected-AABB/ring path and its documented vertical mapping/HUD caveats. They were deliberately not rewritten and their thresholds remain 0.20 / 0.06. Their Run 15 PASS is not presented as independent quantitative proof of body readability. Criterion 3 now has its own valid HUD-free silhouette evidence and unchanged +0.020 gate.
+2. Final criterion-3 margin is narrow, as quantified in section 6. Evidence establishes the specified acceptance sample and the three requested visual conditions, not every possible combat view.
+3. The unrelated VCS setting discrepancy remains explicitly reported; no invented original value was written.
 
-### 4.5 The night artifact frame (frame-wide line) in run 13
+## 12. Handoff / stopping point
 
-```
-PASS: Level 02 night readability .../Level02_Night_Enemy_Readable.png (21:00, graybox enemy at 3,8 m):
-enemy luminance mean 0,132 / max 0,933; adjacent background mean 0,132 / max 0,231;
-ground patch max 0,075; wall/pillar patch max 0,405 (sampled 175x375 px in 1920x1080).
-```
+**Phase 4 is complete:** the existing functional foundation remains passing, the HUD suppression defect is fixed, the real silhouette readability criterion passes without weakening it, all requested visual regressions pass, compilation is clean and no new runtime errors were found.
 
-This line now evaluates only criteria 1 and 2 (the criterion-C gate was removed from it and moved to the silhouette sample), which is why it reports PASS in run 13 where the same line reported FAIL in run 12.
+Plan step 4 in `Assets/.Aura/plans/juego_ti_university_mvp_v1.md` is now checked complete with an appended Run 15 completion note and this report as the acceptance evidence. Step 5 remains unchecked. Historical earlier plan notes describe their original checkpoint, not the final status here.
 
-### 4.6 No functional regression
-
-| | Run 12 | Run 13 |
-|---|---|---|
-| PASS | 74 | **75** |
-| FAIL | 1 | **1** |
-| Identity of the FAIL | frame-wide night readability, criterion C, 0.000 | night **silhouette** readability, criterion 3, −0.024 |
-
-The accounting is exact. Run 12's single failing line was the frame-wide night readability (verified in the preserved run-12 file). In run 13 that line became a PASS — it no longer evaluates criterion C — and exactly one new line (the silhouette sample) was added and failed. One line moved FAIL → PASS, one line was added as FAIL: 75 PASS / 1 FAIL. Because run 13's FAIL count is still exactly 1 and that one line is the new silhouette check, **no other check can have failed**, and no run-12 PASS was withdrawn. Runtime errors: none. Warnings observed: none.
-
----
-
-## 5. Functional acceptance results (run 13)
-
-**All functional checks passed.** Kept separate from the visual acceptance failure: the FAIL in §1/§4 is a readability measurement; nothing below failed.
-
-### 5.1 Level 01 — `Level01_CursedForest` (full suite PASS)
-
-| Area | Measured result |
-|---|---|
-| NavMesh | One `NavMeshSurface` on `LevelRoot/Environment`, `Level01_CursedForest_NavMesh.asset`, bake bounds `(41.10, 8.90, 41.10)`, runtime **579 verts / 259 tris**, confined to the arena (max \|x\| = 19.83, max \|z\| = 19.00) |
-| EnemySpawn validation | Spawn 1 `(-15.00, 0.00, 13.00)` → 0.067 m off-mesh, 34.63 m path, `PathComplete`; Spawn 2 `(0.00, 0.00, 16.00)` → 0.067 m, 29.00 m; Spawn 3 `(15.00, 0.00, 10.00)` → 0.067 m, 27.47 m; Spawn 4 `(-16.00, 0.00, -3.00)` → 0.067 m, 18.87 m. Every corner inside the arena |
-| Cover navigation | Baked cover blocks the straight 29.62 m spawn→player line (raycast hit at `(-7.05, 0.07, -0.33)`), so navigation turns through 4 corners over 34.03 m |
-| Boot / runtime counts | One scene-local player, one enabled gameplay camera, one AudioListener, one GameSession, one Phase 4 test enemy, eight owned input actions with no duplicate ownership |
-| Walk speed | 4.500 / 4.500 m/s normal / T (expected 4.5 both) |
-| Weapon cadence | 0.2728 / 0.2627 s normal / T (25 damage, 0.25 s interval) |
-| Physics | 0.968 / 0.958 m/s normal / T — unchanged by the clock accelerator |
-| Clock | 4.250 game-min/s normally and 34.000 with T held (×8), while physics, movement, cadence and navigation stayed untouched; `Time.timeScale` stayed 1, `fixedDeltaTime` 0.0199999921 |
-| Detection | Player at 25.00 m detected → Chase with an active NavMeshAgent; no attack fired at that range |
-| Chase | Closed 30.02 m to melee in 8.00 s, peak clearance 7.63 m around baked cover, cruise 2.942 m/s (2.692 m/s with T) from 1704/601 samples, never stalling > 1.5 s, never leaving the arena (max \|x\|,\|z\| = 15.00) |
-| Melee range | Entered Attack only at valid melee range (1.285 m) with clear line of sight |
-| 10 damage per hit | 100 → 90 → 80 HP, **exactly 10 damage per hit**, 2 attack events, HUD `80 / 100` |
-| ~1 second cooldown | **1.0010 s**, stand-off 1.204 m within the 1.60 m range (closest 1.204 m, floor 0.625 m), facing 0.0° |
-| T isolation | With T held the enemy landed 2 attacks on the **same 1.0042 s cooldown** as the measured 1.0010 s without T; player 80 → 60. The accelerator does not touch combat timing |
-| Clear LOS | Exactly 10 damage, 60 → 50 |
-| Blocked LOS | Cover across the eye→chest line: player held at 50 HP for **1.8 s** (> the 1.0 s cooldown) with **no attack event** — no damage through cover |
-| Resumed LOS damage | Damage resumed at exactly 10 per hit once the line was clear again, 50 → 40 |
-| Disengage / re-engage | Retreating 11.78 m returned the enemy to Chase within one sense tick and suppressed damage at 40 HP; it re-engaged only after closing back inside the 1.6 m range (1.37 m), with no attack beyond the 2.0 m release range |
-| Player death | 3 hits at 10 damage took the player 30 → 0; one death event and the death HUD observed |
-| R retry | Reloaded only the current level, destroyed the old player and enemy, restored 100 HP with one fresh enemy at 75 HP, and **preserved the session clock at 767.64270601177122** (not reset to 09:00) |
-| Weapon 75 → 50 → 25 → 0 | First hit through the real LMB path took the enemy 75 → 50 on its own capsule; the full sequence ran **75 → 50 → 25 → 0 over exactly three hits** totalling 75 damage |
-| Enemy death exactly once | **Exactly one death event** across the whole sequence |
-| Post-death shutdown | Attacks stopped, navigation and collision disabled, one death event, no further player damage, visual hidden after 0.75 s, no recurring exceptions |
-| Scene hand-off | The same scene-local enemy was used for navigation, melee, LOS, death/retry and the weapon sequence; the Level 01 → Level 02 load preserved the session and destroyed the previous scene's enemy with its scene |
-
-### 5.2 Level 02 — `Level02_CorruptedRuins` (full tail PASS)
-
-| Area | Measured result |
-|---|---|
-| NavMesh | One `NavMeshSurface` on `LevelRoot/Environment`, `Level02_CorruptedRuins_NavMesh.asset`, bake bounds `(41.10, 6.98, 41.10)`, runtime **453 verts / 203 tris**, confined to max \|x\| = 19.00, max \|z\| = 19.00 |
-| EnemySpawn validation | Spawn 1 `(-16.75, 0.00, 12.00)` → 0.089 m off-mesh, 33.52 m path, `PathComplete`; Spawn 2 `(0.00, 0.00, 16.00)` → 0.067 m, 29.32 m; Spawn 3 `(15.00, 0.00, 10.00)` → 0.070 m, 28.35 m; Spawn 4 `(-16.00, 0.00, -3.00)` → 0.067 m, 19.84 m |
-| Cover navigation | Cover blocks the straight 28.39 m spawn→player line (raycast hit at `(-0.25, 0.07, 13.33)`), forcing a 4-corner 28.65 m detour |
-| Walk / cadence / physics | 4.500 / 4.500 m/s · 0.2606 / 0.2599 s · 1.012 / 1.013 m/s — unchanged by the accelerator |
-| Clock | 1.500 → 12.000 game-min/s (×8 with T); reached **1260 min = 21:00** with HUD and visual state agreeing; `Time.timeScale` 1, `fixedDeltaTime` 0.0199999921 |
-| Detection | Player at 15.48 m detected → Chase with an active NavMeshAgent; no attack at that range |
-| Chase | Closed 29.00 m to melee in 5.76 s, peak clearance 1.42 m around baked cover, cruise 2.913 m/s (2.906 m/s with T) from 1133/589 samples, never leaving the arena (max \|x\|,\|z\| = 16.00) |
-| Melee range | Entered Attack only at valid melee range (1.233 m) with clear line of sight |
-| 10 damage per hit | 100 → 90 → 80 HP, **exactly 10 damage per hit**, 2 attack events, HUD `80 / 100` |
-| ~1 second cooldown | **1.0006 s**, stand-off 1.185 m within the 1.60 m range (closest 1.185 m, floor 0.625 m), facing 0.0° |
-| T isolation | With T held: 2 attacks on the **same 1.0050 s cooldown** as 1.0006 s without T; player 80 → 60 |
-| Clear LOS | Exactly 10 damage, 60 → 50 |
-| Blocked LOS | Player stayed at 50 HP for **1.8 s** (> the 1.0 s cooldown) with **no attack event** |
-| Resumed LOS damage | Exactly 10 per hit, 50 → 40 |
-| Weapon 75 → 50 → 25 → 0 | First hit via the real LMB path 75 → 50; sequence **75 → 50 → 25 → 0 over exactly three hits** |
-| Enemy death exactly once | **Exactly one death event** |
-| Post-death shutdown | Attacks stopped, navigation and collision disabled, one death event, no further player damage, visual hidden after 0.75 s, no recurring exceptions |
-| Runtime counts | One player, one enabled gameplay camera, one AudioListener, one GameSession, one Phase 4 test enemy, eight owned input actions, no duplicate ownership |
-| Cleanup | Temporary probes and blockers cleared; no gameplay enemy, wave, portal or upgrade object created |
-| **No runtime errors** | `Time.timeScale` stayed 1 and `Time.fixedDeltaTime` stayed 0.0199999921 for the whole run; **no runtime errors or exceptions**, warnings observed: **none** |
-
-**The chase-stall watchdog was re-armed around the new sample.** `NightSilhouette` deliberately holds the enemy still for about a second to take its two frames, so `ApproachTrial` restarts the stall timer from the enemy's post-sample position. Without that, the harness's own pause would have been reported as an enemy stall (the watchdog allows 1.5 s). The measured chase evidence above is otherwise untouched: both scenes still required 1704/601 and 1133/589 cruise samples and both met the ±0.4 m/s cruise bound. Continuous approach sampling is also suspended during the sample and the resumption frame is dropped (its `dt` exceeds the 0.25 s window), so the freeze cannot be recorded as navigation.
-
----
-
-## 6. Measurement-integrity caveats
-
-Recorded honestly rather than resolved by choosing a flattering rule.
-
-1. **The HUD is still drawn in the silhouette sample frame.** `NightSilhouette` disables the canvas found by `hud.GetComponentInParent<Canvas>()`, but the captured frame clearly still shows the `SALUD` panel, the `21:00 / Night` clock, the `Mantén T` hint and the crosshair. The stated premise "a frame the interface is not drawn over" is therefore **not fully satisfied**, and the cause was not instrumented. The crosshair sits on the enemy's chest, inside the body mask.
-   **This cannot explain the failure, and it can only have flattered the enemy.** The crosshair is a small bright feature inside a 114 647-pixel body sample; even generously assuming 2 000 interface pixels at ~0.5 luma, the body mean could be inflated by at most ≈0.006, against a shortfall of 0.044. Removing the interface would make the difference *more* negative, not less. The emission control is unaffected either way: the interface contributes identically to both frames, so the measured `bodyDrop` of +0.081 is purely the enemy's emission. The background band's 0.000 drop confirms no interface or enemy element in the band moved between frames.
-2. **The background band's brightest component is the floor at the enemy's feet (0.251).** This is a property of Level 02's night graybox floor slabs, not of the enemy, and it is what the criterion measures against — as the criterion asks.
-3. **Timing mismatch (pre-existing, not introduced here).** The frame-wide `NightReadability` sample is computed after its 0.45 s wait while the PNG was rendered earlier, so the enemy moves slightly between the render and the AABB read (run 13: 3.8 m reported for the frame-wide line, 2.9 m for the silhouette line). **This does not affect the silhouette measurement**, which freezes the enemy and the camera across both of its captures and its mask build, so mask and pixels agree by construction.
-4. **The mirrored-mapping defect in `NightReadability` remains** (§3.1). It was left in place by instruction, so criteria 1 and 2 are computed from the vertically flipped region. It does not affect the corrected criterion 3.
-5. **`enemyMax 0.933` in the silhouette sample** is the crosshair/interface white, not an enemy pixel (the emissive body ceiling is ≈0.132). Only the mean-based criterion 3 is used for the silhouette verdict.
-6. **Residual, unused by the verdict:** `masked` reports `bodyMax 1.000` and `backgroundMax 1.000`, both interface pixels. They do not enter `difference`.
-
----
-
-## 7. Protected-state audit
-
-| Audit | Result |
-|---|---|
-| Compile errors | **Clean** — `hasCompilationErrors: false`. (One first-compile error, `CS0119` on a `Path` name collision with the harness's own `Path(Transform)` method, was corrected to `System.IO.Path` before the run.) |
-| `Enemy_GrayboxBody.mat` / `Enemy_GrayboxAccent.mat` | **Byte-identical before and after the run** (§2) |
-| `Level01_CursedForest.unity` | **Byte-identical before and after** — `761574D0…D466`, 276710 bytes, the same values carried since run 11. No `SaveScene` was made |
-| `Level02_CorruptedRuins.unity` | **Byte-identical before and after** — `1CFCE4F9…264AA`, 271173 bytes |
-| `BasicEnemy` collider | **Unchanged.** `m_Radius: 0.4`, `m_Height: 1.8`, `m_Direction: 1` (**Y-Axis**), `m_Center: {x: 0, y: 0.9, z: 0}`, `m_IsTrigger: 0`, `m_Enabled: 1` |
-| Level 02 lighting / fog / exposure / `DayNightCycle` | **Untouched** — no code or scene edit; Level 02's scene file digest is unchanged |
-| Play Mode | **Stopped**; editor left in Edit Mode |
-| Runtime errors | None; warnings observed: none |
-
-**Scope note on the hash baseline.** `Assets/Scenes/Level01_CursedForest.unity`, `Assets/Scenes/Level02_CorruptedRuins.unity` and both enemy materials are absent from the 33-file `Phase3Baseline.txt`, so the 33-file audit does not cover them. Their protection rests on the before/after SHA256 equality tabulated in §2, taken in the same session, plus the absence of any `SaveScene` call.
-
----
-
-## 8. Screenshot inventory (15 artifacts)
-
-| File | Time / lighting | What it proves |
-|---|---|---|
-| `Level01_Enemy_Chasing.png` | Day, 540.0 min, 100 HP | Harness Day baseline: the enemy detected and chasing through the arena |
-| `Level01_Melee_Damage.png` | Day, 736.4 min, 80 HP | Melee contact: exactly 10 damage per hit, HUD `80 / 100` |
-| `Level01_Player_Damaged_HUD.png` | Day, 736.4 min, 80 HP | The HUD health readout tracks player damage correctly |
-| `Level01_CursedForest_Melee_ClearLOS.png` | Day, 764.4 min, 40 HP | Clear-LOS damage resumption after an obstructed interval |
-| `Level01_PlayerDeath_HUD.png` | Day, 767.6 min, 0 HP | Player death: 3 hits at 10 damage and the death HUD |
-| `Level01_Enemy_HitByWeapon.png` | Day, 790.9 min, 90 HP | First weapon hit through the real LMB path (75 → 50) |
-| `Level01_Enemy_Dead.png` | Day, 802.7 min, 90 HP | The 75 → 50 → 25 → 0 sequence ending in exactly one death event |
-| `Level01_Day_Enemy_Material.png` | Day, 624.45 min (10:24), 100 HP, probe 4.81 m | Material regression — Day: body renders normal dark-maroon, no emissive/neon regression |
-| `Level01_Sunset_Enemy_Material.png` | Sunset, exactly 1050 min (17:30), 100 HP, probe 4.81 m | Material regression — Sunset: scene coherent, enemy readable, no emissive/neon regression |
-| `Level02_Night_Enemy_Readable.png` | Night, 1260.0 min (21:00) | Frame-wide criteria 1 and 2 only (PASS, HUD-derived): mean 0.132 / max 0.933 vs ring 0.132 / 0.231 |
-| **`Level02_Night_SilhouetteSample.png`** | **Night, 1260.0 min, enemy at 2.9 m** | **The corrected criterion-3 measurement: body silhouette 0.147 vs isolated background 0.171 → −0.024** |
-| **`Level02_Night_SilhouetteSample_EmissionOff.png`** | **Night, 1260.0 min, same mask** | **The validity control: body 0.066, background 0.171 — proves the mask is on the enemy and the band is enemy-independent** |
-| `Level02_Night_Melee_Damage.png` | Night, 1260.0 min, 80 HP | Night melee: 10 damage/hit, 1.0006 s cooldown, stand-off 1.185 m |
-| `Level02_CorruptedRuins_Melee_ClearLOS.png` | Night, 1260.0 min, 40 HP | Night LOS: blocked for 1.8 s with no attack, then exactly 10 damage on resume |
-| `Level02_Enemy_HitByWeapon.png` | Night, 1260.0 min, 30 HP | Night weapon sequence 75 → 50 → 25 → 0 with exactly one death event |
-
-The two silhouette frames are new in run 13. All other artifacts were regenerated by the run.
-
----
-
-## 9. Remaining decision
-
-**The remaining Phase 4 blocker is only:**
-
-> **Night readability criterion 3** — `bodyMean − backgroundMean >= +0.020`, measured correctly in run 13 at **−0.024** (shortfall 0.044).
-
-The correction process is now finished and its outcome is unambiguous:
-
-- The measurement no longer depends on a projected rectangle: the body mean is taken over pixels the enemy's own body mesh covers, the accent pieces are reported separately, and the background comes from a band that begins outside the silhouette.
-- The measurement is **validated by its own control**: switching the enemy's emission off darkens exactly the pixels the mask calls the body (+0.081) and leaves the background band bit-for-bit as it was (0.000).
-- Under that valid instrument the enemy body is **darker** than the surroundings it is seen against at 21:00, because Level 02's night floor at the enemy's own feet (0.251) is brighter than the enemy's emissive body (0.147).
-
-**No material was changed in response, and no emission was increased.** No fix is proposed or applied in this report: no gameplay code, no material, no lighting, no fog, no exposure, no `DayNightCycle`, no harness assertion, no threshold, no NavMesh, and no Phase 1–3 system.
-
-Phase 4 is **not** marked complete, its acceptance condition remains unmet, and **Phase 5 must not start**.
+**Phase 5 has not started. Do not proceed automatically.** No further implementation or enhancement is included in this handoff.

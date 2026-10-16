@@ -1310,9 +1310,12 @@ public static class Phase4ValidationTools
         enemy.enabled = false;
         // The crosshair and the clock are drawn over the middle of the view, which is where the enemy is; a body
         // sample that included them would be measuring the interface. The artifact screenshot still carries the HUD.
-        Canvas canvas = hud.GetComponentInParent<Canvas>();
-        bool canvasWasEnabled = canvas != null && canvas.enabled;
-        if (canvas != null) canvas.enabled = false;
+        // GameHud lives on the player and constructs GameHudCanvas BELOW itself in Awake, not above it.
+        // Snapshot every owned canvas so nested HUD canvases are suppressed too, without disabling the player.
+        Canvas[] hudCanvases = hud.GetComponentsInChildren<Canvas>(true);
+        Require(hudCanvases.Length > 0, label + ": no child HUD canvas was found; refusing a HUD-contaminated sample.");
+        bool[] canvasWasEnabled = hudCanvases.Select(c => c.enabled).ToArray();
+        foreach (Canvas canvas in hudCanvases) canvas.enabled = false;
 
         List<Renderer> bodyRenderers = new List<Renderer>();
         List<Material> originals = new List<Material>();
@@ -1329,6 +1332,8 @@ public static class Phase4ValidationTools
         {
             yield return null;
             yield return null;
+            Require(All<Canvas>().All(c => !c.isActiveAndEnabled),
+                label + ": a canvas is still rendering during the quantitative silhouette sample.");
             yield return CaptureFile(sample);
 
             foreach (Renderer renderer in bodyRenderers)
@@ -1353,7 +1358,8 @@ public static class Phase4ValidationTools
         {
             for (int i = 0; i < bodyRenderers.Count; i++) if (bodyRenderers[i] != null) bodyRenderers[i].sharedMaterial = originals[i];
             for (int i = 0; i < instanced.Count; i++) if (instanced[i] != null) Object.Destroy(instanced[i]);
-            if (canvas != null) canvas.enabled = canvasWasEnabled;
+            for (int i = 0; i < hudCanvases.Length; i++)
+                if (hudCanvases[i] != null) hudCanvases[i].enabled = canvasWasEnabled[i];
             enemy.enabled = enemyWasEnabled;
             if (paused) agent.isStopped = agentWasStopped;
             samplingApproach = samplingWasOn;
@@ -1393,6 +1399,9 @@ public static class Phase4ValidationTools
                     string shape = "the mask covers " + mask.bodyPixels + " body px and " + mask.accentPixels +
                         " accent px in rows " + mask.minY + ".." + mask.maxY + " and columns " + mask.minX + ".." +
                         mask.maxX + " of the " + frame.width + "x" + frame.height + " frame";
+                    // Evidence only: persist full-precision values from the unchanged sampler, including failed trials.
+                    File.WriteAllText(sample + ".measurement.json", JsonUtility.ToJson(masked, true));
+                    File.WriteAllText(control + ".measurement.json", JsonUtility.ToJson(unlit, true));
                     float bodyDrop = masked.bodyMean - unlit.bodyMean;
                     float backgroundDrop = masked.backgroundMean - unlit.backgroundMean;
                     string emission = "emission control (the same mask on a frame with _EMISSION disabled on runtime " +
