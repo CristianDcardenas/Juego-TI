@@ -1,0 +1,2 @@
+Archived Run13 report, terminal/progress and screenshots; protected baseline 173 files.
+Shader Universal Render Pipeline/Lit; keywords _EMISSION; GI RealtimeEmissive; emission RGBA(0.011000, 0.016000, 0.028000, 1.000000); base RGBA(0.200000, 0.110000, 0.110000, 1.000000); collider radius 0,4; height 1,8; center (0.000000, 0.900000, 0.000000); direction 1; trigger False; enabled True
