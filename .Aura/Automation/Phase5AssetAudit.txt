@@ -1,0 +1,4 @@
+PASS: 33 protected Phase1/2/2.1 sources/config/materials/meshes/render settings/input meta byte-identical.
+PASS: BasicEnemy prefab and EnemyConfig_BasicEnemy (75 HP, 3 m/s, 60 m, 1.6 m, 10 dmg, 1 s) unchanged.
+PASS: Level01_CursedForest one WaveManager (3/4/5, 1.5s/6s, max 5, 4 markers), no stale test enemy, one player/camera/listener, baked NavMesh and arena signature intact.
+PASS: Level02_CorruptedRuins one WaveManager (3/4/5, 1.5s/6s, max 5, 4 markers), no stale test enemy, one player/camera/listener, baked NavMesh and arena signature intact.
