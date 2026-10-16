@@ -1,0 +1,3 @@
+PASS: Level01_CursedForest one scene-local Player prefab at marker, one active camera/listener; approved geometry, light/day-night configuration and profile unchanged.
+PASS: Level02_CorruptedRuins one scene-local Player prefab at marker, one active camera/listener; approved geometry, light/day-night configuration and profile unchanged.
+PASS: protected Phase1/2/2.1 files byte-identical; existing input actions/GUID retained; only Restart/R added; original Default colliders remain untouched and included in world hitscan mask.

@@ -1,0 +1,56 @@
+PASS
+PASS: Fresh Level01 boot = 540 / 09:00; scene-local Player, 100 health, one persistent GameSession.
+PASS: Evidence .Aura/Automation/Phase3Screenshots/Level01_FPS_Day_0900.png: 540 minutes/Day, gameplay camera + UGUI HUD.
+PASS: Level01_CursedForest W yaw=0 sprint=False T=False: 4,500 m/s; clock 4,250 game-min/s; physics 0,996 m/s.
+PASS: Level01_CursedForest S yaw=0 sprint=False T=False: 4,500 m/s; clock 4,250 game-min/s; physics 0,997 m/s.
+PASS: Level01_CursedForest A yaw=0 sprint=False T=False: 4,500 m/s; clock 4,250 game-min/s; physics 0,990 m/s.
+PASS: Level01_CursedForest D yaw=0 sprint=False T=False: 4,500 m/s; clock 4,250 game-min/s; physics 1,031 m/s.
+PASS: Level01_CursedForest W yaw=0 sprint=True T=False: 7,000 m/s; clock 4,250 game-min/s; physics 0,996 m/s.
+PASS: Level01_CursedForest W yaw=0 sprint=False T=True: 4,500 m/s; clock 34,000 game-min/s; physics 0,989 m/s.
+PASS: Level01_CursedForest W yaw=0 sprint=True T=True: 7,000 m/s; clock 34,000 game-min/s; physics 0,992 m/s.
+PASS: Level01_CursedForest W yaw=90 sprint=False T=False: 4,500 m/s; clock 4,250 game-min/s; physics 0,986 m/s.
+PASS: Level01: injected WASD/facing-relative movement; walk 4,500/4,500 m/s normal/T; sprint 7,000/7,000 m/s normal/T.
+PASS: Level01: real Input System mouse delta controls yaw/pitch; both +/-85 degree clamps passed.
+PASS: Level01: Space jump apex 0,976/0,976 m, flight 0,634/0,636 s normal/T; explicit gravity/grounding unchanged.
+PASS: Collision Boundary_N: stopped 1,110m forward (0,000m lateral slide past intermediate geometry), 0,390m from the tested Boundary_N face; no wall/pillar penetration.
+PASS: Collision Boundary_S: stopped 1,110m forward (0,000m lateral slide past intermediate geometry), 0,390m from the tested Boundary_S face; no wall/pillar penetration.
+PASS: Collision Boundary_W: stopped 1,110m forward (0,000m lateral slide past intermediate geometry), 0,390m from the tested Boundary_W face; no wall/pillar penetration.
+PASS: Collision Boundary_E: stopped 1,110m forward (0,000m lateral slide past intermediate geometry), 0,390m from the tested Boundary_E face; no wall/pillar penetration.
+PASS: Collision FallenTrunkCover_E: stopped 2,201m forward (0,658m lateral slide past intermediate geometry), 0,417m from the tested FallenTrunkCover_E face; no wall/pillar penetration.
+PASS: Level01: ground, all four boundaries and major cover block movement; simple-collider audit passed.
+PASS: Level01: Escape/click cursor flow, focus-loss held-T latch, and disable/re-enable input cleanup passed.
+PASS: Level01: 25-damage camera-centred LMB hitscan; cadence 0,2535/0,2543s normal/T; Player/IgnoreRaycast/triggers excluded, World occludes Enemy; muzzle and impact visible.
+PASS: Level01: player health/damage/heal/HUD passed.
+PASS: Evidence .Aura/Automation/Phase3Screenshots/Level01_FPS_Sunset_1730.png: 1050 minutes/Sunset, gameplay camera + UGUI HUD.
+PASS: FPS smoke at Sunset: grounded movement/jump and firing remain usable.
+PASS: Evidence .Aura/Automation/Phase3Screenshots/Level01_Death_HUD_1730.png: 1050 minutes/Sunset, gameplay camera + UGUI HUD.
+PASS: Level01 R retry: exact sceneLoaded snapshot 1050 -> 1050; same GameSession; new scene-local player; health100; one death/event; no held-input leak or duplicate callbacks.
+PASS: Level01 -> Level02 test-only scene load preserved the same session; no portal implemented.
+PASS: Level02_CorruptedRuins W yaw=0 sprint=False T=False: 4,500 m/s; clock 1,500 game-min/s; physics 0,993 m/s.
+PASS: Level02_CorruptedRuins S yaw=0 sprint=False T=False: 4,500 m/s; clock 1,500 game-min/s; physics 0,998 m/s.
+PASS: Level02_CorruptedRuins A yaw=0 sprint=False T=False: 4,500 m/s; clock 1,500 game-min/s; physics 0,999 m/s.
+PASS: Level02_CorruptedRuins D yaw=0 sprint=False T=False: 4,500 m/s; clock 1,500 game-min/s; physics 0,988 m/s.
+PASS: Level02_CorruptedRuins W yaw=0 sprint=True T=False: 7,000 m/s; clock 1,500 game-min/s; physics 0,982 m/s.
+PASS: Level02_CorruptedRuins W yaw=0 sprint=False T=True: 4,500 m/s; clock 12,000 game-min/s; physics 0,995 m/s.
+PASS: Level02_CorruptedRuins W yaw=0 sprint=True T=True: 7,000 m/s; clock 12,000 game-min/s; physics 0,999 m/s.
+PASS: Level02_CorruptedRuins W yaw=90 sprint=False T=False: 4,500 m/s; clock 1,500 game-min/s; physics 0,992 m/s.
+PASS: Level02: injected WASD/facing-relative movement; walk 4,500/4,500 m/s normal/T; sprint 7,000/7,000 m/s normal/T.
+PASS: Level02: real Input System mouse delta controls yaw/pitch; both +/-85 degree clamps passed.
+PASS: Level02: Space jump apex 0,970/0,973 m, flight 0,633/0,630 s normal/T; explicit gravity/grounding unchanged.
+PASS: Collision Boundary_N: stopped 1,110m forward (0,000m lateral slide past intermediate geometry), 0,390m from the tested Boundary_N face; no wall/pillar penetration.
+PASS: Collision Boundary_S: stopped 1,110m forward (0,000m lateral slide past intermediate geometry), 0,390m from the tested Boundary_S face; no wall/pillar penetration.
+PASS: Collision Boundary_W: stopped 1,110m forward (0,000m lateral slide past intermediate geometry), 0,390m from the tested Boundary_W face; no wall/pillar penetration.
+PASS: Collision Boundary_E: stopped 1,110m forward (0,000m lateral slide past intermediate geometry), 0,390m from the tested Boundary_E face; no wall/pillar penetration.
+PASS: Collision Cover_WestSarcophagus: stopped 1,110m forward (0,000m lateral slide past intermediate geometry), 0,390m from the tested Cover_WestSarcophagus face; no wall/pillar penetration.
+PASS: Collision InteriorBrokenScreen: stopped 2,060m forward (0,641m lateral slide past intermediate geometry), 0,390m from the tested InteriorBrokenScreen face; no wall/pillar penetration.
+PASS: Collision Pillar_2/Plinth: stopped 1,693m forward (0,000m lateral slide past intermediate geometry), 0,357m from the tested Plinth face; no wall/pillar penetration.
+PASS: Level02: ground, all four boundaries and major cover block movement; simple-collider audit passed.
+PASS: Level02: Escape/click cursor flow, focus-loss held-T latch, and disable/re-enable input cleanup passed.
+PASS: Level02: 25-damage camera-centred LMB hitscan; cadence 0,2560/0,2557s normal/T; Player/IgnoreRaycast/triggers excluded, World occludes Enemy; muzzle and impact visible.
+PASS: Level02: player health/damage/heal/HUD passed.
+PASS: Evidence .Aura/Automation/Phase3Screenshots/Level02_FPS_Night_2100.png: 1260 minutes/Night, gameplay camera + UGUI HUD.
+PASS: FPS smoke at Night: grounded movement/jump and firing remain usable.
+PASS: Evidence .Aura/Automation/Phase3Screenshots/Level02_Death_HUD_2100.png: 1260 minutes/Night, gameplay camera + UGUI HUD.
+PASS: Level02 R retry: exact sceneLoaded snapshot 1260 -> 1260; same GameSession; new scene-local player; health100; one death/event; no held-input leak or duplicate callbacks.
+PASS: Completed both scenes plus Day/Sunset/Night smoke checks. All temporary targets/probes removed; no gameplay enemies or portals created.
+PASS: Time.timeScale=1 and fixedDeltaTime=0.0199999921 throughout; no new runtime errors/exceptions.

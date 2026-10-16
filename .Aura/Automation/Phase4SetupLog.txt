@@ -1,0 +1,10 @@
+Phase 4 install
+preflight: Level01_CursedForest carried a stale scene-level dirty flag (0 authored component edits, no RenderSettings delta, graph equals the approved Phase 3 snapshot); accepted.
+config Assets/Game/Config/EnemyConfig_BasicEnemy.asset: 75 HP / 3 m/s / 60 m / 1.6 m / 10 dmg / 1 s
+prefab Assets/Game/Prefabs/Enemies/BasicEnemy.prefab: NavMeshAgent + CapsuleCollider + EnemyHealth + EnemyController + Visual (13 graybox parts, no visual colliders)
+navmesh Level01_CursedForest: Assets/Game/Navigation/Level01_CursedForest_NavMesh.asset; children/physics-colliders; agent=Humanoid(r=.5,h=2); sourceBounds size=(41.1, 8.900001, 41.1) center=(0, 3.8, 0); bytes=24476
+test enemy Level01_CursedForest: 1 instance only (no waves) at EnemySpawn_1 (-15, 0, 13)
+scene Level01_CursedForest: surface baked, test enemy at EnemySpawn_1, geometry pre-Phase-4 unchanged, saved.
+navmesh Level02_CorruptedRuins: Assets/Game/Navigation/Level02_CorruptedRuins_NavMesh.asset; children/physics-colliders; agent=Humanoid(r=.5,h=2); sourceBounds size=(41.1, 6.975, 41.1) center=(0, 2.83749986, 0); bytes=22448
+test enemy Level02_CorruptedRuins: 1 instance only (no waves) at EnemySpawn_2 (0, 0, 16)
+scene Level02_CorruptedRuins: surface baked, test enemy at EnemySpawn_2, geometry pre-Phase-4 unchanged, saved.

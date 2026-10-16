@@ -1,0 +1,1 @@
+PASS: four exact-time captures saved; geometry/camera unchanged; one shadowed directional plus two unshadowed local lights; no new runtime errors logged; temporary silhouette probes removed.

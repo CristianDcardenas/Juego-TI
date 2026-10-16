@@ -1,0 +1,4 @@
+Level02_Twilight_1900.png | minutes=1140 | state=Twilight | preview camera unchanged | sun intensity=0.4128 | fog density=0.01740 | exposure=0.85
+Level02_Twilight_1900_SilhouetteProbes.png | minutes=1140 | state=Twilight | preview camera unchanged | sun intensity=0.4128 | fog density=0.01740 | exposure=0.85
+Level02_Night_2100.png | minutes=1260 | state=Night | preview camera unchanged | sun intensity=0.3440 | fog density=0.01885 | exposure=0.85
+Level02_Night_2100_SilhouetteProbes.png | minutes=1260 | state=Night | preview camera unchanged | sun intensity=0.3440 | fog density=0.01885 | exposure=0.85

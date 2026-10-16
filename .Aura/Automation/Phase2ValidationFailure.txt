@@ -1,0 +1,4 @@
+FAIL stage 2: Real Input System T press activates acceleration.
+PASS: Fresh Level01 = 540 / 09:00, one session and one active-scene cycle.
+PASS: Screenshot: C:\Users\carde\Juego TI\.Aura\Automation\Phase2Screenshots\Level01_Day_0900.png | absolute minutes=540 | state=Day | scene=Level01_CursedForest
+PASS: Level01 normal: 4,250 game-min/s over 1,21 real seconds.

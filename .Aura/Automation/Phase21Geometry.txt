@@ -1,0 +1,104 @@
+LevelRoot|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Environment|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Environment/Ground|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Environment/Ground/ArenaGround_40x40m|(0, -0.3, 0)|(0, 0, 0, 1)|(40, 0.6, 40)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/Boundaries|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Environment/Boundaries/Boundary_N|(0, 0.8, 20)|(0, 0, 0, 1)|(41, 1.6, 1)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/Boundaries/Boundary_S|(0, 0.8, -20)|(0, 0, 0, 1)|(41, 1.6, 1)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/Boundaries/Boundary_W|(-20, 0.8, 0)|(0, 0, 0, 1)|(1, 1.6, 40)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/Boundaries/Boundary_E|(20, 0.8, 0)|(0, 0, 0, 1)|(1, 1.6, 40)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CourtyardPaving|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Environment/CourtyardPaving/CentralCourtInset|(0, 0.025, 1)|(0, 0, 0, 1)|(13, 0.05, 14)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CourtyardPaving/ProcessionalStep_0|(2, 0.045, -15)|(0, 0, 0, 1)|(4, 0.09, 1.8)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CourtyardPaving/ProcessionalStep_1|(2, 0.045, -12.9)|(0, 0, 0, 1)|(4, 0.09, 1.8)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CourtyardPaving/ProcessionalStep_2|(2, 0.045, -10.8)|(0, 0, 0, 1)|(4, 0.09, 1.8)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CourtyardPaving/ProcessionalStep_3|(2, 0.045, -8.700001)|(0, 0, 0, 1)|(4, 0.09, 1.8)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CourtyardPaving/ProcessionalStep_4|(2, 0.045, -6.60000038)|(0, 0, 0, 1)|(4, 0.09, 1.8)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CourtyardPaving/ProcessionalStep_5|(2, 0.045, -4.50000048)|(0, 0, 0, 1)|(4, 0.09, 1.8)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/BrokenWalls|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Environment/BrokenWalls/NorthWall_W|(-10, 2.6, 18.5)|(0, 0, 0, 1)|(15, 5.2, 1.3)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/BrokenWalls/NorthBrokenWing|(2, 1.5, 18.5)|(0, 0, 0, 1)|(6, 3, 1.3)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/BrokenWalls/EastWall_N|(18.2, 2, 11)|(0, 0, 0, 1)|(1.2, 4, 12)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/BrokenWalls/WestWall_S|(-18.2, 2, -6)|(0, 0, 0, 1)|(1.2, 4, 13)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/BrokenWalls/InteriorBrokenScreen|(-10, 1.3, 7)|(0, 0, 0, 1)|(1.1, 2.6, 7)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/PillarsAndFragments|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Environment/PillarsAndFragments/Pillar_0|(-7, 0, 11)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Environment/PillarsAndFragments/Pillar_0/Plinth|(0, 0.2, 0)|(0, 0, 0, 1)|(1.9, 0.4, 1.9)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/PillarsAndFragments/Pillar_0/Shaft|(0, 2.7, 0)|(0, 0, 0, 1)|(1.15, 2.3, 1.15)|mesh=Library/unity default resources/Cylinder/88
+LevelRoot/Environment/PillarsAndFragments/Pillar_0/Capital|(0, 5.1, 0)|(0, 0, 0, 1)|(1.7, 0.35, 1.7)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/PillarsAndFragments/Pillar_1|(6, 0, 11)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Environment/PillarsAndFragments/Pillar_1/Plinth|(0, 0.2, 0)|(0, 0, 0, 1)|(1.9, 0.4, 1.9)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/PillarsAndFragments/Pillar_1/Shaft|(0, 3.2, 0)|(0, 0, 0, 1)|(1.15, 2.8, 1.15)|mesh=Library/unity default resources/Cylinder/88
+LevelRoot/Environment/PillarsAndFragments/Pillar_1/Capital|(0, 6.1, 0)|(0, 0, 0, 1)|(1.7, 0.35, 1.7)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/PillarsAndFragments/Pillar_2|(-7, 0, -4)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Environment/PillarsAndFragments/Pillar_2/Plinth|(0, 0.2, 0)|(0, 0, 0, 1)|(1.9, 0.4, 1.9)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/PillarsAndFragments/Pillar_2/Shaft|(0, 1.4, 0)|(0, 0, 0, 1)|(1.15, 1, 1.15)|mesh=Library/unity default resources/Cylinder/88
+LevelRoot/Environment/PillarsAndFragments/Pillar_3|(6, 0, -4)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Environment/PillarsAndFragments/Pillar_3/Plinth|(0, 0.2, 0)|(0, 0, 0, 1)|(1.9, 0.4, 1.9)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/PillarsAndFragments/Pillar_3/Shaft|(0, 3.2, 0)|(0, 0, 0, 1)|(1.15, 2.8, 1.15)|mesh=Library/unity default resources/Cylinder/88
+LevelRoot/Environment/PillarsAndFragments/Pillar_3/Capital|(0, 6.1, 0)|(0, 0, 0, 1)|(1.7, 0.35, 1.7)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/PillarsAndFragments/Pillar_4|(14, 0, 6)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Environment/PillarsAndFragments/Pillar_4/Plinth|(0, 0.2, 0)|(0, 0, 0, 1)|(1.9, 0.4, 1.9)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/PillarsAndFragments/Pillar_4/Shaft|(0, 2.7, 0)|(0, 0, 0, 1)|(1.15, 2.3, 1.15)|mesh=Library/unity default resources/Cylinder/88
+LevelRoot/Environment/PillarsAndFragments/Pillar_4/Capital|(0, 5.1, 0)|(0, 0, 0, 1)|(1.7, 0.35, 1.7)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/PillarsAndFragments/Pillar_5|(-14, 0, 15)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Environment/PillarsAndFragments/Pillar_5/Plinth|(0, 0.2, 0)|(0, 0, 0, 1)|(1.9, 0.4, 1.9)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/PillarsAndFragments/Pillar_5/Shaft|(0, 3.2, 0)|(0, 0, 0, 1)|(1.15, 2.8, 1.15)|mesh=Library/unity default resources/Cylinder/88
+LevelRoot/Environment/PillarsAndFragments/Pillar_5/Capital|(0, 6.1, 0)|(0, 0, 0, 1)|(1.7, 0.35, 1.7)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/PillarsAndFragments/BrokenLintel|(-0.5, 5.4, 11)|(0, 0, 0, 1)|(13, 0.65, 1.2)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/LowCover|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Environment/LowCover/Cover_WestSarcophagus|(-8, 0.65, -8)|(0, 0, 0, 1)|(2.5, 1.3, 4)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/LowCover/Cover_EastBrokenWall|(10, 0.6, -1)|(0, 0, 0, 1)|(5, 1.2, 1.3)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/LowCover/Cover_NorthRubbleBlock|(1, 0.55, 12)|(0, 0, 0, 1)|(3.6, 1.1, 1.4)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/LowCover/Cover_WestRubbleBlock|(-12, 0.5, 1)|(0, 0, 0, 1)|(3, 1, 2)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/Rubble|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Environment/Rubble/Rubble_0|(-15, 0.3, 12)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_1|(-12.4, 0.3, 12)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_2|(-9.8, 0.3, 12)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_3|(-15, 0.3, 13.3)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_4|(-12.4, 0.3, 13.3)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_5|(-9.8, 0.3, 13.3)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_6|(-15, 0.3, 14.6)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_7|(-12.4, 0.3, 14.6)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_8|(-9.8, 0.3, 14.6)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_9|(10, 0.3, 15)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_10|(12.2, 0.3, 7)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_11|(14.4, 0.3, 9)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_12|(10, 0.3, 11)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_13|(12.2, 0.3, 13)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_14|(14.4, 0.3, 15)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_15|(10, 0.3, 7)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_16|(12.2, 0.3, 9)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/Rubble/Rubble_17|(14.4, 0.3, 11)|(0, 0, 0, 1)|(1.4, 0.6, 1.3)|mesh=Assets/Game/Models/GrayboxRock.asset/GrayboxRock/24
+LevelRoot/Environment/CorruptionPlaceholders|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Environment/CorruptionPlaceholders/InlaidCorruption_0|(-4.7, 0.065, -1)|(0, 0.1736482, 0, 0.9848078)|(0.12, 0.03, 1.7)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CorruptionPlaceholders/InlaidCorruption_1|(-4.7, 0.065, 1.7)|(0, -0.21643962, 0, 0.976296)|(0.12, 0.03, 1.7)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CorruptionPlaceholders/InlaidCorruption_2|(-4.7, 0.065, 4.4)|(0, 0.1736482, 0, 0.9848078)|(0.12, 0.03, 1.7)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CorruptionPlaceholders/InlaidCorruption_3|(-4.7, 0.065, 7.10000038)|(0, -0.21643962, 0, 0.976296)|(0.12, 0.03, 1.7)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CorruptionPlaceholders/InlaidCorruption_4|(4.7, 0.065, -1)|(0, 0.1736482, 0, 0.9848078)|(0.12, 0.03, 1.7)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CorruptionPlaceholders/InlaidCorruption_5|(4.7, 0.065, 1.7)|(0, -0.21643962, 0, 0.976296)|(0.12, 0.03, 1.7)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CorruptionPlaceholders/InlaidCorruption_6|(4.7, 0.065, 4.4)|(0, 0.1736482, 0, 0.9848078)|(0.12, 0.03, 1.7)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CorruptionPlaceholders/InlaidCorruption_7|(4.7, 0.065, 7.10000038)|(0, -0.21643962, 0, 0.976296)|(0.12, 0.03, 1.7)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CorruptionPlaceholders/CorruptedObelisk_0|(-9, 1, 7)|(0.02030671, 0.2580212, 0.0757856742, 0.962948263)|(0.35, 2, 0.35)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CorruptionPlaceholders/CorruptedObelisk_1|(11, 1.2, 7)|(0.0112895286, 0.258572727, 0.0421330966, 0.96500653)|(0.35, 2.4, 0.35)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CorruptionPlaceholders/CorruptedObelisk_2|(-9, 1.4, -3)|(0.00225859368, 0.258809179, 0.008429186, 0.965889037)|(0.35, 2.8, 0.35)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Environment/CorruptionPlaceholders/CorruptedObelisk_3|(11, 1.6, -3)|(-0.00677509373, 0.258730352, -0.0252849944, 0.9655948)|(0.35, 3.2, 0.35)|mesh=Library/unity default resources/Cube/24
+LevelRoot/FutureGameplayMarkers|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/FutureGameplayMarkers/PlayerSpawn|(0, 0.05, -13)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/FutureGameplayMarkers/EnemySpawns|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/FutureGameplayMarkers/EnemySpawns/EnemySpawn_1|(-15, 0, 13)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/FutureGameplayMarkers/EnemySpawns/EnemySpawn_2|(0, 0, 16)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/FutureGameplayMarkers/EnemySpawns/EnemySpawn_3|(15, 0, 10)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/FutureGameplayMarkers/EnemySpawns/EnemySpawn_4|(-16, 0, -3)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY|(12, 0, 15)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/PortalReservationPad|(0, 0.06, 0)|(0, 0, 0, 1)|(4, 0.12, 3)|mesh=Library/unity default resources/Cube/24
+LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/ReservedFrame_Left|(-1.7, 1.7, 0)|(0, 0, 0, 1)|(0.45, 3.4, 0.5)|mesh=Library/unity default resources/Cube/24
+LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/ReservedFrame_Right|(1.7, 1.7, 0)|(0, 0, 0, 1)|(0.45, 3.4, 0.5)|mesh=Library/unity default resources/Cube/24
+LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/ReservedFrame_Top|(0, 3.45, 0)|(0, 0, 0, 1)|(3.85, 0.45, 0.5)|mesh=Library/unity default resources/Cube/24
+LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/ReservedLocationStripe|(0, 0.13, -1)|(0, 0, 0, 1)|(2.8, 0.04, 0.18)|mesh=Library/unity default resources/Cube/24
+LevelRoot/Lighting|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Lighting/Sun|(0, 0, 0)|(0.0134483669, -0.7596134, 0.0157151334, 0.650046)|(1, 1, 1)
+LevelRoot/Lighting/CorruptionFill_Violet|(-9, 2, 7)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Lighting/CorruptionFill_Cyan|(11, 2, -3)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Phase2Preview_ONLY_NoPlayerController|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)
+LevelRoot/Phase2Preview_ONLY_NoPlayerController/PreviewCamera|(-11, 5.5, -17)|(0.06717847, 0.246492922, -0.0171301086, 0.966661751)|(1, 1, 1)|camera=76/0.15/160

@@ -1,0 +1,18 @@
+PASS: Main Phase2 acceptance chain PASS; six screenshots saved.
+PASS: Fresh Level01 = 540 / 09:00, one session and one active-scene cycle.
+PASS: Screenshot: C:\Users\carde\Juego TI\.Aura\Automation\Phase2Screenshots\Level01_Day_0900.png | absolute minutes=540 | state=Day | scene=Level01_CursedForest
+PASS: Level01 normal: 4,250 game-min/s over 1,20 real seconds.
+PASS: Level01 T held: 34,000 game-min/s over 1,20 real seconds.
+PASS: T only accelerates clock; Rigidbody stayed ~1m/s, Time.timeScale/fixedDeltaTime unchanged.
+PASS: Level01 T released: 4,250 game-min/s over 1,10 real seconds.
+PASS: Screenshot: C:\Users\carde\Juego TI\.Aura\Automation\Phase2Screenshots\Level01_Afternoon_1500.png | absolute minutes=900 | state=Afternoon | scene=Level01_CursedForest
+PASS: Screenshot: C:\Users\carde\Juego TI\.Aura\Automation\Phase2Screenshots\Level01_Sunset_1730.png | absolute minutes=1050 | state=Sunset | scene=Level01_CursedForest
+PASS: Forest 1050 ceiling and existing-later 1080 preservation; captures 540/900/1050.
+PASS: Screenshot: C:\Users\carde\Juego TI\.Aura\Automation\Phase2Screenshots\Level02_Sunset_1800.png | absolute minutes=1080 | state=Sunset | scene=Level02_CorruptedRuins
+PASS: Level02 normal: 1,500 game-min/s over 1,20 real seconds.
+PASS: Level02 T held: 12,000 game-min/s over 1,20 real seconds.
+PASS: Screenshot: C:\Users\carde\Juego TI\.Aura\Automation\Phase2Screenshots\Level02_Twilight_1900.png | absolute minutes=1140 | state=Twilight | scene=Level02_CorruptedRuins
+PASS: Screenshot: C:\Users\carde\Juego TI\.Aura\Automation\Phase2Screenshots\Level02_Night_2100.png | absolute minutes=1260 | state=Night | scene=Level02_CorruptedRuins
+PASS: Same owner: Forest -> Ruins -> Ruins retry -> Forest -> Ruins; exact snapshots1080/1260/1320; no duplicate clocks.
+PASS: Sun/ambient/sky/fog interpolate all5 keys; same-time ruins darker/foggier; night ambient retained.
+PASS: No new runtime errors; Time.timeScale/fixedDeltaTime unchanged throughout.

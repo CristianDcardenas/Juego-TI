@@ -1,0 +1,4 @@
+PASS: Direct Level02 cold-entry PASS.
+PASS: Direct Level02 Editor start = 1080 / 18:00, UsedEditorFallback=true; clear warning emitted by Awake.
+PASS: Cold-start clock advances after fallback, no reset.
+PASS: No new runtime errors; Time.timeScale/fixedDeltaTime unchanged throughout.

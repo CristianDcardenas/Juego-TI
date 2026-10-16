@@ -1,0 +1,167 @@
+# ============================================================
+# UNITY - ARCHIVOS Y CARPETAS GENERADOS
+# ============================================================
+
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# Capturas y grabaciones generadas por Unity
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Builds generados
+[Bb]uild/
+[Bb]uilds/
+
+# Objetos exportados
+ExportedObj/
+
+
+# ============================================================
+# UNITY / IDE - ARCHIVOS GENERADOS
+# ============================================================
+
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.sln.iml
+*.slnx
+
+
+# ============================================================
+# VISUAL STUDIO
+# ============================================================
+
+.vs/
+
+
+# ============================================================
+# VISUAL STUDIO CODE
+# ============================================================
+
+.vscode/
+
+
+# ============================================================
+# JETBRAINS RIDER / IDEA
+# ============================================================
+
+.idea/
+
+
+# ============================================================
+# GRADLE / ANDROID
+# ============================================================
+
+.gradle/
+
+# Android build outputs
+*.apk
+*.aab
+
+
+# ============================================================
+# UNITY BUILD / EXPORT FILES
+# ============================================================
+
+*.unitypackage
+*.app
+
+
+# ============================================================
+# CRASH / DEBUG / TEMP
+# ============================================================
+
+sysinfo.txt
+crashlytics-build.properties
+
+*.log
+*.tmp
+*.bak
+*.swp
+
+
+# ============================================================
+# SISTEMA OPERATIVO - WINDOWS
+# ============================================================
+
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+
+# ============================================================
+# SISTEMA OPERATIVO - macOS
+# ============================================================
+
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+
+# ============================================================
+# SISTEMA OPERATIVO - LINUX
+# ============================================================
+
+*~
+.directory
+
+
+# ============================================================
+# NUGET / PAQUETES GENERADOS LOCALMENTE
+# ============================================================
+
+
+*.nupkg
+
+
+# ============================================================
+# PROFILER / PERFORMANCE
+# ============================================================
+
+*.raw
+*.data
+*.snap
+
+
+# ============================================================
+# ARCHIVOS DE BACKUP DEL EDITOR
+# ============================================================
+
+[Bb]ackup/
+[Bb]ackups/
+
+
+# ============================================================
+# IMPORTANTE:
+#
+# NO ignoramos:
+#
+# Assets/
+# Packages/
+# ProjectSettings/
+#
+# Tampoco ignoramos .Aura/ porque queremos conservar los
+# informes, automatizaciones y evidencias del proyecto para
+# que los compañeros puedan continuar el trabajo.
+# ============================================================
+# Aura package local cache
+Packages/Aura/

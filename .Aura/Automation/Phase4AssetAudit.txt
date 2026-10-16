@@ -1,0 +1,4 @@
+PASS: 33 protected Phase1/2/2.1 sources/config/materials/meshes/render settings/input meta byte-identical.
+PASS: BasicEnemy prefab = NavMeshAgent(Humanoid, 3 m/s, stop 1.6) + CapsuleCollider(1.8/0.4) + EnemyHealth + EnemyController + collider-free graybox Visual.
+PASS: Level01_CursedForest one baked NavMeshSurface, one validation enemy at EnemySpawn_1, one prefab player, one camera/listener, signature stable.
+PASS: Level02_CorruptedRuins one baked NavMeshSurface, one validation enemy at EnemySpawn_2, one prefab player, one camera/listener, signature stable.
