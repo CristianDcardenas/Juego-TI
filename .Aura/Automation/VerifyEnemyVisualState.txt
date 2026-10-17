@@ -1,0 +1,85 @@
+Phase 7 - enemy visual state verification (after the material rebuild)
+
+--- materials
+  EnemyLeaf01_Bark.mat
+    guid 510bb5ff388caef43a0086bbae008bee  shader Universal Render Pipeline/Lit
+    base (0.152,0.098,0.064)  emission (0.035,0.050,0.088)  smoothness 0.14
+    memory _EMISSION ON   disk m_ValidKeywords: - _EMISSION
+  EnemyLeaf01_Moss.mat
+    guid 92cb1588e91e68c4695c9e867367abd3  shader Universal Render Pipeline/Lit
+    base (0.086,0.121,0.070)  emission (0.000,0.000,0.000)  smoothness 0.12
+    memory _EMISSION ON   disk m_ValidKeywords: - _EMISSION
+  EnemyLeaf01_Corruption.mat
+    guid 532ed2f4102c778429579513e530fec6  shader Universal Render Pipeline/Lit
+    base (0.105,0.042,0.150)  emission (0.290,0.085,0.430)  smoothness 0.20
+    memory _EMISSION ON   disk m_ValidKeywords: - _EMISSION
+  EnemyLeaf01_Eyes.mat
+    guid c76eee8ceb583c84d9b0321b6215e32e  shader Universal Render Pipeline/Lit
+    base (0.140,0.055,0.205)  emission (0.560,0.165,0.860)  smoothness 0.28
+    memory _EMISSION ON   disk m_ValidKeywords: - _EMISSION
+  Enemy_GrayboxBody.mat
+    guid eb18c9da43f9ddf4dbbf2e6eb71490e5  shader Universal Render Pipeline/Lit
+    base (0.200,0.110,0.110)  emission (0.035,0.050,0.088)  smoothness 0.50
+    memory _EMISSION ON   disk m_ValidKeywords: - _EMISSION
+  Enemy_GrayboxAccent.mat
+    guid 01592bf2f0d669c43972cc2d767281f4  shader Universal Render Pipeline/Lit
+    base (0.450,0.120,0.060)  emission (1.600,0.320,0.140)  smoothness 0.50
+    memory _EMISSION OFF   disk m_ValidKeywords: []
+
+--- Assets/Game/Prefabs/Enemies/BasicEnemy_Level01.prefab
+  guid 82c06f2005c501d4f958ef919e79caae
+  root components: 5
+    Transform
+    NavMeshAgent
+    CapsuleCollider
+    EnemyHealth
+    EnemyController
+  capsule: r 0.40 h 1.80 c (0.00,0.90,0.00)
+  colliders total   : 1
+  colliders off root: 0
+  rigidbodies       : 0
+  navmesh agents    : 1
+  visual children   : 8
+    Body         tris 310 v 930  mesh EnemyLeaf01_Body  mat EnemyLeaf01_Bark  path Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Bark.mat
+    Legs         tris 444 v 1332  mesh EnemyLeaf01_Legs  mat EnemyLeaf01_Bark  path Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Bark.mat
+    Arms         tris 124 v 372  mesh EnemyLeaf01_Arms  mat EnemyLeaf01_Bark  path Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Bark.mat
+    Hands        tris 160 v 480  mesh EnemyLeaf01_Hands  mat EnemyLeaf01_Bark  path Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Bark.mat
+    Branches     tris 140 v 420  mesh EnemyLeaf01_Branches  mat EnemyLeaf01_Bark  path Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Bark.mat
+    Vegetation   tris 72 v 216  mesh EnemyLeaf01_Vegetation  mat EnemyLeaf01_Moss  path Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Moss.mat
+    Corruption   tris 56 v 168  mesh EnemyLeaf01_Corruption  mat EnemyLeaf01_Corruption  path Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Corruption.mat
+    Eyes         tris 8 v 24  mesh EnemyLeaf01_Eyes  mat EnemyLeaf01_Eyes  path Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Eyes.mat
+  totals            : 8 renderers, 1314 tris, 3942 verts, 0 scripts on visual children
+
+--- Assets/Game/Config/EnemyConfig_BasicEnemy.asset
+  m_Script = EnemyConfig
+  maxHealth = 75.000
+  moveSpeed = 3.000
+  acceleration = 12.000
+  angularSpeed = 480.000
+  senseInterval = 0.200
+  detectionRange = 60.000
+  meleeRange = 1.600
+  meleeReleaseRange = 2.000
+  damage = 10.000
+  attackCooldown = 1.000
+  attackFacingTolerance = 35.000
+  turnSpeed = 540.000
+  eyeHeight = 1.500
+  targetAimHeight = 1.000
+  deathVisualLifetime = 0.750
+
+--- Assets/Game/Prefabs/Enemies/BasicEnemy.prefab (Level02 still uses this one)
+  visual children: 12
+    Body         v 550  mat Enemy_GrayboxBody
+    Shoulders    v 24  mat Enemy_GrayboxBody
+    Neck         v 88  mat Enemy_GrayboxBody
+    Head         v 515  mat Enemy_GrayboxBody
+    Horn_L       v 24  mat Enemy_GrayboxAccent
+    Horn_R       v 24  mat Enemy_GrayboxAccent
+    Eye_L        v 515  mat Enemy_GrayboxAccent
+    Eye_R        v 515  mat Enemy_GrayboxAccent
+    Arm_L        v 550  mat Enemy_GrayboxBody
+    Arm_R        v 550  mat Enemy_GrayboxBody
+    Claw_L       v 24  mat Enemy_GrayboxAccent
+    Claw_R       v 24  mat Enemy_GrayboxAccent
+

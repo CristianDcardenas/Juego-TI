@@ -1,0 +1,40 @@
+APPLY - Level02 art pass (ancient corrupted dark-fantasy ruins)
+scene: Assets/Scenes/Level02_CorruptedRuins.unity
+
+STAGE B (materials + UV-correct swap meshes)
+  material slots swapped : 0   already P7: 301
+  mesh swaps applied     : 0
+  unmapped (left as-is)  : 1
+      Graybox_Marker x1
+
+STAGE C (VisualRuins)
+spawned objects                : 229
+VisualRuins renderers          : 229
+VisualRuins colliders          : 0   (contract: 0)
+environment renderers          : 297 -> 298   (outside VisualRuins 69 -> 69)
+environment colliders          : 54 -> 54   (must be equal)
+materials used (9), all existing P7_ assets:
+    P7_Bark                   13
+    P7_CorruptionViolet       47
+    P7_Distant                19
+    P7_DistantCold            7
+    P7_Foliage                6
+    P7_Rock                   12
+    P7_RuinsDark              67
+    P7_RuinsGround            6
+    P7_RuinsStone             52
+
+world plain: 280 m polar grid, flat under the arena, rolling beyond 42 m
+edge band: 19 wall/archway/buttress fragments + 10 rubble fans just outside the boundary
+gate: L02A_ArchGate 12.2 x 14.85 m at (12, 0, 20.60), outside the north boundary
+gate seal: L02A_GateSeal sealing the reserved portal frame opening at (12, 0.12, 15.00)
+interior height: 12 fragments stacked on the existing collidable walls (unreachable, no colliders)
+secondary landmarks: shattered watchtower (SW), broken colossus (W), grand stair terrace (E)
+background: 4 arcades, 6 ruin walls, 10 towers, 7 arch fragments, 8 archways (r 25..45)
+ground detail: 16 paving overlays, 14 ankle-high debris clusters
+corruption: 11 floor fissures, 8 crystal clusters, 10 tendrils - violet only, no new lights
+organic: 7 dead trees, 6 fallen limbs, 6 brambles, 4 distant silhouettes (ruin band only)
+
+--- CHECKS ---
+  no problems detected
+scene saved: True

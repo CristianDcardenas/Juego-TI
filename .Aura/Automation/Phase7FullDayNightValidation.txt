@@ -1,0 +1,128 @@
+Phase 7 full day/night cycle & night gate — runtime validation
+================================================================
+Project: C:\Users\carde\Juego TI   (Unity 6000.6.3f1, URP)
+Scenes : Assets/Scenes/Level01_CursedForest.unity
+         Assets/Scenes/Level02_CorruptedRuins.unity
+Verdict: PASS
+
+Clock model under test
+  owner            : Assets/Game/Scripts/Game/GameSession.cs (sole authority, DontDestroyOnLoad)
+  CurrentTime      : monotonic ABSOLUTE game minutes, unbounded, never moved backwards
+  MinutesPerDay    : 1440
+  DayStartTime     : 540 (09:00)
+  local time       : GameSession.LocalTimeOfDay(abs) = abs % 1440 (positive modulo)
+  forward jump API : GameSession.AdvanceToNextOccurrenceOfTimeOfDay(local)   (never moves backwards)
+  presentation     : DayNightCycle.RefreshPresentation() -> DayNightSettings.Evaluate(abs) each 0.1 s
+  NO ceiling       : neither scene clamps advancement; the repeating day is derived with modulo
+  NO 18:00 floor   : Level02 is no longer entered at 1080; both scenes cold-start and hand off at 540
+
+[1] Cold start — PASS
+  Phase7CycleSceneAuthor re-authored both scenes and re-read them from disk after saving:
+    Level01_CursedForest : minutesPerRealSecond 4,25  accelerationMultiplier 8
+                           editorColdStartMinutes = 540 (09:00 local)
+                           Portal -> Level02_CorruptedRuins.unity handoffLocalMinutes = 540
+                           verified + saved
+    Level02_CorruptedRuins : minutesPerRealSecond 1,5  accelerationMultiplier 8
+                           editorColdStartMinutes = 540 (09:00 local)      [was 1080 = 18:00]
+                           LevelPortal count = 0
+                           verified + saved
+  Evidence: .Aura/Automation/Phase7CycleSceneAuthor.txt (23 lines, "done")
+
+  Runtime confirmation of the Level02 cold start (fresh Play Mode entry, no session carried in):
+    session resolved at 544,78 absolute minutes = 09:04 local, i.e. the 09:00 floor — not 18:00.
+  Evidence: .Aura/Automation/Phase7FullDayNightScreenshots/Level02_PlateStatus.txt line "session"
+
+[2] No ceiling — the clock keeps going past the old Phase 2/2.1/6 limits — PASS
+  Level01 ladder (one uninterrupted monotonic walk, no reset, no re-derivation from local time):
+    1800,00 abs (06:00 Dawn) -> 1980,00 (09:00 Day) -> 2490,00 (17:30 Sunset)
+    -> 2700,00 (21:00 Night) -> 3420,00 (09:00 Day, FOLLOWING cycle)
+  The final stop is 3420 abs = 2 days 09:00: the old 1050 / 17:30 "progression ceiling" was passed
+  twice in a single run without any snap, clamp or backwards correction.
+  Level02 ladder: identical 1800,00 -> 1980,00 -> 2490,00 -> 2700,00 -> 3420,00, also monotonic,
+  and 3420 > the old 1260 / 21:00 "progression ceiling".
+  Every stop was asserted at capture time against its target local minute (tolerance 1,0 min): 0 mismatches.
+  Evidence: Level01_PlateStatus.txt / Level02_PlateStatus.txt (10 "requested ... -> moved True" lines,
+  10 "capture" lines, 0 "MISMATCH" lines)
+
+[3] Midnight is interpolated, never snapped — PASS
+  Continuity(step = 1 minute) over a full day:
+    max sun-intensity step            0,0137  (at abs 390)
+    max sun-colour step               0,0191  (at abs 330)
+    sun intensity wrap error          0,0000  (23:59 -> 00:00)
+    sun colour wrap error             0,0001
+    sun yaw wrap error                0,019 deg (one monotonic turn, -35 -> -395 == -35)
+    repeatExact                       True
+    noBackwardsWrap                   True
+  DeepNight 0 / PreDawn 300 is a smooth segment pair, so 00:00 is a normal interpolation, not a key snap.
+
+[4] Rates and T acceleration — PASS
+  Level01, live hold of the real T key (InputSystem.QueueStateEvent, not a setter):
+    643,9745 -> 2226,0694 absolute minutes in 46,5322 s  =  observedRate 34,0000 game-min/s
+    expectedAccel 34,0000 (4,25 x 8)   gameTimeScale 1,0000   crossing midnight survived
+  Level02, deterministic measure (focus-independent):
+    normalRate 1,5000   acceleratedRate 12,0000   ratio 8,0000
+  T accelerates ONLY the global clock: Time.timeScale stays 1,0000, fixedDeltaTime 0,02, and every
+  gameplay tuning value reads identically with T held and released
+  (walkSpeed 4,5, sprintSpeed 7,0, weapon.damage 25,0, interval 0,25, spawnDelay 1,5,
+   interWave 6,0, enemy.moveSpeed 3,0, cooldown 1,0). No gameplay script reads GameSession/CurrentTime.
+
+[5] Portal handoff is forward-only — PASS
+  From absolute 5018,7667 (11:38 on the second day) the Level01 portal advanced the clock to
+    clockAtStart  6300,0000  (09:00 next occurrence)
+    clockAtArrival 6300,0227
+    movedBackwards False
+    fadeOutSeconds 0,8770   fadeInSeconds 0,3482 (unscaled)
+  Level02 arrived in its own Day presentation (sun 1,135, ambientSky 0,433/0,426/0,621,
+  fog 0,0123) — the per-level identity multipliers are preserved, the clock is not re-derived.
+
+[6] Retry / reload keeps the session — PASS
+  Retry at local 1335 (22:15): scene reload -> absolute 9981,5390 (22:21), sessionSame True.
+  GameSession is not reset by a reload or a retry.
+
+[7] Authoritative night gate — UNCHANGED and PASS
+  Source of record: .Aura/Automation/Phase4Run14Target/Baseline_HudFree.txt
+    "masked body mean - isolated background mean = 0,033, required >= 0.020"
+    full-HD, HUD-free, 8 px margin, 20 px band, 1920x1080 preset index 3
+    body mean 0,227 / max 0,327 / min 0,055 from 121965 px
+    accent mean 0,110 / max 0,291 from 6310 px (excluded from the body mean)
+    isolated background mean 0,194 (beside 0,194 / below feet 0,192 / above head 0,196)
+    emission control: body 0,088 (down 0,139), background 0,194 (down 0,000)
+    "Clock: 1260; ... distance 2,897658; HUD restored True; runtime errors 0"
+  Pre-fix contrast for comparison (archived): Baseline_HudFree_FullHD_Exact.txt
+    bodyMean 0.14563 / backgroundMean 0.15746 / difference -0.01183  (below the 0.020 requirement)
+  The gate threshold, its margin/band and its 1920x1080 preset condition were NOT relaxed.
+
+[8] Plate set — PASS (10/10, deterministic named files)
+  Driver: .Aura/Automation/Phase7FullDayNightPlates.cs
+    freezes gameplay (FpsInput, FpsPlayerController, HitscanWeapon, WaveManager, EnemyController,
+    EnemyHealth disabled), heals the player to 100, suspends the day/night clock, fixes the camera,
+    then advances with AdvanceToNextOccurrenceOfTimeOfDay + RefreshPresentation() per stop and
+    writes one explicitly named PNG per stop. Time.timeScale is not touched.
+  Output: .Aura/Automation/Phase7FullDayNightScreenshots/
+    Level01_01_Dawn_06-00.png     1.716.596 B   abs 1800,00  Dawn    sun 0,450 rgb 1,000/0,600/0,420  ambientSky 0,620/0,560/0,620  fog 0,0150
+    Level01_02_Day_09-00.png      1.981.499 B   abs 1980,00  Day     sun 1,450 rgb 1,000/0,960/0,850  ambientSky 0,480/0,600/0,720  fog 0,0080
+    Level01_03_Sunset_17-30.png   1.690.422 B   abs 2490,00  Sunset  sun 0,720 rgb 1,000/0,400/0,170  ambientSky 0,600/0,480/0,560  fog 0,0130
+    Level01_04_Night_21-00.png    1.582.988 B   abs 2700,00  Night   sun 0,100 rgb 0,360/0,520/0,950  ambientSky 0,520/0,600/0,760  fog 0,0190
+    Level01_05_NextDay_09-00.png  1.978.857 B   abs 3420,00  Day     sun 1,450 rgb 1,000/0,960/0,850  ambientSky 0,480/0,600/0,720  fog 0,0080
+    Level02_01_Dawn_06-00.png     1.088.164 B   abs 1800,00  Dawn    sun 0,533 rgb 0,820/0,484/0,431  ambientSky 0,505/0,439/0,586  fog 0,0189
+    Level02_02_Day_09-00.png      1.225.871 B   abs 1980,00  Day     sun 1,135 rgb 0,820/0,702/0,764  ambientSky 0,433/0,426/0,621  fog 0,0123
+    Level02_03_Sunset_17-30.png   1.011.777 B   abs 2490,00  Sunset  sun 0,619 rgb 0,820/0,312/0,167  ambientSky 0,433/0,329/0,483  fog 0,0189
+    Level02_04_Night_21-00.png    1.078.832 B   abs 2700,00  Night   sun 0,344 rgb 0,451/0,530/0,902  ambientSky 0,462/0,501/0,768  fog 0,0189
+    Level02_05_NextDay_09-00.png  1.225.987 B   abs 3420,00  Day     sun 1,135 rgb 0,820/0,702/0,764  ambientSky 0,433/0,426/0,621  fog 0,0123
+  All ten frames are 1920x1080, same fixed camera (0,00, 1,69, -13,00), euler (0,00, 0,00, 0,00),
+  fov 76,0; only the clock differs between plates, so any luma difference in a pair is the cycle.
+  Level01 vs Level02 at the same local minute differ by design: L02 applies atmosphereTint
+  0,82/0,78/0,98, ambientMultiplier 0,88, fogMultiplier 1,45, sunlightMultiplier 0,86
+  (e.g. Day key 1,32 -> applied 1,1352; L01 Day 1,45 -> applied 1,450).
+
+[9] Compilation and runtime errors — PASS
+  check_compile_errors: "No compile errors" after the scene authoring and after the plate pass.
+  Both plate runs reported "runtime errors 0" and finished with reason "complete" (captures=5 each).
+
+Known limitation (unchanged, documented, not new)
+  Level02 twilight/night remains a readability limitation for FPS combat by design of the corrupted
+  night palette; the gate exists precisely to prove the enemy is still separable there.
+
+Not re-verified here (deliberately paused)
+  Phase 7 Stages D/E were not started. Phase7GateArm.RestoreView() was never called; the recorded and
+  the target Game View index were both 3, so nothing was left inconsistent.

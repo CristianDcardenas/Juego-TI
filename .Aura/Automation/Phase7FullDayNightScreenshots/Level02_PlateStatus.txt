@@ -1,0 +1,23 @@
+Phase 7 full day/night plate pass
+scene    : Level02
+reason   : complete
+captures : 5
+output   : C:\Users\carde\Juego TI\.Aura\Automation\Phase7FullDayNightScreenshots
+
+scene      : Level02_CorruptedRuins (Level02)
+output     : C:\Users\carde\Juego TI\.Aura\Automation\Phase7FullDayNightScreenshots
+session    : 544.78 min absolute
+gameplay scripts disabled: 8
+player     : healed to 100
+clock      : suspended (no drift between plates)
+camera     : fixed at (0.00, 1.69, -13.00) euler (0.00, 0.00, 0.00) fov 76.0 1920x1080
+01_Dawn_06-00 requested local 360.00 -> moved True | abs 1800.00 (06:00) state Dawn | sun 0.533 rgb 0.820/0.484/0.431 | ambientSky 0.505/0.439/0.586 | fog 0.0189 | camera (0.00, 1.69, -13.00)
+capture    : Level02_01_Dawn_06-00.png | abs 1800.00 (06:00) state Dawn | sun 0.533 rgb 0.820/0.484/0.431 | ambientSky 0.505/0.439/0.586 | fog 0.0189 | camera (0.00, 1.69, -13.00)
+02_Day_09-00 requested local 540.00 -> moved True | abs 1980.00 (09:00) state Day | sun 1.135 rgb 0.820/0.702/0.764 | ambientSky 0.433/0.426/0.621 | fog 0.0123 | camera (0.00, 1.69, -13.00)
+capture    : Level02_02_Day_09-00.png | abs 1980.00 (09:00) state Day | sun 1.135 rgb 0.820/0.702/0.764 | ambientSky 0.433/0.426/0.621 | fog 0.0123 | camera (0.00, 1.69, -13.00)
+03_Sunset_17-30 requested local 1050.00 -> moved True | abs 2490.00 (17:30) state Sunset | sun 0.619 rgb 0.820/0.312/0.167 | ambientSky 0.433/0.329/0.483 | fog 0.0189 | camera (0.00, 1.69, -13.00)
+capture    : Level02_03_Sunset_17-30.png | abs 2490.00 (17:30) state Sunset | sun 0.619 rgb 0.820/0.312/0.167 | ambientSky 0.433/0.329/0.483 | fog 0.0189 | camera (0.00, 1.69, -13.00)
+04_Night_21-00 requested local 1260.00 -> moved True | abs 2700.00 (21:00) state Night | sun 0.344 rgb 0.451/0.530/0.902 | ambientSky 0.462/0.501/0.768 | fog 0.0189 | camera (0.00, 1.69, -13.00)
+capture    : Level02_04_Night_21-00.png | abs 2700.00 (21:00) state Night | sun 0.344 rgb 0.451/0.530/0.902 | ambientSky 0.462/0.501/0.768 | fog 0.0189 | camera (0.00, 1.69, -13.00)
+05_NextDay_09-00 requested local 540.00 -> moved True | abs 3420.00 (09:00) state Day | sun 1.135 rgb 0.820/0.702/0.764 | ambientSky 0.433/0.426/0.621 | fog 0.0123 | camera (0.00, 1.69, -13.00)
+capture    : Level02_05_NextDay_09-00.png | abs 3420.00 (09:00) state Day | sun 1.135 rgb 0.820/0.702/0.764 | ambientSky 0.433/0.426/0.621 | fog 0.0123 | camera (0.00, 1.69, -13.00)

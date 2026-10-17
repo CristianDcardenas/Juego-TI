@@ -1,0 +1,37 @@
+=== A. LineRenderer / TrailRenderer / ParticleSystem / VisualEffect IN SCENE ===
+  total=0
+  skybox=GrayboxSky
+
+=== B. PROJECTED SHAPE: PRINCIPAL AXIS ELONGATION (len > 350 px, ratio > 12) ===
+camera pos=(0.00, 1.70, -13.00) euler=(0.00, 0.00, 0.00) fov=76
+  Shrub_48               ratio=52.1 lenPx~93286.5 mid(-15298.4,-451.5) mat=P7_Foliage
+      LevelRoot/Environment/VisualRedo/Understory/Shrub_48
+  WallSkirt_24           ratio=18.2 lenPx~13577.3 mid(-5611.9,291.8) mat=P7_Distant
+      LevelRoot/Environment/VisualRedo/SkyClosure/WallSkirt_24
+  Debris_28              ratio=16.4 lenPx~12330.4 mid(-2938.7,-277.3) mat=P7_Bark
+      LevelRoot/Environment/VisualRedo/GroundLitter/Debris_28
+  FormRubble_0           ratio=21 lenPx~9369.8 mid(10217.9,-876.5) mat=P7_RuinsDark
+      LevelRoot/Environment/VisualRedo/Landmarks/FormRubble_0
+  Root_05                ratio=41.6 lenPx~3676.1 mid(4111.4,222.1) mat=P7_Bark
+      LevelRoot/Environment/VisualRedo/GroundLitter/Root_05
+  Debris_07              ratio=33.6 lenPx~4296 mid(-4294.9,-7.3) mat=P7_Bark
+      LevelRoot/Environment/VisualRedo/GroundLitter/Debris_07
+  Floor_16               ratio=18 lenPx~7959 mid(2341.7,244.4) mat=P7_ForestPath
+      LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_16
+  Boulder_31             ratio=13.4 lenPx~10671 mid(6240.5,-1027.6) mat=P7_Rock
+      LevelRoot/Environment/VisualRedo/GroundLitter/Boulder_31
+  Crown                  ratio=15.2 lenPx~8239.4 mid(3923.8,1739) mat=P7_Distant
+      LevelRoot/Environment/VisualRedo/ForestWall/Tree_30/Crown
+  Fern_34                ratio=13.7 lenPx~8575.2 mid(-4530.9,-137.2) mat=P7_Foliage
+      LevelRoot/Environment/VisualRedo/Understory/Fern_34
+  RootBridge_06          ratio=38.2 lenPx~2927.2 mid(-972.2,347.7) mat=P7_Bark
+      LevelRoot/Environment/VisualRedo/GroundLitter/RootBridge_06
+  ShrubDark_20           ratio=15 lenPx~6469.1 mid(-5023.9,-146.3) mat=P7_Distant
+      LevelRoot/Environment/VisualRedo/Understory/ShrubDark_20
+  Crown                  ratio=13.4 lenPx~7125.2 mid(4481.6,1647.8) mat=P7_Distant
+      LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_30/Crown
+  Debris_27              ratio=24.1 lenPx~3664.7 mid(-3453.9,111.6) mat=P7_Bark
+      LevelRoot/Environment/VisualRedo/GroundLitter/Debris_27
+  Damp_04                ratio=26 lenPx~2719.6 mid(-1442.8,137.2) mat=P7_RuinsDark
+      LevelRoot/Environment/VisualRedo/GroundCarpet/Damp_04
+  candidates=34

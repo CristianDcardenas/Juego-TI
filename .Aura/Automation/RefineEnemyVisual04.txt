@@ -1,0 +1,67 @@
+=== VISUAL04 REFINEMENT - MESHES REWRITTEN IN PLACE ===
+  Body         tris=168   verts=504   min(-0.4088,0.8821,-0.2046) max(0.5039,1.732,0.3455)
+  Branches     tris=168   verts=504   min(-0.394,1.44,-0.1325) max(0.5541,2.1686,0.1428)
+  Arms         tris=72    verts=216   min(-0.4196,0.7197,-0.0748) max(0.4533,1.3963,0.1792)
+  Hands        tris=168   verts=504   min(-0.4275,0.4437,0.087) max(0.4499,0.7665,0.3985)
+  Legs         tris=192   verts=576   min(-0.3011,0.003,-0.1323) max(0.3244,0.9777,0.3168)
+  Vegetation   tris=72    verts=216   min(-0.4256,0.9811,-0.2451) max(0.2269,1.8127,0.1602)
+  Corruption   tris=72    verts=216   min(-0.4049,0.7819,0.0112) max(0.4347,1.4213,0.3278)
+  Eyes         tris=24    verts=72    min(-0.1072,1.5671,0.2671) max(0.1072,1.6355,0.294)
+  TOTAL tris=936 verts=2808   (Visual03 total was tris=936 -> UNCHANGED)
+
+=== RE-READ AFTER REFRESH ===
+  Body         tris=168 verts=504 normals=504 uv=504
+  Branches     tris=168 verts=504 normals=504 uv=504
+  Arms         tris=72 verts=216 normals=216 uv=216
+  Hands        tris=168 verts=504 normals=504 uv=504
+  Legs         tris=192 verts=576 normals=576 uv=576
+  Vegetation   tris=72 verts=216 normals=216 uv=216
+  Corruption   tris=72 verts=216 normals=216 uv=216
+  Eyes         tris=24 verts=72 normals=72 uv=72
+  TOTAL tris=936 verts=2808
+  combined min(-0.4275,0.003,-0.2451) max(0.5541,2.1686,0.3985)
+  height=2.1656 width=0.9816 depth=0.6436
+  feetFloorOK=True
+  maxAbsX=0.5541  (capsule radius 0.40 - feet must stay inside, claws may overhang slightly)
+  maxZ=0.3985 minZ=-0.2451
+  backInsideCapsuleX=False
+
+=== MATERIALS (read only, must be unchanged) ===
+  EnemyLeaf01_Bark           base(0.128,0.074,0.042) emiss(0.062,0.034,0.014) luma=0.0385 _EMISSION=ON smooth=0.14
+  EnemyLeaf01_Moss           base(0.086,0.121,0.07) emiss(0,0,0) luma=0 _EMISSION=ON smooth=0.12
+  EnemyLeaf01_Corruption     base(0.105,0.042,0.15) emiss(0.29,0.085,0.43) luma=0.1535 _EMISSION=ON smooth=0.2
+  EnemyLeaf01_Eyes           base(0.14,0.055,0.205) emiss(0.56,0.165,0.86) luma=0.2992 _EMISSION=ON smooth=0.28
+  Enemy_GrayboxBody          base(0.2,0.11,0.11) emiss(0.0346,0.0503,0.0881) luma=0.0497 _EMISSION=ON smooth=0.5
+  Enemy_GrayboxAccent        base(0.45,0.12,0.06) emiss(1.6,0.32,0.14) luma=0.5791 _EMISSION=OFF smooth=0.5
+
+=== GAMEPLAY ROOT (read only, must be unchanged) ===
+  root components: 5
+    Transform
+    NavMeshAgent
+    CapsuleCollider
+    EnemyHealth
+    EnemyController
+  CapsuleCollider radius=0.4 height=1.8 center=(0, 0.9, 0) direction=1 isTrigger=False
+  NavMeshAgent speed=3 accel=12 radius=0.4 height=1.8 stopDist=1.6 angularSpeed=480
+  rigidbodies=0
+  Visual: children=8 renderers=8 colliders=0 monoBehaviours=0 materials=4
+    Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Bark.mat
+    Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Moss.mat
+    Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Corruption.mat
+    Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Eyes.mat
+  EnemyController.config -> Assets/Game/Config/EnemyConfig_BasicEnemy.asset
+    maxHealth = 75
+    moveSpeed = 3
+    acceleration = 12
+    angularSpeed = 480
+    senseInterval = 0.2
+    detectionRange = 60
+    meleeRange = 1.6
+    meleeReleaseRange = 2
+    damage = 10
+    attackCooldown = 1
+    attackFacingTolerance = 35
+    turnSpeed = 540
+    eyeHeight = 1.5
+    targetAimHeight = 1
+    deathVisualLifetime = 0.75

@@ -1,0 +1,23 @@
+Phase 7 full-day-cycle scene authoring
+======================================
+
+[Level01_CursedForest]
+  DayNightCycle (Sun)
+    minutesPerRealSecond  = 4,25
+    accelerationMultiplier= 8
+    editorColdStartMinutes = 540 (09:00 local)
+    settings              = Assets/Game/Config/DayNightSettings.asset
+  LevelPortal count = 1
+    Portal -> 'Assets/Scenes/Level02_CorruptedRuins.unity' handoffLocalMinutes=540
+  verified + saved (Level01)
+
+[Level02_CorruptedRuins]
+  DayNightCycle (Sun)
+    minutesPerRealSecond  = 1,5
+    accelerationMultiplier= 8
+    editorColdStartMinutes = 540 (09:00 local)
+    settings              = Assets/Game/Config/DayNightSettings_Level02.asset
+  LevelPortal count = 0
+  verified + saved (Level02)
+
+done

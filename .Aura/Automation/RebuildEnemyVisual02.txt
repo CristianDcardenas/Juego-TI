@@ -1,0 +1,32 @@
+=== MESHES REBUILT IN PLACE (same asset paths, same GUIDs) ===
+  Body         tris=168   verts=504   min(-0.406,0.8895,-0.2165) max(0.5021,1.735,0.297)
+  Branches     tris=168   verts=504   min(-0.365,1.4472,-0.1224) max(0.5487,2.1532,0.1376)
+  Arms         tris=72    verts=216   min(-0.4481,0.7183,-0.0876) max(0.4596,1.395,0.1904)
+  Hands        tris=168   verts=504   min(-0.5566,0.4276,0.0968) max(0.5619,0.7572,0.3668)
+  Legs         tris=192   verts=576   min(-0.3108,-0.0472,-0.1114) max(0.3114,0.9763,0.2878)
+  Vegetation   tris=72    verts=216   min(-0.4246,0.961,-0.1609) max(0.2106,1.8066,0.1544)
+  Corruption   tris=72    verts=216   min(-0.415,0.7788,0.0301) max(0.507,1.4394,0.2679)
+  Eyes         tris=24    verts=72    min(-0.1043,1.57,0.2421) max(0.1043,1.6462,0.272)
+  TOTAL tris=936  verts=2808
+
+=== RE-READ AFTER REFRESH ===
+  Body         tris=168 verts=504 normals=504 uv=504
+  Branches     tris=168 verts=504 normals=504 uv=504
+  Arms         tris=72 verts=216 normals=216 uv=216
+  Hands        tris=168 verts=504 normals=504 uv=504
+  Legs         tris=192 verts=576 normals=576 uv=576
+  Vegetation   tris=72 verts=216 normals=216 uv=216
+  Corruption   tris=72 verts=216 normals=216 uv=216
+  Eyes         tris=24 verts=72 normals=72 uv=72
+  TOTAL tris=936 verts=2808
+  combined bounds min(-0.5566,-0.0472,-0.2165) max(0.5619,2.1532,0.3668)
+  height=2.2005  width=1.1185  depth=0.5834
+
+=== BARK MATERIAL ===
+  before base(0.152,0.098,0.064) emiss(0.0346,0.0503,0.0881) luma=0.0497
+  after  base(0.128,0.074,0.042) emiss(0.062,0.034,0.014) luma=0.0385
+  _EMISSION=ON  smooth=0.14  metal=0
+
+=== PROTECTED ASSET CHECK ===
+  Enemy_GrayboxBody base(0.2,0.11,0.11) emiss(0.0346,0.0503,0.0881) _EMISSION=ON
+  Enemy_GrayboxAccent base(0.45,0.12,0.06) emiss(1.6,0.32,0.14) _EMISSION=OFF

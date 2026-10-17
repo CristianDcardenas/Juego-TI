@@ -1,0 +1,19 @@
+Level01 enemy turnaround
+reason   : complete
+captures : 5
+output   : C:\Users\carde\Juego TI\.Aura\Automation\Phase7Level01EnemyShots
+
+scene      : Level01_CursedForest
+studio     : (0.00, 600.00, 0.00)  (outside the level)
+renderers  : 8   verts 3942   tris 1314
+materials  : 4   Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Bark.mat, Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Moss.mat, Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Corruption.mat, Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Eyes.mat
+bounds     : size (0.81, 2.02, 0.60) centre (-0.01, 601.01, 0.13)
+environment: lights off 5, cameras off 1, canvases off 1, daynight off 1
+capture    : RenderTexture 1080x1440 AA4, 3.6 m, fov 40.0, elevation 6.0 deg
+exposure   : ambient 1.50, key 3.50 / fill 1.50 / rim 1.20 / bounce 0.80, specular off (capture only; no asset touched)
+
+F01_Front  yaw   0  cam (0.00, 601.39, 3.58)  bg 42/42/45  bodyLuma 0.2181  content 16.1%  89067 B  -> F01_Front.png
+F02_FrontThreeQuarter  yaw  40  cam (2.30, 601.39, 2.74)  bg 42/42/45  bodyLuma 0.2239  content 14.9%  90718 B  -> F02_FrontThreeQuarter.png
+F03_Side  yaw  90  cam (3.58, 601.39, 0.00)  bg 42/42/45  bodyLuma 0.2361  content 9.6%  77622 B  -> F03_Side.png
+F04_BackThreeQuarter  yaw 140  cam (2.30, 601.39, -2.74)  bg 42/42/45  bodyLuma 0.2725  content 14.1%  92828 B  -> F04_BackThreeQuarter.png
+F05_Back  yaw 180  cam (0.00, 601.39, -3.58)  bg 42/42/45  bodyLuma 0.2886  content 14.7%  90789 B  -> F05_Back.png

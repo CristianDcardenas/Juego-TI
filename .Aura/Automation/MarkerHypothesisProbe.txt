@@ -1,0 +1,10 @@
+Phase 7 - URP AssetVersion marker hypothesis
+
+copied      : Assets/Game/Materials/Enemy_GrayboxBody.mat -> Assets/Game/Materials/__MarkerProbe.mat
+marker      : present in the copied file
+after save  : _EMISSION ON   shaderKeywords [_EMISSION]   base (0.152,0.098,0.064)  emission (0.035,0.050,0.088)
+file block  : m_ValidKeywords: - _EMISSION
+after import: _EMISSION ON   shaderKeywords [_EMISSION]   base (0.152,0.098,0.064)  emission (0.035,0.050,0.088)  smoothness 0.14
+file block  : m_ValidKeywords: - _EMISSION
+
+conclusion  : CONFIRMED - a material copied from one that carries the AssetVersion marker keeps _EMISSION through a reimport.

@@ -17,8 +17,8 @@ namespace JuegoTI.World
         [SerializeField] private Material skyboxTemplate;
         [SerializeField] private InputActionAsset inputActions;
         [SerializeField, Min(0)] private float minutesPerRealSecond = 4.25f;
-        [SerializeField, Min(0)] private double progressionCeiling = 1050d;
         [SerializeField, Min(1)] private float accelerationMultiplier = 8f;
+        [Tooltip("Editor-only cold-start alignment: local time of day (540 = 09:00) applied only when no session exists yet. Zero disables it.")]
         [SerializeField, Min(0)] private double editorColdStartMinutes;
         [SerializeField] private Color atmosphereTint = Color.white;
         [SerializeField, Range(.25f, 1.5f)] private float ambientMultiplier = 1f;
@@ -41,8 +41,8 @@ namespace JuegoTI.World
         private string lastVisualState;
 
         public double ObservedTime => session != null ? session.CurrentTime : 0d;
+        public double LocalTimeOfDay => session != null ? GameSession.LocalTimeOfDay(session.CurrentTime) : 0d;
         public float MinutesPerRealSecond => minutesPerRealSecond;
-        public double ProgressionCeiling => progressionCeiling;
         public float AccelerationMultiplier => accelerationMultiplier;
         public bool IsAccelerating { get; private set; }
         public string VisualStateName { get; private set; }
@@ -80,11 +80,13 @@ namespace JuegoTI.World
             bool coldEntry = GameSession.Instance == null;
             session = GameSession.GetOrCreate();
 #if UNITY_EDITOR
-            if (coldEntry && editorColdStartMinutes > GameSession.NewRunTime)
+            // The session already starts at 09:00; this only matters if a scene is authored to cold-start elsewhere.
+            if (coldEntry && editorColdStartMinutes > 0d &&
+                session.AdvanceToNextOccurrenceOfTimeOfDay(editorColdStartMinutes))
             {
-                session.AdvanceToAtLeast(editorColdStartMinutes);
                 UsedEditorFallback = true;
-                Debug.LogWarning("[Time] Direct Level02 Editor start without an initialized session: using debug fallback 18:00 (1080 absolute minutes).", this);
+                Debug.LogWarning($"[Time] Direct {gameObject.scene.name} Editor start without an initialized session: " +
+                    $"cold start aligned to {GameSession.FormatClock(session.CurrentTime)} (local).", this);
             }
 #endif
             previousSkybox = RenderSettings.skybox;
@@ -136,14 +138,13 @@ namespace JuegoTI.World
             }
         }
 
-        // No local game-time accumulator: every tick reads/writes the sole GameSession clock.
+        // No local game-time accumulator and no ceiling: every tick reads/writes the sole GameSession clock,
+        // which is monotonic and unbounded. The repeating day is derived by the visual system with modulo.
         private void AdvanceClock(double realSeconds, bool accelerate)
         {
             if (session == null || realSeconds <= 0 || double.IsNaN(realSeconds) || double.IsInfinity(realSeconds)) return;
-            double remaining = progressionCeiling - session.CurrentTime;
-            if (remaining <= 0) return; // Never clamp a later session backwards.
             double delta = realSeconds * minutesPerRealSecond * (accelerate ? accelerationMultiplier : 1d);
-            session.AdvanceTime(Math.Min(remaining, delta));
+            session.AdvanceTime(delta);
         }
 
         // Phase 3 input owner can hand off without enabling a second action listener.
@@ -202,7 +203,8 @@ namespace JuegoTI.World
             if (lastVisualState != state.Name)
             {
                 lastVisualState = state.Name;
-                Debug.Log($"[Time] {state.Name} at {session.CurrentTime:F2} absolute minutes ({gameObject.scene.name}).", this);
+                Debug.Log($"[Time] {state.Name} at {GameSession.FormatClock(session.CurrentTime)} local " +
+                    $"({session.CurrentTime:F2} absolute minutes, {gameObject.scene.name}).", this);
             }
         }
 

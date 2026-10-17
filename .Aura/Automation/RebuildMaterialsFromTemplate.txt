@@ -1,0 +1,31 @@
+Phase 7 - rebuild EnemyLeaf01 materials from the working URP template
+
+--- EnemyLeaf01_Bark
+  carried      : base (0.152,0.098,0.064)  emission (0.035,0.050,0.088)  smoothness 0.14  metallic 0.00  emissive True
+  after import : _EMISSION ON   shaderKeywords [_EMISSION]  base (0.152,0.098,0.064)  emission (0.035,0.050,0.088)  smoothness 0.14
+  file block   : m_ValidKeywords: - _EMISSION
+  gi flags     : RealtimeEmissive
+
+--- EnemyLeaf01_Corruption
+  carried      : base (0.105,0.042,0.150)  emission (0.290,0.085,0.430)  smoothness 0.20  metallic 0.00  emissive True
+  after import : _EMISSION ON   shaderKeywords [_EMISSION]  base (0.105,0.042,0.150)  emission (0.290,0.085,0.430)  smoothness 0.20
+  file block   : m_ValidKeywords: - _EMISSION
+  gi flags     : RealtimeEmissive
+
+--- EnemyLeaf01_Eyes
+  carried      : base (0.140,0.055,0.205)  emission (0.560,0.165,0.860)  smoothness 0.28  metallic 0.00  emissive True
+  after import : _EMISSION ON   shaderKeywords [_EMISSION]  base (0.140,0.055,0.205)  emission (0.560,0.165,0.860)  smoothness 0.28
+  file block   : m_ValidKeywords: - _EMISSION
+  gi flags     : RealtimeEmissive
+
+--- EnemyLeaf01_Moss
+  carried      : base (0.086,0.121,0.070)  emission (0.000,0.000,0.000)  smoothness 0.12  metallic 0.00  emissive False
+  after import : _EMISSION OFF  shaderKeywords []  base (0.086,0.121,0.070)  emission (0.000,0.000,0.000)  smoothness 0.12
+  file block   : m_ValidKeywords: []
+  gi flags     : RealtimeEmissive
+
+after save + refresh:
+  EnemyLeaf01_Bark : _EMISSION ON   shaderKeywords [_EMISSION]   target ON (emissive)
+  EnemyLeaf01_Corruption : _EMISSION ON   shaderKeywords [_EMISSION]   target ON (emissive)
+  EnemyLeaf01_Eyes : _EMISSION ON   shaderKeywords [_EMISSION]   target ON (emissive)
+  EnemyLeaf01_Moss : _EMISSION ON   shaderKeywords [_EMISSION]   target OFF (no emission)

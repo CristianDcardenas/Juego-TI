@@ -1,0 +1,86 @@
+Phase 7 - Bark vs GrayboxBody structural probe
+
+--- header fields (graybox vs bark)
+  %TAG !u! tag : graybox=unity3d.com,2011:   bark=<absent>
+  disabledShaderPasses : graybox=   bark=<absent>
+  m_CorrespondingSourceObject : graybox={fileID: 0}   bark=<absent>
+  m_CustomRenderQueue : graybox=-1   bark=<absent>
+  m_DoubleSidedGI : graybox=0   bark=<absent>
+  m_EditorClassIdentifier : graybox=Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion   bark=<absent>
+  m_EditorHideFlags : graybox=0   bark=<absent>
+  m_Enabled : graybox=1   bark=<absent>
+  m_EnableInstancingVariants : graybox=0   bark=<absent>
+  m_GameObject : graybox={fileID: 0}   bark=<absent>
+  m_InvalidKeywords : graybox=[]   bark=<absent>
+  m_LightmapFlags : graybox=1   bark=<absent>
+  m_LockedProperties : graybox=   bark=<absent>
+  m_ModifiedSerializedProperties : graybox=0   bark=<absent>
+  m_Name : graybox=Enemy_GrayboxBody   bark=<absent>
+  m_ObjectHideFlags : graybox=0   bark=<absent>
+  m_Parent : graybox={fileID: 0}   bark=<absent>
+  m_PrefabAsset : graybox={fileID: 0}   bark=<absent>
+  m_PrefabInstance : graybox={fileID: 0}   bark=<absent>
+  m_SavedProperties : graybox=   bark=<absent>
+  m_Script : graybox={fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}   bark=<absent>
+  m_Shader : graybox={fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}   bark=<absent>
+  m_ValidKeywords : graybox=   bark=<absent>
+  Material : graybox=   bark=<absent>
+  MonoBehaviour : graybox=   bark=<absent>
+  RenderType : graybox=Opaque   bark=<absent>
+  serializedVersion : graybox=3   bark=<absent>
+  stringTagMap : graybox=   bark=<absent>
+  version : graybox=10   bark=<absent>
+
+--- float properties (graybox vs bark)
+  _AddPrecomputedVelocity : graybox=0   bark=<absent>
+  _AlphaClip : graybox=0   bark=<absent>
+  _AlphaToMask : graybox=0   bark=<absent>
+  _Blend : graybox=0   bark=<absent>
+  _BlendModePreserveSpecular : graybox=1   bark=<absent>
+  _BumpScale : graybox=1   bark=<absent>
+  _ClearCoatMask : graybox=0   bark=<absent>
+  _ClearCoatSmoothness : graybox=0   bark=<absent>
+  _Cull : graybox=2   bark=<absent>
+  _Cutoff : graybox=0.5   bark=<absent>
+  _DetailAlbedoMapScale : graybox=1   bark=<absent>
+  _DetailNormalMapScale : graybox=1   bark=<absent>
+  _DstBlend : graybox=0   bark=<absent>
+  _DstBlendAlpha : graybox=0   bark=<absent>
+  _EnvironmentReflections : graybox=1   bark=<absent>
+  _Glossiness : graybox=0   bark=<absent>
+  _GlossMapScale : graybox=0   bark=<absent>
+  _GlossyReflections : graybox=0   bark=<absent>
+  _Metallic : graybox=0   bark=<absent>
+  _OcclusionStrength : graybox=1   bark=<absent>
+  _Parallax : graybox=0.005   bark=<absent>
+  _QueueOffset : graybox=0   bark=<absent>
+  _ReceiveShadows : graybox=1   bark=<absent>
+  _ScreenSpaceReflections : graybox=1   bark=<absent>
+  _ScreenSpaceReflectionsContributeTransparent : graybox=1   bark=<absent>
+  _Smoothness : graybox=0.5   bark=<absent>
+  _SmoothnessTextureChannel : graybox=0   bark=<absent>
+  _SpecularHighlights : graybox=1   bark=<absent>
+  _SrcBlend : graybox=1   bark=<absent>
+  _SrcBlendAlpha : graybox=1   bark=<absent>
+  _Surface : graybox=0   bark=<absent>
+  _WorkflowMode : graybox=1   bark=<absent>
+  _XRMotionVectorsPass : graybox=1   bark=<absent>
+  _ZWrite : graybox=1   bark=<absent>
+
+--- colour properties (graybox vs bark)
+  _BaseColor : graybox={r: 0.2, g: 0.11, b: 0.11, a: 1}   bark=<absent>
+  _Color : graybox={r: 0.19999996, g: 0.10999996, b: 0.10999996, a: 1}   bark=<absent>
+  _EmissionColor : graybox={r: 0.034595, g: 0.050320003, b: 0.08806001, a: 1}   bark=<absent>
+  _SpecColor : graybox={r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}   bark=<absent>
+
+--- lightmap flags on disk
+  graybox : 1
+  bark    : ?
+
+control  : _EMISSION ON   shaderKeywords [_EMISSION]  GI flags RealtimeEmissive
+control after reimport : _EMISSION ON   shaderKeywords [_EMISSION]
+
+flags = None after reimport : _EMISSION ON   shaderKeywords [_EMISSION]  GI flags None
+file block : m_ValidKeywords: - _EMISSION
+
+conclusion : NOT the cause - the graybox material kept _EMISSION even with flags cleared.

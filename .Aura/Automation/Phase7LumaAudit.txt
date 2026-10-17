@@ -1,0 +1,49 @@
+PHASE 7 LUMA AUDIT - effective mean albedo vs the Graybox colour replaced
+effective = meanLinear(_BaseMap) * _BaseColor   [what URP actually shades with]
+
+== MAPPED MATERIALS ==
+material              map meanS   meanL   base                effLinear           effLum  graybox               gbLum   ratio  
+----------------------------------------------------------------------------------------------------------------------------------
+P7_Bark               yes 0.8009  0.6317  (0.3562,0.2976,0.2659) (0.2250,0.1880,0.1680) 0.1944  Graybox_Bark (0.2400,0.2000,0.1800) 0.2071  0.9390 
+P7_CorruptionCyan     no  -       -       (0.0950,0.2850,0.3050) (0.0950,0.2850,0.3050) 0.2461  Graybox_CorruptionCyan (0.1200,0.3800,0.3900) 0.3254  0.7560 
+P7_CorruptionViolet   no  -       -       (0.2400,0.1100,0.3300) (0.2400,0.1100,0.3300) 0.1535  Graybox_CorruptionViolet (0.2800,0.1300,0.3700) 0.1792  0.8566 
+P7_Distant              (no Graybox counterpart - new-only material, base (0.0550,0.0700,0.0620))
+P7_DistantCold          (no Graybox counterpart - new-only material, base (0.0520,0.0580,0.0820))
+P7_EnemyPlate           (no Graybox counterpart - new-only material, base (0.1400,0.0850,0.0850))
+P7_Foliage            yes 0.8204  0.6621  (0.3776,0.4984,0.3957) (0.2500,0.3300,0.2620) 0.3081  Graybox_Foliage (0.2900,0.3700,0.3000) 0.3479  0.8854 
+P7_ForestGround       yes 0.7980  0.6307  (0.3726,0.4361,0.3409) (0.2350,0.2750,0.2150) 0.2622  Graybox_ForestGround (0.2500,0.2900,0.2300) 0.2772  0.9459 
+P7_ForestPath         yes 0.8231  0.6725  (0.5353,0.5174,0.4089) (0.3600,0.3480,0.2750) 0.3453  Graybox_ForestPath (0.3700,0.3600,0.2900) 0.3571  0.9670 
+P7_MuzzleFlash        no  -       -       (1.0000,0.7400,0.3200) (1.0000,0.7400,0.3200) 0.7650  Graybox_FpsFeedback (1.0000,0.6400,0.1800) 0.6833  1.1195   << BRIGHTER
+P7_PortalRune           (no Graybox counterpart - new-only material, base (0.1800,0.2300,0.3600))
+P7_Rock               yes 0.8523  0.7182  (0.5570,0.5960,0.5570) (0.4000,0.4280,0.4000) 0.4200  Graybox_Rock (0.4300,0.4600,0.4300) 0.4515  0.9304 
+P7_RuinsDark          yes 0.8948  0.7961  (0.3617,0.3416,0.4333) (0.2880,0.2720,0.3450) 0.2807  Graybox_RuinsDarkStone (0.3200,0.3000,0.3800) 0.3100  0.9053 
+P7_RuinsGround        yes 0.8702  0.7501  (0.3226,0.3226,0.3866) (0.2420,0.2420,0.2900) 0.2455  Graybox_RuinsGround (0.2600,0.2600,0.3100) 0.2636  0.9312 
+P7_RuinsStone         yes 0.8748  0.7574  (0.6100,0.5704,0.6536) (0.4620,0.4320,0.4950) 0.4429  Graybox_RuinsStone (0.4900,0.4600,0.5300) 0.4714  0.9395 
+P7_Weapon             no  -       -       (0.1550,0.1680,0.2000) (0.1550,0.1680,0.2000) 0.1675  Graybox_FpsWeapon (0.1800,0.2100,0.2500) 0.2065  0.8113 
+P7_WeaponAccent       no  -       -       (0.3000,0.3300,0.3800) (0.3000,0.3300,0.3800) 0.3272  Graybox_FpsAccent (0.3400,0.4200,0.4700) 0.4066  0.8048 
+P7_WeaponRune         no  -       -       (0.1900,0.2500,0.3300) (0.1900,0.2500,0.3300) 0.2430  Graybox_FpsAccent (0.3400,0.4200,0.4700) 0.4066  0.5977 
+
+== UNMAPPED / EMISSIVE / FLAT P7 MATERIALS ==
+P7_Distant              base (0.0550,0.0700,0.0620)  effLum 0.0662    no emission
+P7_DistantCold          base (0.0520,0.0580,0.0820)  effLum 0.0585    no emission
+P7_EnemyPlate           base (0.1400,0.0850,0.0850)  effLum 0.0967    no emission
+P7_PortalRune           base (0.1800,0.2300,0.3600)  effLum 0.2288    EMIS (0.3300,0.6200,0.9000) emisMax 0.9000
+
+== ALBEDO IMPORT SETTINGS ==
+  P7_T_Bark                    type=Default      srgb=True   maxSize=256 mips=True wrap=Repeat
+  P7_T_Bark_Nrm                type=NormalMap    srgb=False  maxSize=256 mips=True wrap=Repeat
+  P7_T_Foliage                 type=Default      srgb=True   maxSize=256 mips=True wrap=Repeat
+  P7_T_ForestGround            type=Default      srgb=True   maxSize=256 mips=True wrap=Repeat
+  P7_T_ForestGround_Nrm        type=NormalMap    srgb=False  maxSize=256 mips=True wrap=Repeat
+  P7_T_ForestPath              type=Default      srgb=True   maxSize=256 mips=True wrap=Repeat
+  P7_T_Rock                    type=Default      srgb=True   maxSize=256 mips=True wrap=Repeat
+  P7_T_Rock_Nrm                type=NormalMap    srgb=False  maxSize=256 mips=True wrap=Repeat
+  P7_T_RuinsDark               type=Default      srgb=True   maxSize=256 mips=True wrap=Repeat
+  P7_T_RuinsDark_Nrm           type=NormalMap    srgb=False  maxSize=256 mips=True wrap=Repeat
+  P7_T_RuinsGround             type=Default      srgb=True   maxSize=256 mips=True wrap=Repeat
+  P7_T_RuinsGround_Nrm         type=NormalMap    srgb=False  maxSize=256 mips=True wrap=Repeat
+  P7_T_RuinsStone              type=Default      srgb=True   maxSize=256 mips=True wrap=Repeat
+  P7_T_RuinsStone_Nrm          type=NormalMap    srgb=False  maxSize=256 mips=True wrap=Repeat
+
+SUMMARY: 1 material(s) BRIGHTER than the Graybox colour they replace; 9 within 0.85-1.00x; total P7 materials = 18
+WARNING: a brighter replacement on the Level02 floor or in the night-silhouette band erodes the Phase 4 gate margin (+0.00036).

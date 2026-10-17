@@ -1,0 +1,70 @@
+=== CorruptionAccents ===
+  Coral_04     size(0.777, 0.79, 0.685) ctr(17.398, 0.367, -4.491) mat=P7_CorruptionViolet active=True
+  Coral_05     size(1.268, 1.026, 1.285) ctr(17.191, 0.476, 8.423) mat=P7_CorruptionViolet active=True
+  Coral_03     size(0.71, 0.676, 0.706) ctr(-15.395, 0.32, 1.369) mat=P7_CorruptionViolet active=True
+  Coral_00     size(1.034, 0.914, 1.092) ctr(16.519, 0.424, 13.616) mat=P7_CorruptionViolet active=True
+  Coral_06     size(1.133, 0.849, 1.075) ctr(-15.831, 0.402, 1.213) mat=P7_CorruptionViolet active=True
+  Coral_02     size(1.692, 1.215, 1.669) ctr(-17.341, 0.575, 15.316) mat=P7_CorruptionViolet active=True
+  Coral_01     size(1.549, 1.223, 1.435) ctr(-14.283, 0.579, 2.181) mat=P7_CorruptionViolet active=True
+
+=== TOP ELONGATED RENDERERS (elongation = maxdim/mindim, maxdim > 4) ===
+  Filament_2             size(0.84, 8.381, 0.005) elong=1676.222 mat=Graybox_CorruptionCyan act=False LevelRoot/Portal/UnlockedVisual/Filament_2
+  Filament_1             size(0.979, 8.37, 0.005) elong=1673.932 mat=Graybox_CorruptionCyan act=False LevelRoot/Portal/UnlockedVisual/Filament_1
+  Filament_0             size(1.256, 8.339, 0.005) elong=1667.825 mat=Graybox_CorruptionCyan act=False LevelRoot/Portal/UnlockedVisual/Filament_0
+  Floor_18               size(22.539, 0.036, 22.692) elong=632.051 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_18
+  Floor_06               size(20.701, 0.04, 18.773) elong=518.835 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_06
+  Floor_10               size(14.526, 0.037, 18.782) elong=504.765 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_10
+  ApproachPath           size(3.243, 0.05, 25) elong=500 mat=P7_ForestPath act=True LevelRoot/Environment/ClearingPaths/ApproachPath
+  Floor_05               size(15.459, 0.034, 16.442) elong=479.431 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_05
+  Floor_12               size(17.825, 0.042, 13.99) elong=428.832 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_12
+  Floor_19               size(14.153, 0.034, 13.71) elong=416.728 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_19
+  Floor_14               size(20.687, 0.051, 20.674) elong=401.709 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_14
+  Floor_17               size(14.975, 0.037, 13.836) elong=401.045 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_17
+  Floor_04               size(17.373, 0.046, 17.654) elong=381.648 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_04
+  Floor_07               size(20.543, 0.054, 18.308) elong=379.272 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_07
+  Floor_11               size(18.474, 0.052, 15.481) elong=357.778 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_11
+  Floor_13               size(14.426, 0.048, 17.156) elong=357.662 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_13
+  Floor_16               size(18.509, 0.053, 16.247) elong=350.055 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_16
+  Floor_02               size(13.384, 0.049, 17.108) elong=347.598 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_02
+  Floor_20               size(15.098, 0.046, 13.493) elong=330.339 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_20
+  Floor_21               size(15.83, 0.049, 14.012) elong=323.196 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_21
+  Floor_09               size(15.886, 0.067, 18.598) elong=277.073 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_09
+  Floor_03               size(17.373, 0.066, 17.558) elong=264.666 mat=P7_ForestPath act=True LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_03
+
+=== CYAN/VIOLET MATERIAL RENDERERS ===
+  ArchCoral_W        mat=P7_CorruptionViolet        size(0.598, 0.585, 0.654) act=True LevelRoot/Environment/VisualRedo/PortalFraming/ArchCoral_W
+  FormShard_1        mat=P7_CorruptionViolet        size(0.126, 2.122, 0.146) act=True LevelRoot/Environment/VisualRedo/Landmarks/FormShard_1
+  Coral_04           mat=P7_CorruptionViolet        size(0.777, 0.79, 0.685) act=True LevelRoot/Environment/VisualRedo/CorruptionAccents/Coral_04
+  LockedVisual       mat=Portal_Energy_Locked       size(2.9, 3.05, 0.14) act=True LevelRoot/Portal/LockedVisual
+  FormCoral_0        mat=P7_CorruptionViolet        size(1.402, 1.15, 1.399) act=True LevelRoot/Environment/VisualRedo/Landmarks/FormCoral_0
+  Coral_05           mat=P7_CorruptionViolet        size(1.268, 1.026, 1.285) act=True LevelRoot/Environment/VisualRedo/CorruptionAccents/Coral_05
+  FormShard_2        mat=P7_CorruptionViolet        size(0.14, 3.339, 0.134) act=True LevelRoot/Environment/VisualRedo/Landmarks/FormShard_2
+  MutedCurseMark_1   mat=P7_CorruptionViolet        size(0.13, 0.6, 0.04) act=True LevelRoot/Environment/CursedBoundaryStones/MutedCurseMark_1
+  GateCorrupt_N      mat=P7_CorruptionViolet        size(1.416, 1.075, 1.471) act=True LevelRoot/Environment/VisualRedo/PortalFraming/GateCorrupt_N
+  MegaSplinter_2     mat=P7_CorruptionViolet        size(0.128, 3.989, 0.12) act=True LevelRoot/Environment/VisualRedo/Landmarks/MegaSplinter_2
+  MegaRootGlow_2     mat=P7_CorruptionViolet        size(1.091, 0.892, 0.997) act=True LevelRoot/Environment/VisualRedo/Landmarks/MegaRootGlow_2
+  MutedCurseMark_0   mat=P7_CorruptionViolet        size(0.13, 0.6, 0.04) act=True LevelRoot/Environment/CursedBoundaryStones/MutedCurseMark_0
+  MutedCurseMark_2   mat=P7_CorruptionViolet        size(0.13, 0.6, 0.04) act=True LevelRoot/Environment/CursedBoundaryStones/MutedCurseMark_2
+  GateCorrupt_E      mat=P7_CorruptionViolet        size(1.271, 1.16, 1.356) act=True LevelRoot/Environment/VisualRedo/PortalFraming/GateCorrupt_E
+  MegaRootGlow_0     mat=P7_CorruptionViolet        size(1.506, 1.121, 1.549) act=True LevelRoot/Environment/VisualRedo/Landmarks/MegaRootGlow_0
+  Filament_0         mat=Graybox_CorruptionCyan     size(1.256, 8.339, 0.005) act=False LevelRoot/Portal/UnlockedVisual/Filament_0
+  MegaRootGlow_1     mat=P7_CorruptionViolet        size(1.482, 1.113, 1.405) act=True LevelRoot/Environment/VisualRedo/Landmarks/MegaRootGlow_1
+  MegaSplinter_0     mat=P7_CorruptionViolet        size(0.128, 3.244, 0.12) act=True LevelRoot/Environment/VisualRedo/Landmarks/MegaSplinter_0
+  Coral_03           mat=P7_CorruptionViolet        size(0.71, 0.676, 0.706) act=True LevelRoot/Environment/VisualRedo/CorruptionAccents/Coral_03
+  ArchSplinter_E     mat=P7_CorruptionViolet        size(0.364, 2.439, 0.173) act=True LevelRoot/Environment/VisualRedo/PortalFraming/ArchSplinter_E
+  Coral_00           mat=P7_CorruptionViolet        size(1.034, 0.914, 1.092) act=True LevelRoot/Environment/VisualRedo/CorruptionAccents/Coral_00
+  Coral_06           mat=P7_CorruptionViolet        size(1.133, 0.849, 1.075) act=True LevelRoot/Environment/VisualRedo/CorruptionAccents/Coral_06
+  FormShard_0        mat=P7_CorruptionViolet        size(0.194, 1.128, 0.184) act=True LevelRoot/Environment/VisualRedo/Landmarks/FormShard_0
+  ArchCoral_E        mat=P7_CorruptionViolet        size(0.602, 0.591, 0.494) act=True LevelRoot/Environment/VisualRedo/PortalFraming/ArchCoral_E
+  GateCorrupt_W      mat=P7_CorruptionViolet        size(1.626, 1.294, 1.625) act=True LevelRoot/Environment/VisualRedo/PortalFraming/GateCorrupt_W
+  Coral_02           mat=P7_CorruptionViolet        size(1.692, 1.215, 1.669) act=True LevelRoot/Environment/VisualRedo/CorruptionAccents/Coral_02
+  GateSplinter_E     mat=P7_CorruptionViolet        size(0.117, 2.146, 0.108) act=True LevelRoot/Environment/VisualRedo/PortalFraming/GateSplinter_E
+  MegaRootGlow_3     mat=P7_CorruptionViolet        size(1.656, 1.232, 1.703) act=True LevelRoot/Environment/VisualRedo/Landmarks/MegaRootGlow_3
+  Filament_2         mat=Graybox_CorruptionCyan     size(0.84, 8.381, 0.005) act=False LevelRoot/Portal/UnlockedVisual/Filament_2
+  UnlockedVisual     mat=Portal_Energy_Unlocked     size(2.86, 3, 0.1) act=False LevelRoot/Portal/UnlockedVisual
+  MegaSplinter_1     mat=P7_CorruptionViolet        size(0.143, 2.356, 0.125) act=True LevelRoot/Environment/VisualRedo/Landmarks/MegaSplinter_1
+  FormCoral_1        mat=P7_CorruptionViolet        size(1.145, 0.967, 1.189) act=True LevelRoot/Environment/VisualRedo/Landmarks/FormCoral_1
+  MegaRootGlow_4     mat=P7_CorruptionViolet        size(1.063, 0.879, 1.013) act=True LevelRoot/Environment/VisualRedo/Landmarks/MegaRootGlow_4
+  GateSplinter_W     mat=P7_CorruptionViolet        size(0.129, 2.077, 0.146) act=True LevelRoot/Environment/VisualRedo/PortalFraming/GateSplinter_W
+  Filament_1         mat=Graybox_CorruptionCyan     size(0.979, 8.37, 0.005) act=False LevelRoot/Portal/UnlockedVisual/Filament_1
+  Coral_01           mat=P7_CorruptionViolet        size(1.549, 1.223, 1.435) act=True LevelRoot/Environment/VisualRedo/CorruptionAccents/Coral_01

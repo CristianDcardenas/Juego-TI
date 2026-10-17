@@ -1,0 +1,83 @@
+VisualRedo renderers total: 880
+  GroundCarpet = 122
+  GroundLitter = 110
+  Understory = 164
+  ForestWall = 169
+  Canopy = 21
+  BoundaryRidge = 48
+  PortalFraming = 51
+  Landmarks = 29
+  CorruptionAccents = 7
+  SkyClosure = 159
+
+FOLIAGE (P7_Foliage/P7_Distant) renderers overhanging arena r<=14, above y3: 28   not overhanging: 386
+  per folder (overhanging):
+    Understory = 5
+    ForestWall = 8
+    Canopy = 6
+    Landmarks = 1
+    SkyClosure = 8
+  height histogram of overhanging pieces (2 m bins, bounds centre Y):
+    y 4-6 : 1
+    y 6-8 : 2
+    y 8-10 : 2
+    y 10-12 : 1
+    y 12-14 : 5
+    y 14-16 : 6
+    y 16-18 : 6
+    y 18-20 : 4
+    y 28-30 : 1
+  overhanging centre Y range: 5.54 .. 28.14
+
+OVERHANGING DETAIL (first 90):
+  Understory/Crown  c=(7.98, 5.54, 14.15)  size=(5.62, 3.53, 5.17)  nearest=12.67
+  Understory/Crown  c=(-13.36, 6.59, 3.23)  size=(4.17, 4.02, 5.69)  nearest=11.28
+  Understory/Crown  c=(-5.95, 6.96, 14.07)  size=(4.56, 4.27, 3.65)  nearest=12.79
+  Understory/Crown  c=(-11.21, 9.33, -13.86)  size=(5.61, 5.71, 6.08)  nearest=13.70
+  Understory/Crown  c=(-14.60, 9.22, 8.49)  size=(5.57, 5.65, 3.53)  nearest=13.60
+  ForestWall/Crown  c=(-18.59, 28.14, 2.50)  size=(13.15, 11.24, 13.85)  nearest=12.02
+  ForestWall/Crown  c=(-20.02, 12.85, -12.19)  size=(15.26, 10.70, 15.67)  nearest=13.13
+  ForestWall/Crown  c=(-18.28, 13.97, 11.35)  size=(13.14, 6.95, 11.99)  nearest=12.88
+  ForestWall/Crown  c=(21.07, 13.63, -9.07)  size=(17.73, 11.35, 17.79)  nearest=12.21
+  ForestWall/Crown  c=(12.73, 12.90, -20.14)  size=(15.77, 8.85, 15.59)  nearest=13.26
+  ForestWall/Crown  c=(-20.21, 10.99, 0.05)  size=(13.02, 9.18, 12.61)  nearest=13.71
+  ForestWall/Crown  c=(-6.04, 18.54, 18.98)  size=(15.05, 15.28, 16.13)  nearest=10.91
+  ForestWall/Crown  c=(4.37, 14.83, 17.66)  size=(16.83, 10.75, 19.91)  nearest=7.71
+  Canopy/CanopyRim_00  c=(-25.02, 17.53, 8.33)  size=(24.70, 3.05, 22.98)  nearest=12.67
+  Canopy/CanopyRim_01  c=(-20.40, 13.37, -13.55)  size=(16.46, 3.35, 15.95)  nearest=13.38
+  Canopy/CanopyRim_03  c=(-9.89, 16.62, -22.74)  size=(22.80, 2.07, 23.46)  nearest=11.01
+  Canopy/CanopyRim_07  c=(20.10, 14.59, 17.32)  size=(20.04, 3.64, 19.94)  nearest=12.48
+  Canopy/CanopyOver_02  c=(-3.01, 18.29, -19.22)  size=(13.21, 2.83, 13.66)  nearest=12.39
+  Canopy/CanopyFar_01  c=(-8.73, 14.62, -25.30)  size=(25.16, 3.00, 23.71)  nearest=13.44
+  Landmarks/Crown  c=(-9.74, 19.58, 21.19)  size=(21.35, 13.45, 18.05)  nearest=12.17
+  SkyClosure/Crown  c=(-4.84, 14.87, 21.41)  size=(17.26, 8.29, 17.07)  nearest=12.88
+  SkyClosure/RearCanopy_00  c=(-12.68, 17.12, 28.05)  size=(29.48, 5.35, 29.34)  nearest=13.38
+  SkyClosure/RearCanopy_01  c=(-2.32, 16.30, 27.29)  size=(25.05, 2.99, 28.23)  nearest=13.18
+  SkyClosure/RearCanopy_02  c=(1.54, 15.52, 26.53)  size=(31.60, 5.86, 30.61)  nearest=11.22
+  SkyClosure/RearCanopy_04  c=(5.25, 15.92, 24.14)  size=(30.11, 5.54, 29.77)  nearest=9.26
+  SkyClosure/RearCanopy_05  c=(6.27, 17.97, 24.57)  size=(25.63, 5.78, 30.09)  nearest=9.53
+  SkyClosure/RearCanopy_10  c=(9.88, 17.52, 29.85)  size=(37.66, 4.22, 38.10)  nearest=10.80
+  SkyClosure/Crown  c=(-24.93, 18.15, -9.37)  size=(23.92, 15.26, 23.91)  nearest=12.97
+
+CANOPY FOLDER DETAIL:
+  CanopyRim_00 pos=(-23.93, 17.37, 6.28) scale=1.09 mesh=L01A_Canopy_2 mat=P7_Foliage bcenter=(-25.02, 17.53, 8.33) bsize=(24.70, 3.05, 22.98) hDist=26.37
+  CanopyRim_01 pos=(-19.45, 13.54, -12.34) scale=1.09 mesh=L01A_Canopy_0 mat=P7_Foliage bcenter=(-20.40, 13.37, -13.55) bsize=(16.46, 3.35, 15.95) hDist=24.49
+  CanopyRim_03 pos=(-8.59, 16.33, -21.52) scale=0.89 mesh=L01A_Canopy_3 mat=P7_Foliage bcenter=(-9.89, 16.62, -22.74) bsize=(22.80, 2.07, 23.46) hDist=24.80
+  CanopyRim_04 pos=(12.10, 21.07, 17.92) scale=0.93 mesh=L01A_Canopy_1 mat=P7_Foliage bcenter=(13.94, 20.97, 18.58) bsize=(10.29, 3.26, 14.44) hDist=23.23
+  CanopyRim_05 pos=(15.87, 14.22, 21.51) scale=1.07 mesh=L01A_Canopy_0 mat=P7_Foliage bcenter=(16.92, 14.05, 22.60) bsize=(15.38, 3.32, 14.79) hDist=28.24
+  CanopyRim_06 pos=(23.13, 16.93, -19.22) scale=0.70 mesh=L01A_Canopy_2 mat=P7_Foliage bcenter=(23.98, 17.04, -18.00) bsize=(17.53, 1.95, 17.63) hDist=29.98
+  CanopyRim_07 pos=(21.77, 14.77, 17.21) scale=1.18 mesh=L01A_Canopy_0 mat=P7_Foliage bcenter=(20.10, 14.59, 17.32) bsize=(20.04, 3.64, 19.94) hDist=26.54
+  CanopyRim_08 pos=(-22.71, 18.04, 8.42) scale=0.90 mesh=L01A_Canopy_0 mat=P7_Foliage bcenter=(-23.60, 17.91, 9.33) bsize=(12.16, 2.79, 12.67) hDist=25.38
+  CanopyOver_00 pos=(22.13, 14.92, 9.36) scale=0.95 mesh=L01A_Canopy_0 mat=P7_Foliage bcenter=(21.14, 14.77, 8.45) bsize=(13.00, 2.93, 12.44) hDist=22.77
+  CanopyOver_02 pos=(-2.54, 18.43, -20.43) scale=0.92 mesh=L01A_Canopy_0 mat=P7_Foliage bcenter=(-3.01, 18.29, -19.22) bsize=(13.21, 2.83, 13.66) hDist=19.46
+  CanopyFar_00 pos=(34.33, 13.03, -26.72) scale=1.01 mesh=L01A_Canopy_2 mat=P7_Distant bcenter=(34.72, 13.18, -28.85) bsize=(19.93, 2.84, 17.76) hDist=45.14
+  CanopyFar_01 pos=(-9.00, 14.46, -27.56) scale=1.07 mesh=L01A_Canopy_2 mat=P7_Distant bcenter=(-8.73, 14.62, -25.30) bsize=(25.16, 3.00, 23.71) hDist=26.76
+  CanopyFar_02 pos=(6.69, 17.79, -29.64) scale=1.02 mesh=L01A_Canopy_2 mat=P7_Distant bcenter=(8.86, 17.94, -29.59) bsize=(20.54, 2.85, 22.32) hDist=30.89
+  CanopyFar_03 pos=(-8.61, 13.87, 35.07) scale=1.34 mesh=L01A_Canopy_2 mat=P7_Distant bcenter=(-5.75, 14.07, 34.95) bsize=(28.47, 3.77, 30.59) hDist=35.42
+  CanopyFar_04 pos=(28.97, 16.41, -0.48) scale=1.18 mesh=L01A_Canopy_0 mat=P7_Distant bcenter=(30.48, 16.23, 0.23) bsize=(16.82, 3.63, 16.18) hDist=30.48
+  CanopyFar_05 pos=(19.35, 13.67, 26.81) scale=1.25 mesh=L01A_Canopy_3 mat=P7_Distant bcenter=(19.91, 14.08, 24.39) bsize=(26.45, 2.89, 23.20) hDist=31.48
+  MajorBranch_0 pos=(17.93, 16.83, 9.54) scale=1.91 mesh=L01A_RootBridge_0 mat=P7_Bark bcenter=(17.54, 17.07, 10.42) bsize=(15.12, 2.59, 10.90) hDist=20.40
+  MajorBranch_1 pos=(-5.09, 16.22, 20.40) scale=2.06 mesh=L01A_RootBridge_1 mat=P7_Bark bcenter=(-5.05, 16.71, 20.44) bsize=(9.58, 4.42, 22.40) hDist=21.06
+  MajorBranch_2 pos=(-18.66, 14.18, -5.35) scale=2.22 mesh=L01A_RootBridge_0 mat=P7_Bark bcenter=(-18.37, 14.47, -6.44) bsize=(17.96, 3.99, 9.79) hDist=19.47
+  MajorBranch_3 pos=(-0.80, 17.97, -22.98) scale=1.79 mesh=L01A_RootBridge_0 mat=P7_Bark bcenter=(0.11, 18.20, -23.04) bsize=(4.71, 3.16, 13.96) hDist=23.04
+  MajorBranch_4 pos=(20.16, 15.68, -10.72) scale=2.06 mesh=L01A_RootBridge_1 mat=P7_Bark bcenter=(20.09, 16.17, -10.74) bsize=(21.51, 3.60, 14.22) hDist=22.78

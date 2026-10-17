@@ -46,7 +46,7 @@ public static class Phase6ValidationTools
     private const string PortalEntered = "PORTAL ENTERED";
     private const string CompletionTitle = "DEMO COMPLETE";
     private const string CompletionDetail = "MVP COMPLETADO";
-    private const double ClockFloor = 1080d;
+    private const double HandoffLocalMinutes = 540d;   // Phase 7: the handoff targets local 09:00, not an 18:00 floor.
     private const float ArenaExtent = 19.5f;
 
     private static readonly List<string> checks = new List<string>();
@@ -323,7 +323,8 @@ public static class Phase6ValidationTools
         Require(portal.gameObject.scene == SceneManager.GetActiveScene() && portal.transform.parent.name == "LevelRoot",
             "The portal must be a LevelRoot child of Level01.");
         Require(portal.DestinationScene == RuinsScene, "The Level01 portal must target Level02 (observed '" + portal.DestinationScene + "').");
-        Require(Math.Abs(portal.ClockFloor - ClockFloor) < .001d, "The Level01 portal clock floor must be 1080 (18:00).");
+        Require(Math.Abs(portal.HandoffLocalMinutes - HandoffLocalMinutes) < .001d,
+            "The Level01 portal must hand over the next 09:00 (540 local minutes).");
         Require(portal.Waves == waveManager, "The portal must reference the scene-local WaveManager.");
         Require(portal.HasConsumedEntry == false && portal.AcceptedEntryCount == 0 && portal.TransitionRefusalCount == 0,
             "No entry can be accepted or refused before the portal unlocks.");
@@ -658,14 +659,14 @@ public static class Phase6ValidationTools
             "Exactly one transition may start for one portal entry (started=" + after.StartedCount + ").");
         Require(after.LastRequestedBy == "Portal", "The transition must be requested by the portal (observed '" + after.LastRequestedBy + "').");
         Require(after.LastDestination == RuinsScene, "The transition destination must be Level02.");
-        Require(Math.Abs(after.LastClockFloor - ClockFloor) < .001d,
-            "The portal must hand over an 18:00 (1080) clock floor (observed " + after.LastClockFloor.ToString("R") + ").");
+        Require(Math.Abs(after.LastHandoffLocalMinutes - HandoffLocalMinutes) < .001d,
+            "The portal must hand over the next 09:00 (540 local minutes); observed " + after.LastHandoffLocalMinutes.ToString("R") + ").");
         Require(after.LastTimeScaleAtStart == 1f, "The transition must never change Time.timeScale.");
         Require(after.LastStartedUnderAcceleration,
             "The transition must be able to start while T acceleration is held (LastStartedUnderAcceleration=false).");
-        Require(after.LastClockAtStart >= ClockFloor && after.LastClockAtStart <= ClockFloor,
-            "The clock floor must be applied through the GameSession before the load (observed " +
-            after.LastClockAtStart.ToString("R") + ", expected exactly 1080).");
+        Require(Math.Abs(GameSession.LocalTimeOfDay(after.LastClockAtStart) - HandoffLocalMinutes) < .001d,
+            "The 09:00 handoff must be applied through the GameSession before the load (observed " +
+            after.LastClockAtStart.ToString("R") + " absolute, " + GameSession.FormatClock(after.LastClockAtStart) + " local).");
         Require(oldPortal == null, "The Level01 portal must be destroyed by the Single-mode load, so it can never load twice.");
         Require(oldPlayer == null, "The Level01 player must be destroyed by the Single-mode load.");
 
@@ -677,11 +678,12 @@ public static class Phase6ValidationTools
         Require(!after.Transitioning, "The transition must complete after the fade-in.");
         Require(after.CompletedCount == 1,
             "Exactly one transition must complete for one portal entry (completed=" + after.CompletedCount + ").");
-        Require(after.LastClockAtArrival >= ClockFloor,
-            "Level02 must receive the 18:00 snapshot or a later value, never a reset (arrival clock " +
+        Require(Math.Abs(GameSession.LocalTimeOfDay(after.LastClockAtArrival) - HandoffLocalMinutes) < .001d,
+            "Level02 must receive the 09:00 handoff snapshot or a later value, never a reset (arrival clock " +
             after.LastClockAtArrival.ToString("R") + ").");
-        Require(coveredClockFirst >= 0d && coveredClockFirst < ClockFloor,
-            "The pre-handoff clock (" + coveredClockFirst.ToString("R") + ") must be below 1080, so the floor genuinely raised it.");
+        Require(coveredClockFirst >= 0d && coveredClockFirst < after.LastClockAtStart,
+            "The pre-handoff clock (" + coveredClockFirst.ToString("R") + ") must be behind the handoff value (" +
+            after.LastClockAtStart.ToString("R") + "), so the handoff genuinely moved time forward.");
         Require(coveredClockLast == after.LastClockAtStart,
             "The authoritative clock must stay frozen while the fade covers the screen and T is held: last covered sample " +
             coveredClockLast.ToString("R") + " must equal the handoff value " + after.LastClockAtStart.ToString("R") + ".");
@@ -708,8 +710,9 @@ public static class Phase6ValidationTools
         Require(SceneManager.GetActiveScene().path == RuinsScene && SceneManager.loadedSceneCount == 1,
             "Level02 must be the single loaded scene after the handoff.");
         Require(GameSession.Instance == owner, "The same persistent GameSession must survive the portal transition.");
-        Require(owner.CurrentTime >= ClockFloor, "The session clock must arrive at or after 18:00 (observed " +
-            owner.CurrentTime.ToString("R") + ").");
+        Require(Math.Abs(GameSession.LocalTimeOfDay(owner.CurrentTime) - HandoffLocalMinutes) < .001d,
+            "The session clock must arrive on local 09:00 (observed " +
+            owner.CurrentTime.ToString("R") + " absolute, " + GameSession.FormatClock(owner.CurrentTime) + " local).");
         Require(owner.CurrentLevel == Level02Id,
             "The session must register Level02 as the current level (observed '" + owner.CurrentLevel + "', expected '" + Level02Id + "').");
         Require(loadedMinutes == owner.CurrentTime || loadedMinutes <= owner.CurrentTime,
@@ -791,7 +794,7 @@ public static class Phase6ValidationTools
         while (Now < settleUntil) { health.Heal(1000f); yield return null; }
         Require(waveManager.AllWavesCompleted && waveManager.AllWavesCompletedFireCount == 1 && hud.CompletionVisible,
             "The completion state must stay stable: one event and a persistently visible banner.");
-        Require(owner.CurrentTime >= ClockFloor, "The final-level clock must remain at or after 18:00.");
+        Require(owner.CurrentTime >= HandoffLocalMinutes, "The final-level clock must remain monotonic and never be reset.");
         Pass("Level02 final-level end state: '" + CompletionTitle + " / " + CompletionDetail +
              "' shown exactly once after all 12 enemies, with no portal, no portal panel, and a stable single completion event.");
     }

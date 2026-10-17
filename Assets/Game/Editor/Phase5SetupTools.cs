@@ -233,7 +233,7 @@ public static class Phase5SetupTools
         var cycle = new SerializedObject(root.GetComponentInChildren<DayNightCycle>());
         foreach (string property in new[] { "settings", "skyboxTemplate", "inputActions" })
             text.Append(property).Append('=').AppendLine(AssetDatabase.GetAssetPath(cycle.FindProperty(property).objectReferenceValue));
-        foreach (string property in new[] { "minutesPerRealSecond", "progressionCeiling", "accelerationMultiplier", "editorColdStartMinutes", "ambientMultiplier", "fogMultiplier", "sunlightMultiplier" })
+        foreach (string property in new[] { "minutesPerRealSecond", "accelerationMultiplier", "editorColdStartMinutes", "ambientMultiplier", "fogMultiplier", "sunlightMultiplier" })
             text.Append(property).Append('=').AppendLine(cycle.FindProperty(property).doubleValue.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
         text.AppendLine(cycle.FindProperty("atmosphereTint").colorValue.ToString("R"));
         return text.ToString();

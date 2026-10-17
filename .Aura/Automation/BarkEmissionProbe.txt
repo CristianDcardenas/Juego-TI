@@ -1,0 +1,28 @@
+Phase 7 - Level01 Bark emission probe
+reason   : complete
+result   : PASS - the Bark emission path reaches the frame (magenta lifted the masked body mean by 0.261), so the shipped value is simply too dim for 21:00.
+output   : C:\Users\carde\Juego TI\.Aura\Automation\Phase7BarkProbe
+
+probe        : does EnemyLeaf01_Bark emission reach the frame at 21:00 in Level01?
+enemy        : Assets/Game/Prefabs/Enemies/BasicEnemy_Level01.prefab
+clock now    : 19:56  local 1196.2  state Twilight
+gate camera  : 1920x1080 fov 76.0 post-processing off
+
+time-of-day  : 21:00  local 1260.0  state Night
+
+framing      : creature at (0.25, 0.07, -5.50)  camera at (0.05, 1.57, -11.50)
+
+hud          : 1 canvas(es) suppressed
+
+body renderers: 5
+asset keyword : _EMISSION OFF   shader Universal Render Pipeline/Lit   _EmissionColor (0.035, 0.050, 0.088)   _EmissionMap <none>   _BaseColor (0.152, 0.098, 0.064)
+renderer state: _EMISSION OFF   keywords []
+
+mask         : 10143 body px, 230 accent px, rows 418..656, columns 915..1008
+
+A shipped            : body 0.039 max 0.244 min 0.024 from 10143 px; accent 0.029 max 0.113; background 0.155 from 17788 px; body - background -0.116
+B _EMISSION disabled : body 0.039 max 0.244 min 0.024 from 10143 px; accent 0.029 max 0.113; background 0.155 from 17788 px; body - background -0.116
+C emission magenta   : body 0.300 max 0.422 min 0.108 from 10143 px; accent 0.203 max 0.307; background 0.155 from 17788 px; body - background 0.145
+D emission black     : body 0.039 max 0.244 min 0.024 from 10143 px; accent 0.029 max 0.113; background 0.155 from 17788 px; body - background -0.116
+
+delta        : body mean C - body mean A = 0.261

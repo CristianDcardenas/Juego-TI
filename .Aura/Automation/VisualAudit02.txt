@@ -1,0 +1,378 @@
+=== A. RENDERERS WITH LONGEST WORLD DIMENSION > 16 m ===
+  Ridge_W                  size(3.657, 3.227, 48.267) ratio=14.955 mat=P7_RuinsDark active=True path=LevelRoot/Environment/VisualRedo/BoundaryRidge/Ridge_W
+  Ridge_E                  size(3.657, 3.227, 48.267) ratio=14.955 mat=P7_RuinsDark active=True path=LevelRoot/Environment/VisualRedo/BoundaryRidge/Ridge_E
+  Ridge_N                  size(48.166, 3.574, 4.153) ratio=13.477 mat=P7_RuinsDark active=True path=LevelRoot/Environment/VisualRedo/BoundaryRidge/Ridge_N
+  Ridge_S                  size(48.166, 3.574, 4.153) ratio=13.477 mat=P7_RuinsDark active=True path=LevelRoot/Environment/VisualRedo/BoundaryRidge/Ridge_S
+  Tree_24                  size(29.511, 42.943, 27.641) ratio=1.554 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_24
+  Boundary_N               size(41, 1.6, 1) ratio=41 mat=P7_Rock active=True path=LevelRoot/Environment/Boundaries/Boundary_N
+  Boundary_S               size(41, 1.6, 1) ratio=41 mat=P7_Rock active=True path=LevelRoot/Environment/Boundaries/Boundary_S
+  ArenaGround_40x40m       size(40, 0.6, 40) ratio=66.667 mat=P7_ForestGround active=True path=LevelRoot/Environment/Ground/ArenaGround_40x40m
+  Boundary_W               size(1, 1.6, 40) ratio=40 mat=P7_Rock active=True path=LevelRoot/Environment/Boundaries/Boundary_W
+  Boundary_E               size(1, 1.6, 40) ratio=40 mat=P7_Rock active=True path=LevelRoot/Environment/Boundaries/Boundary_E
+  RearCanopy_10            size(37.664, 4.225, 38.102) ratio=9.019 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearCanopy_10
+  Tree_17                  size(29.28, 37.712, 29.04) ratio=1.299 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_17
+  TreeMid_07               size(22.077, 35.758, 22.407) ratio=1.62 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_07
+  TreeMid_02               size(21.677, 33.681, 23.146) ratio=1.554 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_02
+  RearCanopy_08            size(30.147, 4.671, 33.602) ratio=7.194 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearCanopy_08
+  Backdrop_15              size(16.291, 32.513, 17.877) ratio=1.996 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_15
+  Backdrop_12              size(18.711, 31.716, 19.482) ratio=1.695 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_12
+  RearCanopy_02            size(31.604, 5.858, 30.612) ratio=5.395 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearCanopy_02
+  RearCanopy_07            size(27.258, 3.493, 31.295) ratio=8.958 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearCanopy_07
+  Backdrop_39              size(19.423, 31.207, 18.886) ratio=1.652 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_39
+  CanopyFar_03             size(28.473, 3.774, 30.59) ratio=8.105 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyFar_03
+  Tree_03                  size(18.27, 30.135, 19.58) ratio=1.649 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_03
+  RearCanopy_04            size(30.112, 5.539, 29.768) ratio=5.436 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearCanopy_04
+  RearCanopy_05            size(25.629, 5.776, 30.089) ratio=5.209 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearCanopy_05
+  Tree_38                  size(14.215, 29.984, 15.829) ratio=2.109 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_38
+  Backdrop_32              size(17.819, 29.841, 16.819) ratio=1.774 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_32
+  RearCanopy_00            size(29.48, 5.353, 29.337) ratio=5.508 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearCanopy_00
+  Backdrop_05              size(17.166, 29.382, 17.946) ratio=1.712 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_05
+  RearTree_12              size(14.103, 29.352, 12.266) ratio=2.393 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_12
+  TreeFar_08               size(15.407, 29.169, 13.839) ratio=2.108 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_08
+  RearTree_17              size(18.922, 29.149, 15.129) ratio=1.927 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_17
+  Tree_13                  size(23.924, 29.054, 24.237) ratio=1.214 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_13
+  RearTree_06              size(17.369, 28.908, 16.449) ratio=1.757 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_06
+  RearCanopy_11            size(28.644, 5.193, 28.582) ratio=5.516 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearCanopy_11
+  Backdrop_09              size(19.621, 28.581, 18.59) ratio=1.537 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_09
+  Tree_06                  size(22.786, 28.543, 23.491) ratio=1.253 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_06
+  RearCanopy_01            size(25.051, 2.99, 28.227) ratio=9.439 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearCanopy_01
+  Tree_10                  size(21.208, 28.158, 20.75) ratio=1.357 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_10
+  RearCanopy_09            size(28.146, 3.995, 25.099) ratio=7.044 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearCanopy_09
+  Backdrop_16              size(23.253, 27.878, 23.178) ratio=1.203 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_16
+  Landmark_MegaCorruptedTree size(19.678, 27.678, 19.389) ratio=1.427 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/Landmarks/Landmark_MegaCorruptedTree
+  TreeFar_04               size(18.528, 27.678, 15.604) ratio=1.774 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_04
+  RearCanopy_06            size(23.108, 5.334, 27.514) ratio=5.158 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearCanopy_06
+  GateTree_W               size(15.645, 27.088, 14.539) ratio=1.863 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/GateTree_W
+  Backdrop_25              size(16.808, 26.962, 16.377) ratio=1.646 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_25
+  TreeMid_19               size(18.3, 26.933, 15.954) ratio=1.688 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_19
+  RearTree_10              size(17.478, 26.827, 15.438) ratio=1.738 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_10
+  TreeFar_22               size(16.552, 26.729, 14.334) ratio=1.865 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_22
+  Backdrop_03              size(20.482, 26.694, 20.734) ratio=1.303 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_03
+  Backdrop_06              size(17.618, 26.599, 15.664) ratio=1.698 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_06
+  CanopyFar_05             size(26.449, 2.893, 23.205) ratio=9.142 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyFar_05
+  TreeFar_25               size(16.461, 26.409, 16.038) ratio=1.647 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_25
+  Tree_27                  size(16.01, 25.985, 15.414) ratio=1.686 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_27
+  TreeMid_22               size(15.207, 25.949, 16.367) ratio=1.706 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_22
+  Backdrop_18              size(16.55, 25.776, 13.023) ratio=1.979 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_18
+  Tree_34                  size(17.269, 25.608, 16.335) ratio=1.568 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_34
+  Backdrop_29              size(20.154, 25.212, 20.152) ratio=1.251 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_29
+  Backdrop_10              size(20.627, 25.166, 20.614) ratio=1.221 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_10
+  CanopyFar_01             size(25.163, 3, 23.712) ratio=8.386 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyFar_01
+  TreeFar_09               size(13.231, 25.134, 16.408) ratio=1.9 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_09
+  ApproachPath             size(3.243, 0.05, 25) ratio=500 mat=P7_ForestPath active=True path=LevelRoot/Environment/ClearingPaths/ApproachPath
+  TreeFar_00               size(16.233, 24.918, 17.101) ratio=1.535 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_00
+  TreeFar_23               size(17.806, 24.886, 16.373) ratio=1.52 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_23
+  CanopyRim_00             size(24.7, 3.053, 22.976) ratio=8.09 mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyRim_00
+  TreeMid_17               size(18.239, 24.583, 17.987) ratio=1.367 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_17
+  Tree_31                  size(14.116, 24.16, 12.874) ratio=1.877 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_31
+  Tree_36                  size(16.202, 24.134, 13.725) ratio=1.758 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_36
+  Backdrop_37              size(17.05, 24.104, 17.042) ratio=1.414 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_37
+  Crown                    size(23.481, 12.432, 24.075) ratio=1.936 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_03/Crown
+  Tree_12                  size(16.235, 24.063, 16.251) ratio=1.482 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_12
+  TreeFar_24               size(17.087, 24.038, 15.598) ratio=1.541 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_24
+  TreeMid_05               size(19.885, 24.013, 20.045) ratio=1.208 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_05
+  TreeFar_19               size(17.575, 23.992, 16.786) ratio=1.429 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_19
+  Backdrop_34              size(15.281, 23.943, 13.403) ratio=1.786 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_34
+  Crown                    size(23.92, 15.26, 23.909) ratio=1.568 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_10/Crown
+  RearTree_08              size(18.519, 23.865, 17.934) ratio=1.331 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_08
+  Backdrop_07              size(14.288, 23.858, 13.507) ratio=1.766 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_07
+  TreeFar_13               size(18.765, 23.751, 18.27) ratio=1.3 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_13
+  TreeFar_15               size(15.402, 23.75, 16.332) ratio=1.542 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_15
+  TreeFar_29               size(16.297, 23.696, 17.456) ratio=1.454 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_29
+  Backdrop_31              size(19.409, 23.675, 19.301) ratio=1.227 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_31
+  Backdrop_13              size(18.993, 23.491, 18.662) ratio=1.259 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_13
+  CanopyRim_03             size(22.802, 2.073, 23.463) ratio=11.317 mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyRim_03
+  Tree_20                  size(13.526, 23.455, 13.537) ratio=1.734 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_20
+  GateTree_E               size(15.267, 23.079, 16.574) ratio=1.512 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/GateTree_E
+  Backdrop_20              size(16.693, 23.035, 15.623) ratio=1.474 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_20
+  Backdrop_36              size(18.467, 22.98, 18.714) ratio=1.244 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_36
+  RearTree_15              size(13.005, 22.787, 12.995) ratio=1.754 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_15
+  TreeMid_08               size(16.188, 22.718, 14.856) ratio=1.529 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_08
+  Floor_18                 size(22.539, 0.036, 22.692) ratio=632.051 mat=P7_ForestPath active=True path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_18
+  Backdrop_33              size(16.571, 22.609, 15.277) ratio=1.48 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_33
+  TreeFar_03               size(10.112, 22.525, 13.74) ratio=2.228 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_03
+  TreeMid_18               size(18.775, 22.495, 18.574) ratio=1.211 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_18
+  Crown                    size(22.494, 14.356, 22.4) ratio=1.567 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_31/Crown
+  MajorBranch_1            size(9.577, 4.422, 22.404) ratio=5.066 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/Canopy/MajorBranch_1
+  RearTree_04              size(15.573, 22.402, 14.869) ratio=1.507 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_04
+  Backdrop_14              size(13.981, 22.4, 14.852) ratio=1.602 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_14
+  Backdrop_24              size(14.79, 22.329, 15.498) ratio=1.51 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_24
+  CanopyFar_02             size(20.535, 2.854, 22.321) ratio=7.821 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyFar_02
+  TreeMid_03               size(13.212, 22.179, 9.448) ratio=2.348 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_03
+  RearTree_09              size(14.69, 22.16, 13.129) ratio=1.688 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_09
+  TreeFar_10               size(15.238, 22.067, 15.991) ratio=1.448 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_10
+  Crown                    size(21.98, 14.245, 21.691) ratio=1.543 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_13/Crown
+  TreeFar_20               size(13.444, 21.978, 13.737) ratio=1.635 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_20
+  Backdrop_35              size(13.796, 21.947, 12.796) ratio=1.715 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_35
+  Backdrop_26              size(15.479, 21.861, 15.148) ratio=1.443 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_26
+  Backdrop_38              size(16.384, 21.732, 16.389) ratio=1.326 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_38
+  Backdrop_17              size(16.794, 21.7, 16.251) ratio=1.335 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_17
+  Crown                    size(21.691, 14.402, 21.259) ratio=1.506 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_13/Crown
+  Crown                    size(21.453, 13.935, 21.668) ratio=1.555 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_36/Crown
+  MajorBranch_4            size(21.51, 3.602, 14.22) ratio=5.972 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/Canopy/MajorBranch_4
+  Crown                    size(21.509, 12.388, 16.894) ratio=1.736 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_06/Crown
+  TreeMid_12               size(16.437, 21.447, 16.396) ratio=1.308 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_12
+  Crown                    size(21.411, 11.59, 18.026) ratio=1.847 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_23/Crown
+  Crown                    size(21.4, 12.495, 16.58) ratio=1.713 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_10/Crown
+  Crown                    size(21.393, 14.472, 20.883) ratio=1.478 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_08/Crown
+  RearTree_13              size(17.029, 21.387, 17.031) ratio=1.256 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_13
+  RearTree_02              size(15.831, 21.377, 15.836) ratio=1.35 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_02
+  Crown                    size(21.352, 13.449, 18.048) ratio=1.588 mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Landmarks/Landmark_MegaCorruptedTree/Crown
+  Tree_00                  size(12.682, 21.218, 14.449) ratio=1.673 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_00
+  Backdrop_22              size(14.952, 21.194, 14.35) ratio=1.477 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_22
+  TreeFar_07               size(13.875, 20.918, 13.867) ratio=1.509 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_07
+  Crown                    size(18.104, 11.036, 20.841) ratio=1.888 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_29/Crown
+  TreeMid_11               size(14.223, 20.837, 12.585) ratio=1.656 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_11
+  RearTree_05              size(13.264, 20.701, 13.256) ratio=1.562 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_05
+  Floor_06                 size(20.701, 0.04, 18.773) ratio=518.835 mat=P7_ForestPath active=True path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_06
+  Floor_14                 size(20.687, 0.051, 20.674) ratio=401.709 mat=P7_ForestPath active=True path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_14
+  TreeMid_10               size(15.29, 20.669, 14.548) ratio=1.421 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_10
+  TreeFar_16               size(13.875, 20.648, 13.028) ratio=1.585 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_16
+  RearTree_14              size(15.81, 20.604, 15.806) ratio=1.304 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_14
+  RearTree_16              size(12.906, 20.557, 14.244) ratio=1.593 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_16
+  Floor_07                 size(20.543, 0.054, 18.308) ratio=379.272 mat=P7_ForestPath active=True path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_07
+  Backdrop_28              size(15.857, 20.533, 15.335) ratio=1.339 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_28
+  TreeFar_26               size(14.935, 20.446, 14.059) ratio=1.454 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_26
+  Crown                    size(20.439, 12.449, 15.198) ratio=1.642 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_22/Crown
+  Tree_33                  size(12.392, 20.364, 11.826) ratio=1.722 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_33
+  Crown                    size(20.269, 14.548, 19.581) ratio=1.393 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_19/Crown
+  TreeFar_21               size(10.853, 20.246, 11.379) ratio=1.865 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_21
+  TreeMid_20               size(14.711, 20.233, 14.302) ratio=1.415 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_20
+  Crown                    size(20.175, 11.592, 18.225) ratio=1.74 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_20/Crown
+  Crown                    size(20.101, 17.887, 19.346) ratio=1.124 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_12/Crown
+  TreeMid_13               size(12.669, 20.089, 11.771) ratio=1.707 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_13
+  Crown                    size(19.52, 17.6, 20.046) ratio=1.139 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_39/Crown
+  CanopyRim_07             size(20.044, 3.641, 19.938) ratio=5.505 mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyRim_07
+  TreeFar_06               size(14.405, 20.031, 14.72) ratio=1.391 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_06
+  Backdrop_00              size(12.06, 20.016, 12.507) ratio=1.66 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_00
+  CanopyFar_00             size(19.933, 2.836, 17.764) ratio=7.029 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyFar_00
+  Crown                    size(16.827, 10.749, 19.913) ratio=1.853 mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/GateTree_E/Crown
+  TreeMid_15               size(15.277, 19.894, 14.709) ratio=1.353 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_15
+  TreeMid_04               size(15.527, 19.887, 15.062) ratio=1.32 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_04
+  Backdrop_23              size(14.821, 19.816, 14.919) ratio=1.337 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_23
+  RearCanopy_03            size(19.636, 3.618, 19.807) ratio=5.475 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearCanopy_03
+  Tree_09                  size(16.149, 19.774, 15.973) ratio=1.238 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_09
+  RearTree_01              size(15.128, 19.747, 15.082) ratio=1.309 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_01
+  TreeMid_14               size(9.947, 19.676, 10.889) ratio=1.978 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_14
+  Backdrop_21              size(10.435, 19.669, 10.951) ratio=1.885 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_21
+  Tree_21                  size(14.737, 19.493, 14.742) ratio=1.323 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_21
+  Crown                    size(19.484, 10.581, 16.336) ratio=1.841 mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_08/Crown
+  Crown                    size(19.398, 13.159, 18.925) ratio=1.474 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_17/Crown
+  Backdrop_19              size(14.184, 19.334, 14.347) ratio=1.363 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_19
+  Tree_08                  size(11.337, 19.187, 13.028) ratio=1.692 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_08
+  TreeFar_11               size(12.426, 18.992, 12.78) ratio=1.528 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_11
+  TreeMid_21               size(10.095, 18.922, 11.675) ratio=1.874 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_21
+  Backdrop_11              size(12.603, 18.883, 12.61) ratio=1.498 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_11
+  TreeFar_17               size(12.963, 18.867, 12.969) ratio=1.456 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_17
+  RearTree_07              size(13.964, 18.836, 13.99) ratio=1.349 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_07
+  Crown                    size(17.996, 14.402, 18.807) ratio=1.306 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_15/Crown
+  Floor_10                 size(14.526, 0.037, 18.782) ratio=504.765 mat=P7_ForestPath active=True path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_10
+  Crown                    size(18.755, 12.049, 15.33) ratio=1.557 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_34/Crown
+  Tree_29                  size(15.276, 18.714, 15.346) ratio=1.225 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_29
+  Crown                    size(18.704, 11.991, 18.549) ratio=1.56 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_09/Crown
+  Floor_09                 size(15.886, 0.067, 18.598) ratio=277.073 mat=P7_ForestPath active=True path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_09
+  Tree_07                  size(12.431, 18.539, 13.434) ratio=1.491 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_07
+  Crown                    size(18.515, 16.57, 17.75) ratio=1.117 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_05/Crown
+  RearTree_03              size(13.711, 18.514, 13.515) ratio=1.37 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_03
+  Floor_16                 size(18.509, 0.053, 16.247) ratio=350.055 mat=P7_ForestPath active=True path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_16
+  Floor_11                 size(18.474, 0.052, 15.481) ratio=357.778 mat=P7_ForestPath active=True path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_11
+  Crown                    size(17.78, 13.381, 18.437) ratio=1.378 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_10/Crown
+  TreeMid_16               size(11.593, 18.434, 12.295) ratio=1.59 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_16
+  Crown                    size(18.423, 18.336, 16.867) ratio=1.092 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_15/Crown
+  Crown                    size(18.404, 10.402, 17.051) ratio=1.769 mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_10/Crown
+  Tree_39                  size(12.576, 18.391, 12.582) ratio=1.462 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_39
+  Tree_23                  size(10.885, 18.391, 9.958) ratio=1.847 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_23
+  Landmark_FormTree        size(13.348, 18.38, 13.342) ratio=1.378 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/Landmarks/Landmark_FormTree
+  Crown                    size(17.398, 16.829, 18.378) ratio=1.092 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_32/Crown
+  Crown                    size(18.314, 12.451, 17.86) ratio=1.471 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_28/Crown
+  Tree_04                  size(10.733, 18.23, 11.554) ratio=1.699 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_04
+  Tree_05                  size(15.142, 18.197, 15.172) ratio=1.202 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_05
+  Crown                    size(18.079, 9.176, 16.721) ratio=1.97 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_26/Crown
+  TreeFar_05               size(13.691, 18.063, 13.695) ratio=1.319 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_05
+  Crown                    size(18.025, 10.29, 16.428) ratio=1.752 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_26/Crown
+  TreeFar_27               size(14.374, 17.966, 14.373) ratio=1.25 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_27
+  MajorBranch_2            size(17.964, 3.994, 9.786) ratio=4.498 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/Canopy/MajorBranch_2
+  TreeFar_14               size(10.094, 17.949, 9.628) ratio=1.864 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_14
+  Crown                    size(17.94, 12.059, 17.535) ratio=1.488 mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_04/Crown
+  Crown                    size(17.013, 16.303, 17.915) ratio=1.099 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_06/Crown
+  TreeFar_01               size(9.548, 17.909, 11.047) ratio=1.876 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_01
+  Backdrop_27              size(13.458, 17.869, 13.454) ratio=1.328 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_27
+  Floor_12                 size(17.825, 0.042, 13.99) ratio=428.832 mat=P7_ForestPath active=True path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_12
+  Crown                    size(17.727, 11.348, 17.788) ratio=1.567 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_29/Crown
+  Crown                    size(17.58, 9.973, 17.759) ratio=1.781 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_23/Crown
+  Floor_04                 size(17.373, 0.046, 17.654) ratio=381.648 mat=P7_ForestPath active=True path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_04
+  Tree_14                  size(13.104, 17.653, 13.567) ratio=1.347 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_14
+  CanopyRim_06             size(17.533, 1.955, 17.633) ratio=9.021 mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyRim_06
+  Backdrop_01              size(10.96, 17.593, 9.513) ratio=1.849 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_01
+  Tree_37                  size(13.246, 17.59, 13.145) ratio=1.338 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_37
+  Tree_16                  size(12.679, 17.573, 12.281) ratio=1.431 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_16
+  Floor_03                 size(17.373, 0.066, 17.558) ratio=264.666 mat=P7_ForestPath active=True path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_03
+  TreeFar_02               size(12.504, 17.498, 12.06) ratio=1.451 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_02
+  Crown                    size(17.471, 11.24, 17.294) ratio=1.554 mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_06/Crown
+  TreeFar_28               size(12.695, 17.47, 13.107) ratio=1.376 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_28
+  Crown                    size(17.373, 8.957, 16.075) ratio=1.94 mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_15/Crown
+  Crown                    size(16.926, 15.206, 17.348) ratio=1.141 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_25/Crown
+  Crown                    size(17.032, 8.994, 17.332) ratio=1.927 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_29/Crown
+  Crown                    size(17.303, 8.957, 17.014) ratio=1.932 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_17/Crown
+  Tree_40                  size(12.771, 17.281, 12.843) ratio=1.353 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_40
+  Crown                    size(17.258, 8.289, 17.07) ratio=2.082 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_01/Crown
+  Crown                    size(14.083, 9.574, 17.244) ratio=1.801 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_16/Crown
+  Tree_15                  size(11.011, 17.164, 11.017) ratio=1.559 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_15
+  Floor_13                 size(14.426, 0.048, 17.156) ratio=357.662 mat=P7_ForestPath active=True path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_13
+  Floor_02                 size(13.384, 0.049, 17.108) ratio=347.598 mat=P7_ForestPath active=True path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_02
+  Tree_28                  size(12.224, 17.102, 11.98) ratio=1.428 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_28
+  Floor_01                 size(17.046, 0.066, 12.394) ratio=257.672 mat=P7_ForestPath active=True path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_01
+  Backdrop_30              size(12.934, 17.025, 13.004) ratio=1.316 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_30
+  Crown                    size(16.575, 14.894, 16.991) ratio=1.141 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_25/Crown
+  Backdrop_02              size(12.718, 16.92, 12.579) ratio=1.345 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/Backdrop_02
+  Tree_35                  size(10.465, 16.884, 9.064) ratio=1.863 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_35
+  TreeFar_12               size(11.52, 16.877, 10.936) ratio=1.543 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_12
+  CanopyFar_04             size(16.823, 3.63, 16.18) ratio=4.634 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyFar_04
+  TreeFar_18               size(13.274, 16.799, 13.276) ratio=1.266 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_18
+  RearTree_00              size(11.603, 16.796, 10.56) ratio=1.591 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_00
+  TreeMid_01               size(11.451, 16.637, 11.877) ratio=1.453 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_01
+  Crown                    size(12.716, 16.554, 14.518) ratio=1.302 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_12/Crown
+  CanopyRim_01             size(16.457, 3.353, 15.952) ratio=4.908 mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyRim_01
+  Crown                    size(14.334, 16.45, 15.872) ratio=1.148 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeFar_08/Crown
+  Floor_05                 size(15.459, 0.034, 16.442) ratio=479.431 mat=P7_ForestPath active=True path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_05
+  Floor_15                 size(14.368, 0.067, 16.364) ratio=243.658 mat=P7_ForestPath active=True path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_15
+  Tree_02                  size(10.641, 16.238, 9.985) ratio=1.626 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_02
+  TreeMid_00               size(11.845, 16.224, 11.849) ratio=1.37 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_00
+  TreeMid_25               size(10.725, 16.22, 11.018) ratio=1.512 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_25
+  TreeMid_23               size(12.111, 16.195, 11.964) ratio=1.354 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_23
+  RearTree_11              size(10.145, 16.157, 8.835) ratio=1.829 mat=P7_Distant active=True path=LevelRoot/Environment/VisualRedo/SkyClosure/RearTree_11
+  Crown                    size(15.045, 15.276, 16.13) ratio=1.072 mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/GateTree_W/Crown
+  TreeMid_06               size(13.114, 16.108, 12.938) ratio=1.245 mat=P7_Bark active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_06
+  Crown                    size(13.737, 8.634, 16.106) ratio=1.865 mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_07/Crown
+  count=245
+
+=== B. RENDERERS USING FOLIAGE-LIKE MATERIALS ===
+  Crown                    size(11.231, 5.476, 11.405) ctr(20.702, 9.819, 19.875) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_25/Crown
+  CanopyRim_07             size(20.044, 3.641, 19.938) ctr(20.103, 14.588, 17.321) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyRim_07
+  Crown                    size(5.569, 5.649, 3.526) ctr(-14.601, 9.22, 8.491) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_23/Crown
+  Crown                    size(14.489, 8.1, 14.012) ctr(21.919, 28.286, 17.5) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_10/Crown
+  CanopyOver_02            size(13.207, 2.833, 13.659) ctr(-3.014, 18.287, -19.222) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyOver_02
+  Shrub_40                 size(3.572, 1.538, 3.589) ctr(15.705, 0.517, 4.744) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_40
+  Crown                    size(12.229, 11.484, 12.784) ctr(22.877, 13.925, -0.402) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_33/Crown
+  Shrub_15                 size(3.038, 1.739, 2.702) ctr(-15.153, 0.687, 2.16) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_15
+  Crown                    size(4.766, 4.672, 3.273) ctr(-18.105, 7.616, -12.024) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_03/Crown
+  Crown                    size(4.841, 4.06, 6.031) ctr(18.338, 6.653, 7.977) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_21/Crown
+  Crown                    size(4.577, 3.42, 5.226) ctr(15.23, 5.596, -14.521) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_10/Crown
+  CanopyRim_08             size(12.159, 2.786, 12.672) ctr(-23.603, 17.907, 9.327) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyRim_08
+  Crown                    size(3.017, 2.012, 2.57) ctr(18.826, 3.14, -17.308) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_13/Crown
+  Crown                    size(8.5, 5.019, 9.431) ctr(22.322, 8.983, -13.831) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_42/Crown
+  Crown                    size(4.137, 3.013, 2.902) ctr(18.264, 4.924, 5.329) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_19/Crown
+  CanopyOver_00            size(13.004, 2.935, 12.437) ctr(21.143, 14.772, 8.447) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyOver_00
+  Crown                    size(11.718, 12.152, 10.58) ctr(-15.393, 23.296, -22.114) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_38/Crown
+  Crown                    size(4.255, 2.793, 4.061) ctr(-18.412, 4.561, -10.439) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_12/Crown
+  Crown                    size(3.461, 2.505, 3.852) ctr(12.51, 6.211, 16.995) mat=P7_Foliage active=True path=LevelRoot/Environment/TreeSilhouettes/Tree_8/Crown
+  CanopyRim_05             size(15.376, 3.318, 14.789) ctr(16.921, 14.052, 22.604) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyRim_05
+  Crown                    size(10.22, 9.474, 10.869) ctr(-21.409, 11.35, 11.289) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_01/Crown
+  Crown                    size(5.08, 5.542, 2.998) ctr(-16.146, 6.312, 4.568) mat=P7_Foliage active=True path=LevelRoot/Environment/TreeSilhouettes/Tree_3/Crown
+  Crown                    size(15.045, 15.276, 16.13) ctr(-6.037, 18.538, 18.976) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/GateTree_W/Crown
+  Crown                    size(4.813, 3.818, 3.356) ctr(16.838, 5.709, 0.408) mat=P7_Foliage active=True path=LevelRoot/Environment/TreeSilhouettes/Tree_10/Crown
+  Crown                    size(4.523, 3.601, 5.43) ctr(-11.333, 5.895, -15.091) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_11/Crown
+  Crown                    size(17.471, 11.24, 17.294) ctr(-15.799, 11.765, 22.441) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_06/Crown
+  Shrub_35                 size(3.342, 1.886, 3.101) ctr(-16.086, 0.872, 15.724) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_35
+  Crown                    size(5.619, 3.525, 5.17) ctr(7.984, 5.539, 14.147) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_05/Crown
+  Shrub_04                 size(3.537, 1.967, 3.444) ctr(14.426, 0.911, -4.572) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_04
+  Crown                    size(16.827, 10.749, 19.913) ctr(4.375, 14.834, 17.665) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/GateTree_E/Crown
+  Crown                    size(4.556, 4.27, 3.647) ctr(-5.953, 6.957, 14.074) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_18/Crown
+  Crown                    size(14.254, 7.179, 13.248) ctr(12.583, 12.934, 20.582) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_28/Crown
+  Crown                    size(4.172, 4.023, 5.686) ctr(-13.359, 6.591, 3.232) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_06/Crown
+  Crown                    size(13.98, 6.798, 13.375) ctr(-6.357, 12.137, -28.49) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_23/Crown
+  Crown                    size(5.529, 4.649, 6.901) ctr(-19.222, 7.625, 8.246) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_15/Crown
+  Shrub_25                 size(3.225, 2.036, 2.705) ctr(-10.776, 0.945, -10.375) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_25
+  Crown                    size(8.388, 6.153, 9.95) ctr(20.095, 12.233, -7.262) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_41/Crown
+  Crown                    size(2.84, 3.395, 4.402) ctr(16.819, 5.555, 15.406) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_14/Crown
+  Crown                    size(5.149, 4.481, 3.523) ctr(15.314, 6.474, -16.161) mat=P7_Foliage active=True path=LevelRoot/Environment/TreeSilhouettes/Tree_12/Crown
+  Crown                    size(13.214, 12.152, 13.699) ctr(-13.626, 18.643, -21.758) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_27/Crown
+  Shrub_00                 size(4.603, 2.062, 4.175) ctr(-7.541, 0.71, 12.723) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_00
+  Shrub_46                 size(3.231, 1.625, 2.995) ctr(17.529, 0.639, -4.268) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_46
+  CanopyRim_04             size(10.29, 3.263, 14.442) ctr(13.943, 20.967, 18.58) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyRim_04
+  Shrub_34                 size(3.107, 1.353, 2.899) ctr(13.195, 0.448, 1.344) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_34
+  Shrub_30                 size(3.197, 1.49, 3.062) ctr(5.05, 0.581, 16.133) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_30
+  Crown                    size(3.417, 3.49, 2.131) ctr(-16.3, 5.676, 16.614) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_01/Crown
+  Crown                    size(5.839, 5.449, 4.849) ctr(12.019, 8.891, 20.891) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_08/Crown
+  Crown                    size(17.94, 12.059, 17.535) ctr(5.308, 14.401, -28.008) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_04/Crown
+  Shrub_24                 size(4.782, 2.154, 5.017) ctr(-9.841, 0.744, 14.233) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_24
+  Crown                    size(4.653, 4.376, 4.303) ctr(-18.306, 7.131, -6.6) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_02/Crown
+  Crown                    size(10.378, 5.987, 11.34) ctr(25.76, 10.077, -10.973) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_24/Crown
+  Crown                    size(5.606, 5.714, 6.081) ctr(-11.209, 9.327, -13.863) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_20/Crown
+  Shrub_36                 size(4.08, 1.899, 3.91) ctr(-6.104, 0.754, 14.741) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_36
+  Crown                    size(10.781, 5.584, 10.367) ctr(-21.95, 11.082, 15.519) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_09/Crown
+  Crown                    size(11.222, 11.097, 10.298) ctr(9.501, 13.348, 24.822) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_14/Crown
+  Crown                    size(3.702, 3.365, 3.47) ctr(-10.412, 4.662, 17.551) mat=P7_Foliage active=True path=LevelRoot/Environment/TreeSilhouettes/Tree_5/Crown
+  Shrub_01                 size(3.548, 1.841, 2.416) ctr(-14.278, 0.845, 3.85) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_01
+  Crown                    size(3.484, 3.709, 3.976) ctr(-17.23, 6.036, -4.377) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_04/Crown
+  Crown                    size(13.143, 6.954, 11.99) ctr(-18.28, 13.974, 11.355) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_21/Crown
+  Fern_19                  size(3.421, 1.546, 3.281) ctr(-6.856, 0.779, 12.078) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Fern_19
+  Shrub_41                 size(3.563, 1.846, 4.107) ctr(-6.288, 0.847, 13.693) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_41
+  Shrub_53                 size(3.021, 1.99, 3.72) ctr(-7.976, 0.683, 12.397) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_53
+  Shrub_50                 size(3.537, 1.705, 2.667) ctr(7.704, 0.779, 14.526) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_50
+  CanopyRim_03             size(22.802, 2.073, 23.463) ctr(-9.89, 16.625, -22.743) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyRim_03
+  Shrub_14                 size(3.32, 1.643, 2.412) ctr(-16.001, 0.748, 2.158) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_14
+  Crown                    size(4.169, 3.673, 3.992) ctr(17.874, 4.908, 9.911) mat=P7_Foliage active=True path=LevelRoot/Environment/TreeSilhouettes/Tree_9/Crown
+  Crown                    size(12.806, 6.153, 12.691) ctr(-10.77, 18.967, -24.24) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_12/Crown
+  Crown                    size(13.148, 11.24, 13.851) ctr(-18.595, 28.141, 2.501) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_03/Crown
+  Crown                    size(10.698, 5.788, 9.503) ctr(26.897, 11.498, 17.573) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_00/Crown
+  Crown                    size(13.017, 9.176, 12.612) ctr(-20.215, 10.986, 0.047) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_43/Crown
+  Crown                    size(13.737, 8.634, 16.106) ctr(-23.674, 11.917, -16.796) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_07/Crown
+  Crown                    size(10.814, 5.35, 11.117) ctr(20.425, 9.589, -2.689) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_26/Crown
+  Crown                    size(21.352, 13.449, 18.048) ctr(-9.742, 19.581, 21.19) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Landmarks/Landmark_MegaCorruptedTree/Crown
+  Fern_35                  size(3.421, 1.534, 3.371) ctr(-6.923, 0.773, 11.196) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Fern_35
+  CanopyRim_00             size(24.7, 3.053, 22.976) ctr(-25.023, 17.531, 8.329) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyRim_00
+  Fern_48                  size(3.329, 1.789, 2.869) ctr(-1.362, 0.898, -10.566) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Fern_48
+  Crown                    size(19.484, 10.581, 16.336) ctr(-29.679, 14.548, 18.841) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_08/Crown
+  Crown                    size(3.219, 2.334, 2.553) ctr(11.614, 3.65, -17.398) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_09/Crown
+  Crown                    size(17.373, 8.957, 16.075) ctr(-23.203, 12.74, -29.09) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_15/Crown
+  Shrub_28                 size(3.569, 1.72, 3.363) ctr(4.686, 0.679, -13.997) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_28
+  Shrub_12                 size(3.954, 1.736, 4.064) ctr(-10.673, 0.59, -11.845) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_12
+  Crown                    size(6.924, 4.529, 6.092) ctr(-2.892, 7.427, 17.244) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_00/Crown
+  Shrub_45                 size(3.071, 1.374, 2.788) ctr(11.377, 0.456, -7.219) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_45
+  Crown                    size(10.682, 6.557, 12.073) ctr(15.039, 13.065, -22.815) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Landmarks/Landmark_FormTree/Crown
+  Shrub_32                 size(3.106, 1.448, 2.472) ctr(14.643, 0.654, 6.107) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_32
+  Crown                    size(2.665, 3.847, 3.912) ctr(19.33, 6.263, 19.21) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_07/Crown
+  Crown                    size(12.565, 11.054, 13.282) ctr(-14.301, 13.276, 21.196) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_04/Crown
+  Crown                    size(11.04, 6.417, 12.185) ctr(23.451, 11.541, 14.64) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/Tree_11/Crown
+  Crown                    size(2.664, 4.453, 4.333) ctr(-14.623, 7.258, 8.342) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_22/Crown
+  Shrub_06                 size(3.06, 1.826, 3.259) ctr(-15.051, 0.843, 2.056) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_06
+  Crown                    size(4.552, 4.263, 3.668) ctr(17.292, 6.945, -3.284) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_17/Crown
+  Crown                    size(4.041, 3.204, 3.791) ctr(-5.228, 5.693, 17.5) mat=P7_Foliage active=True path=LevelRoot/Environment/TreeSilhouettes/Tree_6/Crown
+  Crown                    size(18.404, 10.402, 17.051) ctr(-25.478, 15.093, -24.747) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_10/Crown
+  CanopyRim_01             size(16.457, 3.353, 15.952) ctr(-20.397, 13.374, -13.55) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyRim_01
+  Fern_47                  size(3.231, 1.482, 3.048) ctr(10.671, 0.747, -7.009) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Fern_47
+  Crown                    size(3.322, 3.36, 2.116) ctr(-0.661, 5.464, -19.74) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Sapling_16/Crown
+  Shrub_33                 size(2.762, 1.71, 3.009) ctr(6.488, 0.786, 13.764) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_33
+  Crown                    size(3.375, 3.655, 4.121) ctr(-18.835, 5.423, -6.736) mat=P7_Foliage active=True path=LevelRoot/Environment/TreeSilhouettes/Tree_2/Crown
+  Shrub_27                 size(3.421, 1.769, 3.642) ctr(7.65, 0.699, 15.248) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_27
+  CanopyRim_06             size(17.533, 1.955, 17.633) ctr(23.975, 17.035, -18.002) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Canopy/CanopyRim_06
+  Crown                    size(12.581, 6.153, 11.963) ctr(0.96, 24.379, 26.484) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/ForestWall/TreeMid_17/Crown
+  Shrub_38                 size(3.398, 1.535, 3.335) ctr(-11.693, 0.696, -16.395) mat=P7_Foliage active=True path=LevelRoot/Environment/VisualRedo/Understory/Shrub_38
+
+=== C. PORTAL VISUAL STATE ===
+  LevelRoot/Portal/UnlockedVisual  activeSelf=False activeInHierarchy=False  renderers=4
+      Filament_0 localPos=(-0.70, 0.00, 0.00) localEuler=(0.00, 0.00, 8.00) localScale=(0.05, 2.80, 0.05) activeSelf=True
+      Filament_1 localPos=(0.00, 0.00, 0.00) localEuler=(0.00, 0.00, 354.00) localScale=(0.05, 2.80, 0.05) activeSelf=True
+      Filament_2 localPos=(0.70, 0.00, 0.00) localEuler=(0.00, 0.00, 5.00) localScale=(0.05, 2.80, 0.05) activeSelf=True
+  LevelRoot/Portal/LockedVisual  activeSelf=True activeInHierarchy=True  renderers=1
+  LevelRoot/Portal  activeSelf=True activeInHierarchy=True  renderers=5
+
+=== D. OLD MESH ANALYSIS (facing + extents) ===
+  Body         verts=930 min(-0.421, 0.915, -0.119) max(0.367, 1.792, 0.244) centroid(-0.006, 1.436, 0.066)
+  Legs         verts=1332 min(-0.294, 0.005, -0.1) max(0.296, 1.018, 0.248) centroid(0, 0.257, 0.083)
+  Arms         verts=372 min(-0.398, 0.83, -0.026) max(0.392, 1.445, 0.245) centroid(0, 1.144, 0.115)
+  Hands        verts=480 min(-0.359, 0.751, 0.17) max(0.359, 0.848, 0.429) centroid(0, 0.806, 0.329)
+  Branches     verts=420 min(-0.377, 1.47, -0.09) max(0.182, 2.024, 0.131) centroid(-0.076, 1.797, 0.022)
+  Vegetation   verts=216 min(-0.384, 1.147, -0.174) max(0.175, 1.577, 0.134) centroid(-0.112, 1.393, -0.017)
+  Corruption   verts=168 min(-0.388, 0.88, -0.114) max(0.059, 1.446, 0.232) centroid(-0.267, 1.022, 0.153)
+  Eyes         verts=24 min(-0.076, 1.661, 0.196) max(0.076, 1.701, 0.216) centroid(0, 1.681, 0.203)
+
+=== E. MATERIAL COLOURS ===
+  P7_Foliage                     base(0.378,0.498,0.396) emiss(0,0,0) emissLuma=0 _EMISSION=OFF
+  Graybox_CorruptionCyan         base(0.12,0.38,0.39) emiss(0.045,0.3,0.33) emissLuma=0.248 _EMISSION=OFF
+  Graybox_CorruptionViolet       base(0.28,0.13,0.37) emiss(0.24,0.055,0.4) emissLuma=0.119 _EMISSION=OFF
+  EnemyLeaf01_Bark               base(0.152,0.098,0.064) emiss(0.035,0.05,0.088) emissLuma=0.05 _EMISSION=ON
+  EnemyLeaf01_Moss               base(0.086,0.121,0.07) emiss(0,0,0) emissLuma=0 _EMISSION=ON
+  EnemyLeaf01_Corruption         base(0.105,0.042,0.15) emiss(0.29,0.085,0.43) emissLuma=0.153 _EMISSION=ON
+  EnemyLeaf01_Eyes               base(0.14,0.055,0.205) emiss(0.56,0.165,0.86) emissLuma=0.299 _EMISSION=ON

@@ -1,0 +1,508 @@
+=== LEVEL01 SURVEY ===
+scene: Assets/Scenes/Level01_CursedForest.unity
+
+--- ENVIRONMENT RENDERERS ---
+REL Environment/Ground/ArenaGround_40x40m
+    world pos (0.000,-0.300,0.000) rot (0.00,0.00,0.00) scale (40.000,0.600,40.000)
+    mesh P7_Swap_Ground v=36 t=12  mats [P7_ForestGround ]
+    boundsC (0.000,-0.300,0.000) size (40.000,0.600,40.000)
+    colliders BoxCollider
+REL Environment/Boundaries/Boundary_N
+    world pos (0.000,0.800,20.000) rot (0.00,0.00,0.00) scale (41.000,1.600,1.000)
+    mesh P7_Swap_WallLongX v=36 t=12  mats [P7_Rock ]
+    boundsC (0.000,0.800,20.000) size (41.000,1.600,1.000)
+    colliders BoxCollider
+REL Environment/Boundaries/Boundary_S
+    world pos (0.000,0.800,-20.000) rot (0.00,0.00,0.00) scale (41.000,1.600,1.000)
+    mesh P7_Swap_WallLongX v=36 t=12  mats [P7_Rock ]
+    boundsC (0.000,0.800,-20.000) size (41.000,1.600,1.000)
+    colliders BoxCollider
+REL Environment/Boundaries/Boundary_W
+    world pos (-20.000,0.800,0.000) rot (0.00,0.00,0.00) scale (1.000,1.600,40.000)
+    mesh P7_Swap_WallLongZ v=36 t=12  mats [P7_Rock ]
+    boundsC (-20.000,0.800,0.000) size (1.000,1.600,40.000)
+    colliders BoxCollider
+REL Environment/Boundaries/Boundary_E
+    world pos (20.000,0.800,0.000) rot (0.00,0.00,0.00) scale (1.000,1.600,40.000)
+    mesh P7_Swap_WallLongZ v=36 t=12  mats [P7_Rock ]
+    boundsC (20.000,0.800,0.000) size (1.000,1.600,40.000)
+    colliders BoxCollider
+REL Environment/ClearingPaths/ApproachPath
+    world pos (0.000,0.015,-7.000) rot (0.00,0.00,0.00) scale (4.000,0.030,24.000)
+    mesh P7_Swap_Path v=36 t=12  mats [P7_ForestPath ]
+    boundsC (0.000,0.015,-7.000) size (4.000,0.030,24.000)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_1/Trunk
+    world pos (-17.000,2.900,-14.000) rot (0.00,0.00,0.00) scale (0.650,2.900,0.650)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-17.000,2.900,-14.000) size (0.650,5.800,0.650)
+    colliders CapsuleCollider
+REL Environment/TreeSilhouettes/Tree_1/DeadBranch
+    world pos (-17.700,3.944,-14.000) rot (15.00,0.00,45.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-17.700,3.944,-14.000) size (1.683,1.672,0.609)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_1/DeadBranch
+    world pos (-16.350,4.444,-14.000) rot (15.00,75.00,312.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-16.350,4.444,-14.000) size (0.961,1.598,1.651)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_2/Trunk
+    world pos (-18.000,3.300,-6.000) rot (0.00,0.00,0.00) scale (0.650,3.300,0.650)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-18.000,3.300,-6.000) size (0.650,6.600,0.650)
+    colliders CapsuleCollider
+REL Environment/TreeSilhouettes/Tree_2/SparseCanopy
+    world pos (-18.000,4.290,-6.000) rot (0.00,0.00,0.00) scale (2.400,3.800,2.400)
+    mesh GrayboxCanopy v=42 t=14  mats [P7_Foliage ]
+    boundsC (-17.881,6.190,-6.000) size (4.562,3.800,4.680)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_2/DeadBranch
+    world pos (-18.700,4.488,-6.000) rot (15.00,0.00,45.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-18.700,4.488,-6.000) size (1.683,1.672,0.609)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_2/DeadBranch
+    world pos (-17.350,4.988,-6.000) rot (15.00,75.00,312.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-17.350,4.988,-6.000) size (0.961,1.598,1.651)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_3/Trunk
+    world pos (-17.000,3.700,3.000) rot (0.00,0.00,0.00) scale (0.650,3.700,0.650)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-17.000,3.700,3.000) size (0.650,7.400,0.650)
+    colliders CapsuleCollider
+REL Environment/TreeSilhouettes/Tree_3/SparseCanopy
+    world pos (-17.000,4.810,3.000) rot (0.00,0.00,0.00) scale (2.400,3.800,2.400)
+    mesh GrayboxCanopy v=42 t=14  mats [P7_Foliage ]
+    boundsC (-16.881,6.710,3.000) size (4.562,3.800,4.680)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_3/DeadBranch
+    world pos (-17.700,5.032,3.000) rot (15.00,0.00,45.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-17.700,5.032,3.000) size (1.683,1.672,0.609)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_3/DeadBranch
+    world pos (-16.350,5.532,3.000) rot (15.00,75.00,312.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-16.350,5.532,3.000) size (0.961,1.598,1.651)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_4/Trunk
+    world pos (-17.000,4.100,12.000) rot (0.00,0.00,0.00) scale (0.650,4.100,0.650)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-17.000,4.100,12.000) size (0.650,8.200,0.650)
+    colliders CapsuleCollider
+REL Environment/TreeSilhouettes/Tree_4/DeadBranch
+    world pos (-17.700,5.576,12.000) rot (15.00,0.00,45.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-17.700,5.576,12.000) size (1.683,1.672,0.609)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_4/DeadBranch
+    world pos (-16.350,6.076,12.000) rot (15.00,75.00,312.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-16.350,6.076,12.000) size (0.961,1.598,1.651)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_5/Trunk
+    world pos (-11.000,2.900,17.000) rot (0.00,0.00,0.00) scale (0.650,2.900,0.650)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-11.000,2.900,17.000) size (0.650,5.800,0.650)
+    colliders CapsuleCollider
+REL Environment/TreeSilhouettes/Tree_5/SparseCanopy
+    world pos (-11.000,3.770,17.000) rot (0.00,0.00,0.00) scale (2.400,3.800,2.400)
+    mesh GrayboxCanopy v=42 t=14  mats [P7_Foliage ]
+    boundsC (-10.881,5.670,17.000) size (4.562,3.800,4.680)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_5/DeadBranch
+    world pos (-11.700,3.944,17.000) rot (15.00,0.00,45.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-11.700,3.944,17.000) size (1.683,1.672,0.609)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_5/DeadBranch
+    world pos (-10.350,4.444,17.000) rot (15.00,75.00,312.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-10.350,4.444,17.000) size (0.961,1.598,1.651)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_6/Trunk
+    world pos (-5.000,3.300,18.000) rot (0.00,0.00,0.00) scale (0.650,3.300,0.650)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-5.000,3.300,18.000) size (0.650,6.600,0.650)
+    colliders CapsuleCollider
+REL Environment/TreeSilhouettes/Tree_6/SparseCanopy
+    world pos (-5.000,4.290,18.000) rot (0.00,0.00,0.00) scale (2.400,3.800,2.400)
+    mesh GrayboxCanopy v=42 t=14  mats [P7_Foliage ]
+    boundsC (-4.881,6.190,18.000) size (4.562,3.800,4.680)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_6/DeadBranch
+    world pos (-5.700,4.488,18.000) rot (15.00,0.00,45.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-5.700,4.488,18.000) size (1.683,1.672,0.609)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_6/DeadBranch
+    world pos (-4.350,4.988,18.000) rot (15.00,75.00,312.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-4.350,4.988,18.000) size (0.961,1.598,1.651)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_7/Trunk
+    world pos (6.000,3.700,18.000) rot (0.00,0.00,0.00) scale (0.650,3.700,0.650)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (6.000,3.700,18.000) size (0.650,7.400,0.650)
+    colliders CapsuleCollider
+REL Environment/TreeSilhouettes/Tree_7/DeadBranch
+    world pos (5.300,5.032,18.000) rot (15.00,0.00,45.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (5.300,5.032,18.000) size (1.683,1.672,0.609)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_7/DeadBranch
+    world pos (6.650,5.532,18.000) rot (15.00,75.00,312.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (6.650,5.532,18.000) size (0.961,1.598,1.651)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_8/Trunk
+    world pos (13.000,4.100,17.000) rot (0.00,0.00,0.00) scale (0.650,4.100,0.650)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (13.000,4.100,17.000) size (0.650,8.200,0.650)
+    colliders CapsuleCollider
+REL Environment/TreeSilhouettes/Tree_8/SparseCanopy
+    world pos (13.000,5.330,17.000) rot (0.00,0.00,0.00) scale (2.400,3.800,2.400)
+    mesh GrayboxCanopy v=42 t=14  mats [P7_Foliage ]
+    boundsC (13.119,7.230,17.000) size (4.562,3.800,4.680)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_8/DeadBranch
+    world pos (12.300,5.576,17.000) rot (15.00,0.00,45.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (12.300,5.576,17.000) size (1.683,1.672,0.609)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_8/DeadBranch
+    world pos (13.650,6.076,17.000) rot (15.00,75.00,312.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (13.650,6.076,17.000) size (0.961,1.598,1.651)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_9/Trunk
+    world pos (18.000,2.900,10.000) rot (0.00,0.00,0.00) scale (0.650,2.900,0.650)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (18.000,2.900,10.000) size (0.650,5.800,0.650)
+    colliders CapsuleCollider
+REL Environment/TreeSilhouettes/Tree_9/SparseCanopy
+    world pos (18.000,3.770,10.000) rot (0.00,0.00,0.00) scale (2.400,3.800,2.400)
+    mesh GrayboxCanopy v=42 t=14  mats [P7_Foliage ]
+    boundsC (18.119,5.670,10.000) size (4.562,3.800,4.680)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_9/DeadBranch
+    world pos (17.300,3.944,10.000) rot (15.00,0.00,45.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (17.300,3.944,10.000) size (1.683,1.672,0.609)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_9/DeadBranch
+    world pos (18.650,4.444,10.000) rot (15.00,75.00,312.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (18.650,4.444,10.000) size (0.961,1.598,1.651)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_10/Trunk
+    world pos (17.000,3.300,1.000) rot (0.00,0.00,0.00) scale (0.650,3.300,0.650)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (17.000,3.300,1.000) size (0.650,6.600,0.650)
+    colliders CapsuleCollider
+REL Environment/TreeSilhouettes/Tree_10/DeadBranch
+    world pos (16.300,4.488,1.000) rot (15.00,0.00,45.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (16.300,4.488,1.000) size (1.683,1.672,0.609)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_10/DeadBranch
+    world pos (17.650,4.988,1.000) rot (15.00,75.00,312.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (17.650,4.988,1.000) size (0.961,1.598,1.651)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_11/Trunk
+    world pos (18.000,3.700,-8.000) rot (0.00,0.00,0.00) scale (0.650,3.700,0.650)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (18.000,3.700,-8.000) size (0.650,7.400,0.650)
+    colliders CapsuleCollider
+REL Environment/TreeSilhouettes/Tree_11/SparseCanopy
+    world pos (18.000,4.810,-8.000) rot (0.00,0.00,0.00) scale (2.400,3.800,2.400)
+    mesh GrayboxCanopy v=42 t=14  mats [P7_Foliage ]
+    boundsC (18.119,6.710,-8.000) size (4.562,3.800,4.680)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_11/DeadBranch
+    world pos (17.300,5.032,-8.000) rot (15.00,0.00,45.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (17.300,5.032,-8.000) size (1.683,1.672,0.609)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_11/DeadBranch
+    world pos (18.650,5.532,-8.000) rot (15.00,75.00,312.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (18.650,5.532,-8.000) size (0.961,1.598,1.651)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_12/Trunk
+    world pos (15.000,4.100,-16.000) rot (0.00,0.00,0.00) scale (0.650,4.100,0.650)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (15.000,4.100,-16.000) size (0.650,8.200,0.650)
+    colliders CapsuleCollider
+REL Environment/TreeSilhouettes/Tree_12/SparseCanopy
+    world pos (15.000,5.330,-16.000) rot (0.00,0.00,0.00) scale (2.400,3.800,2.400)
+    mesh GrayboxCanopy v=42 t=14  mats [P7_Foliage ]
+    boundsC (15.119,7.230,-16.000) size (4.562,3.800,4.680)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_12/DeadBranch
+    world pos (14.300,5.576,-16.000) rot (15.00,0.00,45.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (14.300,5.576,-16.000) size (1.683,1.672,0.609)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_12/DeadBranch
+    world pos (15.650,6.076,-16.000) rot (15.00,75.00,312.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (15.650,6.076,-16.000) size (0.961,1.598,1.651)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_13/Trunk
+    world pos (-10.000,2.900,-18.000) rot (0.00,0.00,0.00) scale (0.650,2.900,0.650)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-10.000,2.900,-18.000) size (0.650,5.800,0.650)
+    colliders CapsuleCollider
+REL Environment/TreeSilhouettes/Tree_13/DeadBranch
+    world pos (-10.700,3.944,-18.000) rot (15.00,0.00,45.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-10.700,3.944,-18.000) size (1.683,1.672,0.609)
+    colliders (none)
+REL Environment/TreeSilhouettes/Tree_13/DeadBranch
+    world pos (-9.350,4.444,-18.000) rot (15.00,75.00,312.00) scale (0.180,1.100,0.180)
+    mesh Cylinder v=88 t=80  mats [P7_Bark ]
+    boundsC (-9.350,4.444,-18.000) size (0.961,1.598,1.651)
+    colliders (none)
+REL Environment/RockSilhouettes/PerimeterRock_0
+    world pos (-18.000,1.200,-15.000) rot (0.00,0.00,0.00) scale (3.000,2.400,3.500)
+    mesh GrayboxRock v=24 t=8  mats [P7_Rock ]
+    boundsC (-18.000,1.200,-15.000) size (3.300,2.400,3.500)
+    colliders BoxCollider
+REL Environment/RockSilhouettes/PerimeterRock_1
+    world pos (-18.000,1.200,-9.000) rot (0.00,0.00,0.00) scale (3.000,2.400,3.500)
+    mesh GrayboxRock v=24 t=8  mats [P7_Rock ]
+    boundsC (-18.000,1.200,-9.000) size (3.300,2.400,3.500)
+    colliders BoxCollider
+REL Environment/RockSilhouettes/PerimeterRock_2
+    world pos (-18.000,1.200,-3.000) rot (0.00,0.00,0.00) scale (3.000,2.400,3.500)
+    mesh GrayboxRock v=24 t=8  mats [P7_Rock ]
+    boundsC (-18.000,1.200,-3.000) size (3.300,2.400,3.500)
+    colliders BoxCollider
+REL Environment/RockSilhouettes/PerimeterRock_3
+    world pos (-18.000,1.200,3.000) rot (0.00,0.00,0.00) scale (3.000,2.400,3.500)
+    mesh GrayboxRock v=24 t=8  mats [P7_Rock ]
+    boundsC (-18.000,1.200,3.000) size (3.300,2.400,3.500)
+    colliders BoxCollider
+REL Environment/RockSilhouettes/PerimeterRock_4
+    world pos (-18.000,1.200,9.000) rot (0.00,0.00,0.00) scale (3.000,2.400,3.500)
+    mesh GrayboxRock v=24 t=8  mats [P7_Rock ]
+    boundsC (-18.000,1.200,9.000) size (3.300,2.400,3.500)
+    colliders BoxCollider
+REL Environment/RockSilhouettes/PerimeterRock_5
+    world pos (-18.000,1.200,15.000) rot (0.00,0.00,0.00) scale (3.000,2.400,3.500)
+    mesh GrayboxRock v=24 t=8  mats [P7_Rock ]
+    boundsC (-18.000,1.200,15.000) size (3.300,2.400,3.500)
+    colliders BoxCollider
+REL Environment/RockSilhouettes/PerimeterRock_6
+    world pos (18.000,1.200,-15.000) rot (0.00,0.00,0.00) scale (3.000,2.400,3.500)
+    mesh GrayboxRock v=24 t=8  mats [P7_Rock ]
+    boundsC (18.000,1.200,-15.000) size (3.300,2.400,3.500)
+    colliders BoxCollider
+REL Environment/RockSilhouettes/PerimeterRock_7
+    world pos (18.000,1.200,-9.000) rot (0.00,0.00,0.00) scale (3.000,2.400,3.500)
+    mesh GrayboxRock v=24 t=8  mats [P7_Rock ]
+    boundsC (18.000,1.200,-9.000) size (3.300,2.400,3.500)
+    colliders BoxCollider
+REL Environment/RockSilhouettes/PerimeterRock_8
+    world pos (18.000,1.200,-3.000) rot (0.00,0.00,0.00) scale (3.000,2.400,3.500)
+    mesh GrayboxRock v=24 t=8  mats [P7_Rock ]
+    boundsC (18.000,1.200,-3.000) size (3.300,2.400,3.500)
+    colliders BoxCollider
+REL Environment/RockSilhouettes/PerimeterRock_9
+    world pos (18.000,1.200,3.000) rot (0.00,0.00,0.00) scale (3.000,2.400,3.500)
+    mesh GrayboxRock v=24 t=8  mats [P7_Rock ]
+    boundsC (18.000,1.200,3.000) size (3.300,2.400,3.500)
+    colliders BoxCollider
+REL Environment/RockSilhouettes/PerimeterRock_10
+    world pos (18.000,1.200,9.000) rot (0.00,0.00,0.00) scale (3.000,2.400,3.500)
+    mesh GrayboxRock v=24 t=8  mats [P7_Rock ]
+    boundsC (18.000,1.200,9.000) size (3.300,2.400,3.500)
+    colliders BoxCollider
+REL Environment/RockSilhouettes/PerimeterRock_11
+    world pos (18.000,1.200,15.000) rot (0.00,0.00,0.00) scale (3.000,2.400,3.500)
+    mesh GrayboxRock v=24 t=8  mats [P7_Rock ]
+    boundsC (18.000,1.200,15.000) size (3.300,2.400,3.500)
+    colliders BoxCollider
+REL Environment/LowCover/BoulderCover_W
+    world pos (-6.000,0.650,-2.000) rot (0.00,0.00,0.00) scale (4.000,1.300,2.800)
+    mesh GrayboxRock v=24 t=8  mats [P7_Rock ]
+    boundsC (-6.000,0.650,-2.000) size (4.400,1.300,2.800)
+    colliders BoxCollider
+REL Environment/LowCover/BoulderCover_NE
+    world pos (8.000,0.700,7.000) rot (0.00,0.00,0.00) scale (3.800,1.400,2.800)
+    mesh GrayboxRock v=24 t=8  mats [P7_Rock ]
+    boundsC (8.000,0.700,7.000) size (4.180,1.400,2.800)
+    colliders BoxCollider
+REL Environment/LowCover/FallenTrunkCover_E
+    world pos (7.000,0.550,-7.000) rot (0.00,22.00,0.00) scale (4.500,1.100,1.200)
+    mesh P7_Swap_TrunkBox_E v=36 t=12  mats [P7_Bark ]
+    boundsC (7.000,0.550,-7.000) size (4.622,1.100,2.798)
+    colliders BoxCollider
+REL Environment/LowCover/FallenTrunkCover_NW
+    world pos (-7.000,0.550,9.000) rot (0.00,332.00,0.00) scale (4.000,1.100,1.100)
+    mesh P7_Swap_TrunkBox_NW v=36 t=12  mats [P7_Bark ]
+    boundsC (-7.000,0.550,9.000) size (4.048,1.100,2.849)
+    colliders BoxCollider
+REL Environment/CursedBoundaryStones/StandingStone_0
+    world pos (12.000,1.500,13.000) rot (0.00,0.00,8.00) scale (0.650,3.000,0.650)
+    mesh Cube v=24 t=12  mats [P7_Rock ]
+    boundsC (12.000,1.500,13.000) size (1.061,3.061,0.650)
+    colliders BoxCollider
+REL Environment/CursedBoundaryStones/MutedCurseMark_0
+    world pos (12.000,1.700,12.650) rot (0.00,0.00,0.00) scale (0.130,0.600,0.040)
+    mesh Cube v=24 t=12  mats [P7_CorruptionViolet ]
+    boundsC (12.000,1.700,12.650) size (0.130,0.600,0.040)
+    colliders (none)
+REL Environment/CursedBoundaryStones/StandingStone_1
+    world pos (13.400,1.500,12.000) rot (0.00,0.00,1.00) scale (0.650,3.000,0.650)
+    mesh Cube v=24 t=12  mats [P7_Rock ]
+    boundsC (13.400,1.500,12.000) size (0.702,3.011,0.650)
+    colliders BoxCollider
+REL Environment/CursedBoundaryStones/MutedCurseMark_1
+    world pos (13.400,1.700,11.650) rot (0.00,0.00,0.00) scale (0.130,0.600,0.040)
+    mesh Cube v=24 t=12  mats [P7_CorruptionViolet ]
+    boundsC (13.400,1.700,11.650) size (0.130,0.600,0.040)
+    colliders (none)
+REL Environment/CursedBoundaryStones/StandingStone_2
+    world pos (14.800,1.500,11.000) rot (0.00,0.00,354.00) scale (0.650,3.000,0.650)
+    mesh Cube v=24 t=12  mats [P7_Rock ]
+    boundsC (14.800,1.500,11.000) size (0.960,3.052,0.650)
+    colliders BoxCollider
+REL Environment/CursedBoundaryStones/MutedCurseMark_2
+    world pos (14.800,1.700,10.650) rot (0.00,0.00,0.00) scale (0.130,0.600,0.040)
+    mesh Cube v=24 t=12  mats [P7_CorruptionViolet ]
+    boundsC (14.800,1.700,10.650) size (0.130,0.600,0.040)
+    colliders (none)
+
+--- TREE DETAIL ---
+TREE Tree_1 pos (-17.000,0.000,-14.000) rot (0.00,0.00,0.00) scale (1.000,1.000,1.000)
+   - Trunk localPos (0.000,2.900,0.000) localScale (0.650,2.900,0.650) rot (0.00,0.00,0.00) mesh Cylinder v=88 mat P7_Bark colliders 1
+   - DeadBranch localPos (-0.700,3.944,0.000) localScale (0.180,1.100,0.180) rot (15.00,0.00,45.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+   - DeadBranch localPos (0.650,4.444,0.000) localScale (0.180,1.100,0.180) rot (15.00,75.00,312.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+TREE Tree_2 pos (-18.000,0.000,-6.000) rot (0.00,0.00,0.00) scale (1.000,1.000,1.000)
+   - Trunk localPos (0.000,3.300,0.000) localScale (0.650,3.300,0.650) rot (0.00,0.00,0.00) mesh Cylinder v=88 mat P7_Bark colliders 1
+   - SparseCanopy localPos (0.000,4.290,0.000) localScale (2.400,3.800,2.400) rot (0.00,0.00,0.00) mesh GrayboxCanopy v=42 mat P7_Foliage colliders 0
+   - DeadBranch localPos (-0.700,4.488,0.000) localScale (0.180,1.100,0.180) rot (15.00,0.00,45.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+   - DeadBranch localPos (0.650,4.988,0.000) localScale (0.180,1.100,0.180) rot (15.00,75.00,312.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+TREE Tree_3 pos (-17.000,0.000,3.000) rot (0.00,0.00,0.00) scale (1.000,1.000,1.000)
+   - Trunk localPos (0.000,3.700,0.000) localScale (0.650,3.700,0.650) rot (0.00,0.00,0.00) mesh Cylinder v=88 mat P7_Bark colliders 1
+   - SparseCanopy localPos (0.000,4.810,0.000) localScale (2.400,3.800,2.400) rot (0.00,0.00,0.00) mesh GrayboxCanopy v=42 mat P7_Foliage colliders 0
+   - DeadBranch localPos (-0.700,5.032,0.000) localScale (0.180,1.100,0.180) rot (15.00,0.00,45.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+   - DeadBranch localPos (0.650,5.532,0.000) localScale (0.180,1.100,0.180) rot (15.00,75.00,312.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+TREE Tree_4 pos (-17.000,0.000,12.000) rot (0.00,0.00,0.00) scale (1.000,1.000,1.000)
+   - Trunk localPos (0.000,4.100,0.000) localScale (0.650,4.100,0.650) rot (0.00,0.00,0.00) mesh Cylinder v=88 mat P7_Bark colliders 1
+   - DeadBranch localPos (-0.700,5.576,0.000) localScale (0.180,1.100,0.180) rot (15.00,0.00,45.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+   - DeadBranch localPos (0.650,6.076,0.000) localScale (0.180,1.100,0.180) rot (15.00,75.00,312.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+TREE Tree_5 pos (-11.000,0.000,17.000) rot (0.00,0.00,0.00) scale (1.000,1.000,1.000)
+   - Trunk localPos (0.000,2.900,0.000) localScale (0.650,2.900,0.650) rot (0.00,0.00,0.00) mesh Cylinder v=88 mat P7_Bark colliders 1
+   - SparseCanopy localPos (0.000,3.770,0.000) localScale (2.400,3.800,2.400) rot (0.00,0.00,0.00) mesh GrayboxCanopy v=42 mat P7_Foliage colliders 0
+   - DeadBranch localPos (-0.700,3.944,0.000) localScale (0.180,1.100,0.180) rot (15.00,0.00,45.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+   - DeadBranch localPos (0.650,4.444,0.000) localScale (0.180,1.100,0.180) rot (15.00,75.00,312.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+TREE Tree_6 pos (-5.000,0.000,18.000) rot (0.00,0.00,0.00) scale (1.000,1.000,1.000)
+   - Trunk localPos (0.000,3.300,0.000) localScale (0.650,3.300,0.650) rot (0.00,0.00,0.00) mesh Cylinder v=88 mat P7_Bark colliders 1
+   - SparseCanopy localPos (0.000,4.290,0.000) localScale (2.400,3.800,2.400) rot (0.00,0.00,0.00) mesh GrayboxCanopy v=42 mat P7_Foliage colliders 0
+   - DeadBranch localPos (-0.700,4.488,0.000) localScale (0.180,1.100,0.180) rot (15.00,0.00,45.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+   - DeadBranch localPos (0.650,4.988,0.000) localScale (0.180,1.100,0.180) rot (15.00,75.00,312.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+TREE Tree_7 pos (6.000,0.000,18.000) rot (0.00,0.00,0.00) scale (1.000,1.000,1.000)
+   - Trunk localPos (0.000,3.700,0.000) localScale (0.650,3.700,0.650) rot (0.00,0.00,0.00) mesh Cylinder v=88 mat P7_Bark colliders 1
+   - DeadBranch localPos (-0.700,5.032,0.000) localScale (0.180,1.100,0.180) rot (15.00,0.00,45.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+   - DeadBranch localPos (0.650,5.532,0.000) localScale (0.180,1.100,0.180) rot (15.00,75.00,312.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+TREE Tree_8 pos (13.000,0.000,17.000) rot (0.00,0.00,0.00) scale (1.000,1.000,1.000)
+   - Trunk localPos (0.000,4.100,0.000) localScale (0.650,4.100,0.650) rot (0.00,0.00,0.00) mesh Cylinder v=88 mat P7_Bark colliders 1
+   - SparseCanopy localPos (0.000,5.330,0.000) localScale (2.400,3.800,2.400) rot (0.00,0.00,0.00) mesh GrayboxCanopy v=42 mat P7_Foliage colliders 0
+   - DeadBranch localPos (-0.700,5.576,0.000) localScale (0.180,1.100,0.180) rot (15.00,0.00,45.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+   - DeadBranch localPos (0.650,6.076,0.000) localScale (0.180,1.100,0.180) rot (15.00,75.00,312.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+TREE Tree_9 pos (18.000,0.000,10.000) rot (0.00,0.00,0.00) scale (1.000,1.000,1.000)
+   - Trunk localPos (0.000,2.900,0.000) localScale (0.650,2.900,0.650) rot (0.00,0.00,0.00) mesh Cylinder v=88 mat P7_Bark colliders 1
+   - SparseCanopy localPos (0.000,3.770,0.000) localScale (2.400,3.800,2.400) rot (0.00,0.00,0.00) mesh GrayboxCanopy v=42 mat P7_Foliage colliders 0
+   - DeadBranch localPos (-0.700,3.944,0.000) localScale (0.180,1.100,0.180) rot (15.00,0.00,45.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+   - DeadBranch localPos (0.650,4.444,0.000) localScale (0.180,1.100,0.180) rot (15.00,75.00,312.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+TREE Tree_10 pos (17.000,0.000,1.000) rot (0.00,0.00,0.00) scale (1.000,1.000,1.000)
+   - Trunk localPos (0.000,3.300,0.000) localScale (0.650,3.300,0.650) rot (0.00,0.00,0.00) mesh Cylinder v=88 mat P7_Bark colliders 1
+   - DeadBranch localPos (-0.700,4.488,0.000) localScale (0.180,1.100,0.180) rot (15.00,0.00,45.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+   - DeadBranch localPos (0.650,4.988,0.000) localScale (0.180,1.100,0.180) rot (15.00,75.00,312.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+TREE Tree_11 pos (18.000,0.000,-8.000) rot (0.00,0.00,0.00) scale (1.000,1.000,1.000)
+   - Trunk localPos (0.000,3.700,0.000) localScale (0.650,3.700,0.650) rot (0.00,0.00,0.00) mesh Cylinder v=88 mat P7_Bark colliders 1
+   - SparseCanopy localPos (0.000,4.810,0.000) localScale (2.400,3.800,2.400) rot (0.00,0.00,0.00) mesh GrayboxCanopy v=42 mat P7_Foliage colliders 0
+   - DeadBranch localPos (-0.700,5.032,0.000) localScale (0.180,1.100,0.180) rot (15.00,0.00,45.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+   - DeadBranch localPos (0.650,5.532,0.000) localScale (0.180,1.100,0.180) rot (15.00,75.00,312.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+TREE Tree_12 pos (15.000,0.000,-16.000) rot (0.00,0.00,0.00) scale (1.000,1.000,1.000)
+   - Trunk localPos (0.000,4.100,0.000) localScale (0.650,4.100,0.650) rot (0.00,0.00,0.00) mesh Cylinder v=88 mat P7_Bark colliders 1
+   - SparseCanopy localPos (0.000,5.330,0.000) localScale (2.400,3.800,2.400) rot (0.00,0.00,0.00) mesh GrayboxCanopy v=42 mat P7_Foliage colliders 0
+   - DeadBranch localPos (-0.700,5.576,0.000) localScale (0.180,1.100,0.180) rot (15.00,0.00,45.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+   - DeadBranch localPos (0.650,6.076,0.000) localScale (0.180,1.100,0.180) rot (15.00,75.00,312.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+TREE Tree_13 pos (-10.000,0.000,-18.000) rot (0.00,0.00,0.00) scale (1.000,1.000,1.000)
+   - Trunk localPos (0.000,2.900,0.000) localScale (0.650,2.900,0.650) rot (0.00,0.00,0.00) mesh Cylinder v=88 mat P7_Bark colliders 1
+   - DeadBranch localPos (-0.700,3.944,0.000) localScale (0.180,1.100,0.180) rot (15.00,0.00,45.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+   - DeadBranch localPos (0.650,4.444,0.000) localScale (0.180,1.100,0.180) rot (15.00,75.00,312.00) mesh Cylinder v=88 mat P7_Bark colliders 0
+
+--- GAMEPLAY CRITICAL ---
+OK FutureGameplayMarkers/PlayerSpawn pos (0.000,0.050,-13.000)
+     comp Transform
+OK WaveManager pos (0.000,0.000,0.000)
+     comp Transform
+     comp WaveManager
+OK Portal pos (0.000,0.000,16.700)
+     comp Transform
+     comp Rigidbody
+     comp LevelPortal
+OK Lighting/Sun pos (0.000,0.000,0.000)
+     comp Transform
+     comp Light
+     comp DayNightCycle
+     comp UniversalAdditionalLightData
+OK Player pos (0.000,0.050,-13.000)
+     comp Transform
+     comp PlayerHealth
+     comp FpsInput
+     comp CharacterController
+     comp FpsPlayerController
+     comp HitscanWeapon
+     comp GameHud
+SPAWN EnemySpawn_1 pos (-15.000,0.000,13.000)
+SPAWN EnemySpawn_2 pos (0.000,0.000,16.000)
+SPAWN EnemySpawn_3 pos (15.000,0.000,10.000)
+SPAWN EnemySpawn_4 pos (-16.000,0.000,-3.000)
+
+--- ENV COLLIDER INVENTORY ---
+  BoxCollider x24
+  CapsuleCollider x13
+
+--- PHASE7 MATERIAL ASSETS ---
+  P7_Bark
+  P7_CorruptionCyan
+  P7_CorruptionViolet
+  P7_Distant
+  P7_DistantCold
+  P7_EnemyPlate
+  P7_Foliage
+  P7_ForestGround
+  P7_ForestPath
+  P7_MuzzleFlash
+  P7_PortalRune
+  P7_Rock
+  P7_RuinsDark
+  P7_RuinsGround
+  P7_RuinsStone
+  P7_Weapon
+  P7_WeaponAccent
+  P7_WeaponRune
+--- PHASE7 TEXTURE ASSETS ---
+  P7_T_Bark
+  P7_T_Bark_Nrm
+  P7_T_Foliage
+  P7_T_ForestGround
+  P7_T_ForestGround_Nrm
+  P7_T_ForestPath
+  P7_T_Rock
+  P7_T_Rock_Nrm
+  P7_T_RuinsDark
+  P7_T_RuinsDark_Nrm
+  P7_T_RuinsGround
+  P7_T_RuinsGround_Nrm
+  P7_T_RuinsStone
+  P7_T_RuinsStone_Nrm

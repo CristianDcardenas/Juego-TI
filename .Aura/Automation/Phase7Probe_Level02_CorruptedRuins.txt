@@ -1,0 +1,213 @@
+SCENE Level02_CorruptedRuins  path=Assets/Scenes/Level02_CorruptedRuins.unity
+roots=1
+OBJ LevelRoot/Environment/Ground/ArenaGround_40x40m  active=True  layer=0(Default)  tag=Untagged  pos=0,-0.3,0 rot=0,0,0 scale=40,0.6,40  mesh=P7_Swap_Ground verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsGround.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Boundaries/Boundary_N  active=True  layer=0(Default)  tag=Untagged  pos=0,0.8,20 rot=0,0,0 scale=41,1.6,1  mesh=P7_Swap_WallLongX verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Boundaries/Boundary_S  active=True  layer=0(Default)  tag=Untagged  pos=0,0.8,-20 rot=0,0,0 scale=41,1.6,1  mesh=P7_Swap_WallLongX verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Boundaries/Boundary_W  active=True  layer=0(Default)  tag=Untagged  pos=-20,0.8,0 rot=0,0,0 scale=1,1.6,40  mesh=P7_Swap_WallLongZ verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Boundaries/Boundary_E  active=True  layer=0(Default)  tag=Untagged  pos=20,0.8,0 rot=0,0,0 scale=1,1.6,40  mesh=P7_Swap_WallLongZ verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/CourtyardPaving/CentralCourtInset  active=True  layer=0(Default)  tag=Untagged  pos=0,0.025,1 rot=0,0,0 scale=13,0.05,14  mesh=P7_Swap_L02_CourtInset verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True
+OBJ LevelRoot/Environment/CourtyardPaving/ProcessionalStep_0  active=True  layer=0(Default)  tag=Untagged  pos=2,0.045,-15 rot=0,0,0 scale=4,0.09,1.8  mesh=P7_Swap_L02_Step verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True
+OBJ LevelRoot/Environment/CourtyardPaving/ProcessionalStep_1  active=True  layer=0(Default)  tag=Untagged  pos=2,0.045,-12.9 rot=0,0,0 scale=4,0.09,1.8  mesh=P7_Swap_L02_Step verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True
+OBJ LevelRoot/Environment/CourtyardPaving/ProcessionalStep_2  active=True  layer=0(Default)  tag=Untagged  pos=2,0.045,-10.8 rot=0,0,0 scale=4,0.09,1.8  mesh=P7_Swap_L02_Step verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True
+OBJ LevelRoot/Environment/CourtyardPaving/ProcessionalStep_3  active=True  layer=0(Default)  tag=Untagged  pos=2,0.045,-8.7 rot=0,0,0 scale=4,0.09,1.8  mesh=P7_Swap_L02_Step verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True
+OBJ LevelRoot/Environment/CourtyardPaving/ProcessionalStep_4  active=True  layer=0(Default)  tag=Untagged  pos=2,0.045,-6.6 rot=0,0,0 scale=4,0.09,1.8  mesh=P7_Swap_L02_Step verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True
+OBJ LevelRoot/Environment/CourtyardPaving/ProcessionalStep_5  active=True  layer=0(Default)  tag=Untagged  pos=2,0.045,-4.5 rot=0,0,0 scale=4,0.09,1.8  mesh=P7_Swap_L02_Step verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True
+OBJ LevelRoot/Environment/BrokenWalls/NorthWall_W  active=True  layer=0(Default)  tag=Untagged  pos=-10,2.6,18.5 rot=0,0,0 scale=15,5.2,1.3  mesh=P7_Swap_L02_WallNorthW verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/BrokenWalls/NorthBrokenWing  active=True  layer=0(Default)  tag=Untagged  pos=2,1.5,18.5 rot=0,0,0 scale=6,3,1.3  mesh=P7_Swap_L02_WallNorthWing verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/BrokenWalls/EastWall_N  active=True  layer=0(Default)  tag=Untagged  pos=18.2,2,11 rot=0,0,0 scale=1.2,4,12  mesh=P7_Swap_L02_WallEastN verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/BrokenWalls/WestWall_S  active=True  layer=0(Default)  tag=Untagged  pos=-18.2,2,-6 rot=0,0,0 scale=1.2,4,13  mesh=P7_Swap_L02_WallWestS verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/BrokenWalls/InteriorBrokenScreen  active=True  layer=0(Default)  tag=Untagged  pos=-10,1.3,7 rot=0,0,0 scale=1.1,2.6,7  mesh=P7_Swap_L02_ScreenInterior verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_0/Plinth  active=True  layer=0(Default)  tag=Untagged  pos=-7,0.2,11 rot=0,0,0 scale=1.9,0.4,1.9  mesh=P7_Swap_L02_Plinth verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_0/Shaft  active=True  layer=0(Default)  tag=Untagged  pos=-7,2.7,11 rot=0,0,0 scale=1.15,2.3,1.15  mesh=Cylinder verts=88  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True  col=CapsuleCollider(r=0.5 h=2 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_0/Capital  active=True  layer=0(Default)  tag=Untagged  pos=-7,5.1,11 rot=0,0,0 scale=1.7,0.35,1.7  mesh=P7_Swap_L02_Capital verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_1/Plinth  active=True  layer=0(Default)  tag=Untagged  pos=6,0.2,11 rot=0,0,0 scale=1.9,0.4,1.9  mesh=P7_Swap_L02_Plinth verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_1/Shaft  active=True  layer=0(Default)  tag=Untagged  pos=6,3.2,11 rot=0,0,0 scale=1.15,2.8,1.15  mesh=Cylinder verts=88  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True  col=CapsuleCollider(r=0.5 h=2 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_1/Capital  active=True  layer=0(Default)  tag=Untagged  pos=6,6.1,11 rot=0,0,0 scale=1.7,0.35,1.7  mesh=P7_Swap_L02_Capital verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_2/Plinth  active=True  layer=0(Default)  tag=Untagged  pos=-7,0.2,-4 rot=0,0,0 scale=1.9,0.4,1.9  mesh=P7_Swap_L02_Plinth verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_2/Shaft  active=True  layer=0(Default)  tag=Untagged  pos=-7,1.4,-4 rot=0,0,0 scale=1.15,1,1.15  mesh=Cylinder verts=88  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True  col=CapsuleCollider(r=0.5 h=2 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_3/Plinth  active=True  layer=0(Default)  tag=Untagged  pos=6,0.2,-4 rot=0,0,0 scale=1.9,0.4,1.9  mesh=P7_Swap_L02_Plinth verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_3/Shaft  active=True  layer=0(Default)  tag=Untagged  pos=6,3.2,-4 rot=0,0,0 scale=1.15,2.8,1.15  mesh=Cylinder verts=88  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True  col=CapsuleCollider(r=0.5 h=2 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_3/Capital  active=True  layer=0(Default)  tag=Untagged  pos=6,6.1,-4 rot=0,0,0 scale=1.7,0.35,1.7  mesh=P7_Swap_L02_Capital verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_4/Plinth  active=True  layer=0(Default)  tag=Untagged  pos=14,0.2,6 rot=0,0,0 scale=1.9,0.4,1.9  mesh=P7_Swap_L02_Plinth verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_4/Shaft  active=True  layer=0(Default)  tag=Untagged  pos=14,2.7,6 rot=0,0,0 scale=1.15,2.3,1.15  mesh=Cylinder verts=88  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True  col=CapsuleCollider(r=0.5 h=2 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_4/Capital  active=True  layer=0(Default)  tag=Untagged  pos=14,5.1,6 rot=0,0,0 scale=1.7,0.35,1.7  mesh=P7_Swap_L02_Capital verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_5/Plinth  active=True  layer=0(Default)  tag=Untagged  pos=-14,0.2,15 rot=0,0,0 scale=1.9,0.4,1.9  mesh=P7_Swap_L02_Plinth verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_5/Shaft  active=True  layer=0(Default)  tag=Untagged  pos=-14,3.2,15 rot=0,0,0 scale=1.15,2.8,1.15  mesh=Cylinder verts=88  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True  col=CapsuleCollider(r=0.5 h=2 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/Pillar_5/Capital  active=True  layer=0(Default)  tag=Untagged  pos=-14,6.1,15 rot=0,0,0 scale=1.7,0.35,1.7  mesh=P7_Swap_L02_Capital verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/PillarsAndFragments/BrokenLintel  active=True  layer=0(Default)  tag=Untagged  pos=-0.5,5.4,11 rot=0,0,0 scale=13,0.65,1.2  mesh=P7_Swap_L02_Lintel verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/LowCover/Cover_WestSarcophagus  active=True  layer=0(Default)  tag=Untagged  pos=-8,0.65,-8 rot=0,0,0 scale=2.5,1.3,4  mesh=P7_Swap_L02_CoverWest verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/LowCover/Cover_EastBrokenWall  active=True  layer=0(Default)  tag=Untagged  pos=10,0.6,-1 rot=0,0,0 scale=5,1.2,1.3  mesh=P7_Swap_L02_CoverEast verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsStone.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/LowCover/Cover_NorthRubbleBlock  active=True  layer=0(Default)  tag=Untagged  pos=1,0.55,12 rot=0,0,0 scale=3.6,1.1,1.4  mesh=P7_Swap_L02_CoverNorth verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/LowCover/Cover_WestRubbleBlock  active=True  layer=0(Default)  tag=Untagged  pos=-12,0.5,1 rot=0,0,0 scale=3,1,2  mesh=P7_Swap_L02_CoverWestRubble verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_0  active=True  layer=0(Default)  tag=Untagged  pos=-15,0.3,12 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_1  active=True  layer=0(Default)  tag=Untagged  pos=-12.4,0.3,12 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_2  active=True  layer=0(Default)  tag=Untagged  pos=-9.8,0.3,12 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_3  active=True  layer=0(Default)  tag=Untagged  pos=-15,0.3,13.3 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_4  active=True  layer=0(Default)  tag=Untagged  pos=-12.4,0.3,13.3 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_5  active=True  layer=0(Default)  tag=Untagged  pos=-9.8,0.3,13.3 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_6  active=True  layer=0(Default)  tag=Untagged  pos=-15,0.3,14.6 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_7  active=True  layer=0(Default)  tag=Untagged  pos=-12.4,0.3,14.6 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_8  active=True  layer=0(Default)  tag=Untagged  pos=-9.8,0.3,14.6 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_9  active=True  layer=0(Default)  tag=Untagged  pos=10,0.3,15 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_10  active=True  layer=0(Default)  tag=Untagged  pos=12.2,0.3,7 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_11  active=True  layer=0(Default)  tag=Untagged  pos=14.4,0.3,9 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_12  active=True  layer=0(Default)  tag=Untagged  pos=10,0.3,11 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_13  active=True  layer=0(Default)  tag=Untagged  pos=12.2,0.3,13 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_14  active=True  layer=0(Default)  tag=Untagged  pos=14.4,0.3,15 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_15  active=True  layer=0(Default)  tag=Untagged  pos=10,0.3,7 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_16  active=True  layer=0(Default)  tag=Untagged  pos=12.2,0.3,9 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/Rubble/Rubble_17  active=True  layer=0(Default)  tag=Untagged  pos=14.4,0.3,11 rot=0,0,0 scale=1.4,0.6,1.3  mesh=GrayboxRock verts=24  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=0.78,0.75,0.78 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/CorruptionPlaceholders/InlaidCorruption_0  active=True  layer=0(Default)  tag=Untagged  pos=-4.7,0.065,-1 rot=0,20,0 scale=0.12,0.03,1.7  mesh=Cube verts=24  mats=[Assets/Game/Materials/Phase7/P7_CorruptionCyan.mat]  shadows=On recv=True
+OBJ LevelRoot/Environment/CorruptionPlaceholders/InlaidCorruption_1  active=True  layer=0(Default)  tag=Untagged  pos=-4.7,0.065,1.7 rot=0,335,0 scale=0.12,0.03,1.7  mesh=Cube verts=24  mats=[Assets/Game/Materials/Phase7/P7_CorruptionViolet.mat]  shadows=On recv=True
+OBJ LevelRoot/Environment/CorruptionPlaceholders/InlaidCorruption_2  active=True  layer=0(Default)  tag=Untagged  pos=-4.7,0.065,4.4 rot=0,20,0 scale=0.12,0.03,1.7  mesh=Cube verts=24  mats=[Assets/Game/Materials/Phase7/P7_CorruptionCyan.mat]  shadows=On recv=True
+OBJ LevelRoot/Environment/CorruptionPlaceholders/InlaidCorruption_3  active=True  layer=0(Default)  tag=Untagged  pos=-4.7,0.065,7.1 rot=0,335,0 scale=0.12,0.03,1.7  mesh=Cube verts=24  mats=[Assets/Game/Materials/Phase7/P7_CorruptionViolet.mat]  shadows=On recv=True
+OBJ LevelRoot/Environment/CorruptionPlaceholders/InlaidCorruption_4  active=True  layer=0(Default)  tag=Untagged  pos=4.7,0.065,-1 rot=0,20,0 scale=0.12,0.03,1.7  mesh=Cube verts=24  mats=[Assets/Game/Materials/Phase7/P7_CorruptionCyan.mat]  shadows=On recv=True
+OBJ LevelRoot/Environment/CorruptionPlaceholders/InlaidCorruption_5  active=True  layer=0(Default)  tag=Untagged  pos=4.7,0.065,1.7 rot=0,335,0 scale=0.12,0.03,1.7  mesh=Cube verts=24  mats=[Assets/Game/Materials/Phase7/P7_CorruptionViolet.mat]  shadows=On recv=True
+OBJ LevelRoot/Environment/CorruptionPlaceholders/InlaidCorruption_6  active=True  layer=0(Default)  tag=Untagged  pos=4.7,0.065,4.4 rot=0,20,0 scale=0.12,0.03,1.7  mesh=Cube verts=24  mats=[Assets/Game/Materials/Phase7/P7_CorruptionCyan.mat]  shadows=On recv=True
+OBJ LevelRoot/Environment/CorruptionPlaceholders/InlaidCorruption_7  active=True  layer=0(Default)  tag=Untagged  pos=4.7,0.065,7.1 rot=0,335,0 scale=0.12,0.03,1.7  mesh=Cube verts=24  mats=[Assets/Game/Materials/Phase7/P7_CorruptionViolet.mat]  shadows=On recv=True
+OBJ LevelRoot/Environment/CorruptionPlaceholders/CorruptedObelisk_0  active=True  layer=0(Default)  tag=Untagged  pos=-9,1,7 rot=0,30,9 scale=0.35,2,0.35  mesh=Cube verts=24  mats=[Assets/Game/Materials/Phase7/P7_CorruptionViolet.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/CorruptionPlaceholders/CorruptedObelisk_1  active=True  layer=0(Default)  tag=Untagged  pos=11,1.2,7 rot=0,30,5 scale=0.35,2.4,0.35  mesh=Cube verts=24  mats=[Assets/Game/Materials/Phase7/P7_CorruptionCyan.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/CorruptionPlaceholders/CorruptedObelisk_2  active=True  layer=0(Default)  tag=Untagged  pos=-9,1.4,-3 rot=0,30,1 scale=0.35,2.8,0.35  mesh=Cube verts=24  mats=[Assets/Game/Materials/Phase7/P7_CorruptionViolet.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/Environment/CorruptionPlaceholders/CorruptedObelisk_3  active=True  layer=0(Default)  tag=Untagged  pos=11,1.6,-3 rot=0,30,357 scale=0.35,3.2,0.35  mesh=Cube verts=24  mats=[Assets/Game/Materials/Phase7/P7_CorruptionCyan.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/PortalReservationPad  active=True  layer=0(Default)  tag=Untagged  pos=12,0.06,15 rot=0,0,0 scale=4,0.12,3  mesh=P7_Swap_L02_PortalPad verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/ReservedFrame_Left  active=True  layer=0(Default)  tag=Untagged  pos=10.3,1.7,15 rot=0,0,0 scale=0.45,3.4,0.5  mesh=P7_Swap_L02_FrameLeg verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/ReservedFrame_Right  active=True  layer=0(Default)  tag=Untagged  pos=13.7,1.7,15 rot=0,0,0 scale=0.45,3.4,0.5  mesh=P7_Swap_L02_FrameLeg verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/ReservedFrame_Top  active=True  layer=0(Default)  tag=Untagged  pos=12,3.45,15 rot=0,0,0 scale=3.85,0.45,0.5  mesh=P7_Swap_L02_FrameTop verts=36  mats=[Assets/Game/Materials/Phase7/P7_RuinsDark.mat]  shadows=On recv=True  col=BoxCollider(size=1,1,1 center=0,0,0 trigger=False)
+OBJ LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/ReservedLocationStripe  active=True  layer=0(Default)  tag=Untagged  pos=12,0.13,14 rot=0,0,0 scale=2.8,0.04,0.18  mesh=Cube verts=24  mats=[Assets/Game/Materials/Graybox_Marker.mat]  shadows=On recv=True
+OBJ LevelRoot/Player  active=True  layer=10(Player)  tag=Untagged  pos=0,0.05,-13 rot=0,0,0 scale=1,1,1  col=CharacterController( trigger=False)
+OBJ LevelRoot/Player/CameraRoot/MainCamera/WeaponRoot/RiflePlaceholder/Receiver  active=True  layer=10(Player)  tag=Untagged  pos=0.22,1.5,-12.6 rot=0,0,0 scale=0.1,0.12,0.33  mesh=Cube verts=24  mats=[Assets/Game/Materials/Graybox_FpsWeapon.mat]  shadows=Off recv=True
+OBJ LevelRoot/Player/CameraRoot/MainCamera/WeaponRoot/RiflePlaceholder/Barrel  active=True  layer=10(Player)  tag=Untagged  pos=0.22,1.51,-12.32 rot=0,0,0 scale=0.035,0.035,0.27  mesh=Cube verts=24  mats=[Assets/Game/Materials/Graybox_FpsAccent.mat]  shadows=Off recv=True
+OBJ LevelRoot/Player/CameraRoot/MainCamera/WeaponRoot/RiflePlaceholder/Stock  active=True  layer=10(Player)  tag=Untagged  pos=0.22,1.495,-12.84 rot=0,0,0 scale=0.08,0.1,0.18  mesh=Cube verts=24  mats=[Assets/Game/Materials/Graybox_FpsWeapon.mat]  shadows=Off recv=True
+OBJ LevelRoot/Player/CameraRoot/MainCamera/WeaponRoot/RiflePlaceholder/Grip  active=True  layer=10(Player)  tag=Untagged  pos=0.22,1.4,-12.67 rot=0,0,0 scale=0.065,0.14,0.08  mesh=Cube verts=24  mats=[Assets/Game/Materials/Graybox_FpsWeapon.mat]  shadows=Off recv=True
+OBJ LevelRoot/Player/CameraRoot/MainCamera/WeaponRoot/RiflePlaceholder/FrontSight  active=True  layer=10(Player)  tag=Untagged  pos=0.22,1.59,-12.31 rot=0,0,0 scale=0.018,0.035,0.025  mesh=Cube verts=24  mats=[Assets/Game/Materials/Graybox_FpsAccent.mat]  shadows=Off recv=True
+OBJ LevelRoot/Player/CameraRoot/MainCamera/WeaponRoot/RiflePlaceholder/MuzzleFlash  active=False  layer=10(Player)  tag=Untagged  pos=0.22,1.51,-12.16 rot=0,0,0 scale=0.065,0.065,0.09  mesh=Sphere verts=515  mats=[Assets/Game/Materials/Graybox_FpsFeedback.mat]  shadows=Off recv=True
+SUMMARY renderers=80 colliders=59 meshColliders=0
+BIG LevelRoot/Environment/Ground/ArenaGround_40x40m center=0,-0.3,0 size=40,0.6,40
+BIG LevelRoot/Environment/Boundaries/Boundary_E center=20,0.8,0 size=1,1.6,40
+BIG LevelRoot/Environment/Boundaries/Boundary_N center=0,0.8,20 size=41,1.6,1
+BIG LevelRoot/Environment/Boundaries/Boundary_S center=0,0.8,-20 size=41,1.6,1
+BIG LevelRoot/Environment/Boundaries/Boundary_W center=-20,0.8,0 size=1,1.6,40
+LIGHT LevelRoot/Lighting/CorruptionFill_Violet type=Point color=RGBA(0.400, 0.180, 0.700, 1.000) intensity=1.3 shadows=None rot=0,0,0 range=10 enabled=True
+LIGHT LevelRoot/Lighting/CorruptionFill_Cyan type=Point color=RGBA(0.180, 0.650, 0.700, 1.000) intensity=1.1 shadows=None rot=0,0,0 range=9 enabled=True
+LIGHT LevelRoot/Lighting/Sun type=Directional color=RGBA(0.709, 0.338, 0.377, 1.000) intensity=0.492 shadows=Soft rot=2.37,261.111,0 range=10 enabled=True
+RENDER fog=True color=RGBA(0.344, 0.196, 0.302, 1.000) mode=ExponentialSquared density=0.0204 linear=0..300 ambientMode=Trilight sky=RGBA(0.247, 0.227, 0.397, 0.880) eq=RGBA(0.280, 0.201, 0.285, 0.880) gnd=RGBA(0.137, 0.117, 0.196, 0.880) skybox=Assets/Game/Materials/GrayboxSky.mat
+--- MATERIALS ---
+Assets/Game/Materials/Enemy_GrayboxAccent.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.450, 0.120, 0.060, 1.000)  color=RGBA(0.450, 0.120, 0.060, 1.000)  emis=RGBA(1.600, 0.320, 0.140, 1.000)  smooth=0.5  metal=0  map=null
+Assets/Game/Materials/Enemy_GrayboxBody.mat  shader=Universal Render Pipeline/Lit  kw=[_EMISSION]  base=RGBA(0.200, 0.110, 0.110, 1.000)  color=RGBA(0.200, 0.110, 0.110, 1.000)  emis=RGBA(0.020, 0.030, 0.052, 1.000)  smooth=0.5  metal=0  map=null
+Assets/Game/Materials/Graybox_Bark.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.240, 0.200, 0.180, 1.000)  color=RGBA(0.240, 0.200, 0.180, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.08  metal=0  map=null
+Assets/Game/Materials/Graybox_CorruptionCyan.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.120, 0.380, 0.390, 1.000)  color=RGBA(0.120, 0.380, 0.390, 1.000)  emis=RGBA(0.045, 0.300, 0.330, 1.000)  smooth=0.08  metal=0  map=null
+Assets/Game/Materials/Graybox_CorruptionViolet.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.280, 0.130, 0.370, 1.000)  color=RGBA(0.280, 0.130, 0.370, 1.000)  emis=RGBA(0.240, 0.055, 0.400, 1.000)  smooth=0.08  metal=0  map=null
+Assets/Game/Materials/Graybox_Foliage.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.290, 0.370, 0.300, 1.000)  color=RGBA(0.290, 0.370, 0.300, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.08  metal=0  map=null
+Assets/Game/Materials/Graybox_ForestCover.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.400, 0.340, 0.270, 1.000)  color=RGBA(0.400, 0.340, 0.270, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.08  metal=0  map=null
+Assets/Game/Materials/Graybox_ForestGround.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.250, 0.290, 0.230, 1.000)  color=RGBA(0.250, 0.290, 0.230, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.08  metal=0  map=null
+Assets/Game/Materials/Graybox_ForestPath.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.370, 0.360, 0.290, 1.000)  color=RGBA(0.370, 0.360, 0.290, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.08  metal=0  map=null
+Assets/Game/Materials/Graybox_FpsAccent.mat  shader=Universal Render Pipeline/Unlit  kw=[]  base=RGBA(0.340, 0.420, 0.470, 1.000)  color=RGBA(0.340, 0.420, 0.470, 1.000)  map=null
+Assets/Game/Materials/Graybox_FpsFeedback.mat  shader=Universal Render Pipeline/Unlit  kw=[]  base=RGBA(1.000, 0.640, 0.180, 1.000)  color=RGBA(1.000, 0.640, 0.180, 1.000)  map=null
+Assets/Game/Materials/Graybox_FpsWeapon.mat  shader=Universal Render Pipeline/Unlit  kw=[]  base=RGBA(0.180, 0.210, 0.250, 1.000)  color=RGBA(0.180, 0.210, 0.250, 1.000)  map=null
+Assets/Game/Materials/Graybox_Marker.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.680, 0.560, 0.280, 1.000)  color=RGBA(0.680, 0.560, 0.280, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.08  metal=0  map=null
+Assets/Game/Materials/Graybox_Rock.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.430, 0.460, 0.430, 1.000)  color=RGBA(0.430, 0.460, 0.430, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.08  metal=0  map=null
+Assets/Game/Materials/Graybox_RuinsDarkStone.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.320, 0.300, 0.380, 1.000)  color=RGBA(0.320, 0.300, 0.380, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.08  metal=0  map=null
+Assets/Game/Materials/Graybox_RuinsGround.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.260, 0.260, 0.310, 1.000)  color=RGBA(0.260, 0.260, 0.310, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.08  metal=0  map=null
+Assets/Game/Materials/Graybox_RuinsStone.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.490, 0.460, 0.530, 1.000)  color=RGBA(0.490, 0.460, 0.530, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.08  metal=0  map=null
+Assets/Game/Materials/GrayboxSky.mat  shader=JuegoTI/GrayboxSky  kw=[]
+Assets/Game/Materials/Phase7/P7_Bark.mat  shader=Universal Render Pipeline/Lit  kw=[_NORMALMAP]  base=RGBA(0.356, 0.298, 0.266, 1.000)  color=RGBA(0.356, 0.298, 0.266, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.06  metal=0  map=Assets/Game/Textures/Phase7/P7_T_Bark.png
+Assets/Game/Materials/Phase7/P7_CorruptionCyan.mat  shader=Universal Render Pipeline/Lit  kw=[_EMISSION]  base=RGBA(0.095, 0.285, 0.305, 1.000)  color=RGBA(0.095, 0.285, 0.305, 1.000)  emis=RGBA(0.050, 0.330, 0.370, 1.000)  smooth=0.26  metal=0  map=null
+Assets/Game/Materials/Phase7/P7_CorruptionViolet.mat  shader=Universal Render Pipeline/Lit  kw=[_EMISSION]  base=RGBA(0.240, 0.110, 0.330, 1.000)  color=RGBA(0.240, 0.110, 0.330, 1.000)  emis=RGBA(0.255, 0.060, 0.430, 1.000)  smooth=0.26  metal=0  map=null
+Assets/Game/Materials/Phase7/P7_Distant.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.055, 0.070, 0.062, 1.000)  color=RGBA(0.055, 0.070, 0.062, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0  metal=0  map=null
+Assets/Game/Materials/Phase7/P7_DistantCold.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.052, 0.058, 0.082, 1.000)  color=RGBA(0.052, 0.058, 0.082, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0  metal=0  map=null
+Assets/Game/Materials/Phase7/P7_EnemyPlate.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.140, 0.085, 0.085, 1.000)  color=RGBA(0.140, 0.085, 0.085, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.3  metal=0.1  map=null
+Assets/Game/Materials/Phase7/P7_Foliage.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.378, 0.498, 0.396, 1.000)  color=RGBA(0.378, 0.498, 0.396, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.05  metal=0  map=Assets/Game/Textures/Phase7/P7_T_Foliage.png
+Assets/Game/Materials/Phase7/P7_ForestGround.mat  shader=Universal Render Pipeline/Lit  kw=[_NORMALMAP]  base=RGBA(0.373, 0.436, 0.341, 1.000)  color=RGBA(0.373, 0.436, 0.341, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.07  metal=0  map=Assets/Game/Textures/Phase7/P7_T_ForestGround.png
+Assets/Game/Materials/Phase7/P7_ForestPath.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.535, 0.517, 0.409, 1.000)  color=RGBA(0.535, 0.517, 0.409, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.09  metal=0  map=Assets/Game/Textures/Phase7/P7_T_ForestPath.png
+Assets/Game/Materials/Phase7/P7_MuzzleFlash.mat  shader=Universal Render Pipeline/Unlit  kw=[]  base=RGBA(1.000, 0.740, 0.320, 1.000)  color=RGBA(1.000, 0.740, 0.320, 1.000)  map=null
+Assets/Game/Materials/Phase7/P7_PortalRune.mat  shader=Universal Render Pipeline/Lit  kw=[_EMISSION]  base=RGBA(0.180, 0.230, 0.360, 1.000)  color=RGBA(0.180, 0.230, 0.360, 1.000)  emis=RGBA(0.330, 0.620, 0.900, 1.000)  smooth=0.3  metal=0  map=null
+Assets/Game/Materials/Phase7/P7_Rock.mat  shader=Universal Render Pipeline/Lit  kw=[_NORMALMAP]  base=RGBA(0.557, 0.596, 0.557, 1.000)  color=RGBA(0.557, 0.596, 0.557, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.1  metal=0  map=Assets/Game/Textures/Phase7/P7_T_Rock.png
+Assets/Game/Materials/Phase7/P7_RuinsDark.mat  shader=Universal Render Pipeline/Lit  kw=[_NORMALMAP]  base=RGBA(0.362, 0.342, 0.433, 1.000)  color=RGBA(0.362, 0.342, 0.433, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.1  metal=0  map=Assets/Game/Textures/Phase7/P7_T_RuinsDark.png
+Assets/Game/Materials/Phase7/P7_RuinsGround.mat  shader=Universal Render Pipeline/Lit  kw=[_NORMALMAP]  base=RGBA(0.323, 0.323, 0.387, 1.000)  color=RGBA(0.323, 0.323, 0.387, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.09  metal=0  map=Assets/Game/Textures/Phase7/P7_T_RuinsGround.png
+Assets/Game/Materials/Phase7/P7_RuinsStone.mat  shader=Universal Render Pipeline/Lit  kw=[_NORMALMAP]  base=RGBA(0.610, 0.570, 0.654, 1.000)  color=RGBA(0.610, 0.570, 0.654, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.11  metal=0  map=Assets/Game/Textures/Phase7/P7_T_RuinsStone.png
+Assets/Game/Materials/Phase7/P7_Weapon.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.155, 0.168, 0.200, 1.000)  color=RGBA(0.155, 0.168, 0.200, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.42  metal=0.35  map=null
+Assets/Game/Materials/Phase7/P7_WeaponAccent.mat  shader=Universal Render Pipeline/Lit  kw=[]  base=RGBA(0.300, 0.330, 0.380, 1.000)  color=RGBA(0.300, 0.330, 0.380, 1.000)  emis=RGBA(0.000, 0.000, 0.000, 1.000)  smooth=0.55  metal=0.55  map=null
+Assets/Game/Materials/Phase7/P7_WeaponRune.mat  shader=Universal Render Pipeline/Lit  kw=[_EMISSION]  base=RGBA(0.190, 0.250, 0.330, 1.000)  color=RGBA(0.190, 0.250, 0.330, 1.000)  emis=RGBA(0.300, 0.620, 0.820, 1.000)  smooth=0.4  metal=0.2  map=null
+Assets/Game/Materials/Portal_Energy_Locked.mat  shader=Universal Render Pipeline/Lit  kw=[_EMISSION]  base=RGBA(0.045, 0.042, 0.065, 1.000)  color=RGBA(0.045, 0.042, 0.065, 1.000)  emis=RGBA(0.010, 0.008, 0.018, 1.000)  smooth=0.2  metal=0.15  map=null
+Assets/Game/Materials/Portal_Energy_Unlocked.mat  shader=Universal Render Pipeline/Lit  kw=[_EMISSION]  base=RGBA(0.300, 0.140, 0.550, 1.000)  color=RGBA(0.300, 0.140, 0.550, 1.000)  emis=RGBA(0.620, 0.350, 1.000, 1.000)  smooth=0.55  metal=0  map=null
+--- MESH ASSETS ---
+Assets/Game/Models/GrayboxCanopy.asset verts=42 tris=14 bounds=(1.90, 1.00, 1.95)
+Assets/Game/Models/GrayboxRock.asset verts=24 tris=8 bounds=(1.10, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Arch.asset verts=1053 tris=351 bounds=(8.19, 4.10, 0.91)
+Assets/Game/Models/Phase7/P7_Bank.asset verts=396 tris=132 bounds=(66.31, 4.06, 1.57)
+Assets/Game/Models/Phase7/P7_Bramble.asset verts=2142 tris=714 bounds=(2.23, 1.07, 2.55)
+Assets/Game/Models/Phase7/P7_Canopy_Mass.asset verts=330 tris=110 bounds=(1.88, 0.73, 1.94)
+Assets/Game/Models/Phase7/P7_Canopy_Pad.asset verts=198 tris=66 bounds=(2.20, 0.36, 2.02)
+Assets/Game/Models/Phase7/P7_Capital.asset verts=540 tris=180 bounds=(1.00, 1.01, 1.00)
+Assets/Game/Models/Phase7/P7_Column_Broken.asset verts=720 tris=240 bounds=(1.01, 2.18, 1.03)
+Assets/Game/Models/Phase7/P7_Column_Drum.asset verts=432 tris=144 bounds=(1.02, 2.13, 1.03)
+Assets/Game/Models/Phase7/P7_Column_Shaft.asset verts=1092 tris=364 bounds=(0.96, 2.01, 0.98)
+Assets/Game/Models/Phase7/P7_CrystalCluster.asset verts=672 tris=224 bounds=(0.50, 0.56, 0.55)
+Assets/Game/Models/Phase7/P7_Distant_Tower.asset verts=384 tris=128 bounds=(8.59, 19.37, 8.09)
+Assets/Game/Models/Phase7/P7_Distant_Tree_A.asset verts=342 tris=114 bounds=(4.69, 10.95, 5.16)
+Assets/Game/Models/Phase7/P7_Distant_Tree_B.asset verts=237 tris=79 bounds=(5.46, 5.96, 5.86)
+Assets/Game/Models/Phase7/P7_E_Arm.asset verts=336 tris=112 bounds=(0.19, 0.74, 0.22)
+Assets/Game/Models/Phase7/P7_E_Claw.asset verts=450 tris=150 bounds=(0.15, 0.15, 0.25)
+Assets/Game/Models/Phase7/P7_E_Eye.asset verts=276 tris=92 bounds=(0.09, 0.07, 0.07)
+Assets/Game/Models/Phase7/P7_E_Head.asset verts=324 tris=108 bounds=(0.42, 0.50, 0.53)
+Assets/Game/Models/Phase7/P7_E_Horn.asset verts=216 tris=72 bounds=(0.07, 0.28, 0.10)
+Assets/Game/Models/Phase7/P7_E_Lower.asset verts=762 tris=254 bounds=(0.80, 0.81, 0.91)
+Assets/Game/Models/Phase7/P7_E_Neck.asset verts=168 tris=56 bounds=(0.19, 0.32, 0.25)
+Assets/Game/Models/Phase7/P7_E_Ridge.asset verts=480 tris=160 bounds=(0.06, 0.78, 0.18)
+Assets/Game/Models/Phase7/P7_E_Shoulders.asset verts=312 tris=104 bounds=(0.80, 0.33, 0.37)
+Assets/Game/Models/Phase7/P7_E_Torso.asset verts=444 tris=148 bounds=(0.66, 1.17, 0.49)
+Assets/Game/Models/Phase7/P7_GroundPatch.asset verts=78 tris=26 bounds=(2.05, 0.04, 1.76)
+Assets/Game/Models/Phase7/P7_Limb_Dead.asset verts=585 tris=195 bounds=(0.96, 2.09, 0.96)
+Assets/Game/Models/Phase7/P7_Log_X.asset verts=459 tris=153 bounds=(1.10, 0.98, 1.00)
+Assets/Game/Models/Phase7/P7_Obelisk.asset verts=168 tris=56 bounds=(0.84, 1.14, 0.83)
+Assets/Game/Models/Phase7/P7_Outcrop.asset verts=600 tris=200 bounds=(2.62, 1.50, 1.80)
+Assets/Game/Models/Phase7/P7_PathFlag.asset verts=36 tris=12 bounds=(0.95, 0.06, 0.94)
+Assets/Game/Models/Phase7/P7_PillarBase.asset verts=540 tris=180 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Portal_Energy.asset verts=216 tris=72 bounds=(1.91, 0.15, 1.98)
+Assets/Game/Models/Phase7/P7_Portal_Ring.asset verts=870 tris=290 bounds=(1.91, 1.91, 0.08)
+Assets/Game/Models/Phase7/P7_Portal_SurfaceLocked.asset verts=108 tris=36 bounds=(0.98, 0.98, 0.33)
+Assets/Game/Models/Phase7/P7_Portal_Surround.asset verts=216 tris=72 bounds=(5.47, 4.36, 1.47)
+Assets/Game/Models/Phase7/P7_Rock_A.asset verts=240 tris=80 bounds=(1.04, 1.02, 1.01)
+Assets/Game/Models/Phase7/P7_Rock_B.asset verts=240 tris=80 bounds=(1.10, 0.61, 1.14)
+Assets/Game/Models/Phase7/P7_RootFlare.asset verts=1296 tris=432 bounds=(2.08, 0.56, 2.10)
+Assets/Game/Models/Phase7/P7_RuinWall.asset verts=252 tris=84 bounds=(24.01, 5.28, 1.37)
+Assets/Game/Models/Phase7/P7_RuneMark.asset verts=720 tris=240 bounds=(0.34, 0.37, 0.04)
+Assets/Game/Models/Phase7/P7_RuneSlab_Base.asset verts=216 tris=72 bounds=(0.98, 0.98, 0.38)
+Assets/Game/Models/Phase7/P7_Shard.asset verts=60 tris=20 bounds=(0.16, 0.24, 0.10)
+Assets/Game/Models/Phase7/P7_Slab.asset verts=36 tris=12 bounds=(0.95, 0.95, 0.95)
+Assets/Game/Models/Phase7/P7_StandingStone.asset verts=240 tris=80 bounds=(1.01, 1.18, 0.93)
+Assets/Game/Models/Phase7/P7_Swap_Ground.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_Capital.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_CourtInset.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_CoverEast.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_CoverNorth.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_CoverWest.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_CoverWestRubble.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_FrameLeg.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_FrameTop.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_Lintel.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_Plinth.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_PortalPad.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_ScreenInterior.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_Step.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_WallEastN.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_WallNorthW.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_WallNorthWing.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_L02_WallWestS.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_Path.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_TrunkBox_E.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_TrunkBox_NW.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_WallLongX.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Swap_WallLongZ.asset verts=36 tris=12 bounds=(1.00, 1.00, 1.00)
+Assets/Game/Models/Phase7/P7_Trunk_Twisted.asset verts=1350 tris=450 bounds=(0.93, 2.29, 0.94)
+Assets/Game/Models/Phase7/P7_Trunk_Twisted_Lean.asset verts=1080 tris=360 bounds=(1.12, 2.18, 0.96)
+Assets/Game/Models/Phase7/P7_Vein.asset verts=330 tris=110 bounds=(0.99, 0.05, 0.13)
+Assets/Game/Models/Phase7/P7_Wall_Rough.asset verts=180 tris=60 bounds=(1.00, 0.95, 1.00)
+Assets/Game/Models/Phase7/P7_Wpn_Barrel.asset verts=288 tris=96 bounds=(0.10, 0.10, 0.34)
+Assets/Game/Models/Phase7/P7_Wpn_Grip.asset verts=36 tris=12 bounds=(0.06, 0.14, 0.08)
+Assets/Game/Models/Phase7/P7_Wpn_Magazine.asset verts=36 tris=12 bounds=(0.05, 0.12, 0.08)
+Assets/Game/Models/Phase7/P7_Wpn_MuzzleRing.asset verts=510 tris=170 bounds=(0.12, 0.13, 0.02)
+Assets/Game/Models/Phase7/P7_Wpn_Receiver.asset verts=540 tris=180 bounds=(0.11, 0.16, 0.36)
+Assets/Game/Models/Phase7/P7_Wpn_RuneCore.asset verts=180 tris=60 bounds=(0.06, 0.20, 0.07)
+Assets/Game/Models/Phase7/P7_Wpn_Sight.asset verts=360 tris=120 bounds=(0.03, 0.06, 0.03)
+Assets/Game/Models/Phase7/P7_Wpn_Stock.asset verts=360 tris=120 bounds=(0.08, 0.13, 0.28)

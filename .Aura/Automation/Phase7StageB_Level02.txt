@@ -1,0 +1,61 @@
+APPLY - Level02 environment swap (materials + swap meshes)
+scene: Assets/Scenes/Level02_CorruptedRuins.unity
+scene backup written: C:\Users\carde\Juego TI\.Aura\Automation\Backup\Level02_CorruptedRuins.pre_stageB.unity
+probe reference backup written: C:\Users\carde\Juego TI\.Aura\Automation\Backup\Phase7Probe_Level02_CorruptedRuins.pre_stageB.txt
+renderers under LevelRoot : 80
+skipped (Player/Portal)    : 6
+already P7                : 0
+material slots swapped  : 73
+mesh swaps applied            : 37
+unmapped (left as-is)     : 1
+
+-- swaps --
+  Graybox_RuinsGround -> P7_RuinsGround         1
+  Graybox_RuinsDarkStone -> P7_RuinsDark        38
+  Graybox_RuinsStone -> P7_RuinsStone           22
+  Graybox_CorruptionCyan -> P7_CorruptionCyan   6
+  Graybox_CorruptionViolet -> P7_CorruptionViolet 6
+-- mesh swaps --
+  Environment/Ground/ArenaGround_40x40m                             Cube (1.000,1.000,1.000)  -> P7_Swap_Ground              (1.000,1.000,1.000)   [bounds ok]
+  Environment/Boundaries/Boundary_N                                 Cube (1.000,1.000,1.000)  -> P7_Swap_WallLongX           (1.000,1.000,1.000)   [bounds ok]
+  Environment/Boundaries/Boundary_S                                 Cube (1.000,1.000,1.000)  -> P7_Swap_WallLongX           (1.000,1.000,1.000)   [bounds ok]
+  Environment/Boundaries/Boundary_W                                 Cube (1.000,1.000,1.000)  -> P7_Swap_WallLongZ           (1.000,1.000,1.000)   [bounds ok]
+  Environment/Boundaries/Boundary_E                                 Cube (1.000,1.000,1.000)  -> P7_Swap_WallLongZ           (1.000,1.000,1.000)   [bounds ok]
+  Environment/CourtyardPaving/CentralCourtInset                     Cube (1.000,1.000,1.000)  -> P7_Swap_L02_CourtInset      (1.000,1.000,1.000)   [bounds ok]
+  Environment/CourtyardPaving/ProcessionalStep_0                    Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Step            (1.000,1.000,1.000)   [bounds ok]
+  Environment/CourtyardPaving/ProcessionalStep_1                    Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Step            (1.000,1.000,1.000)   [bounds ok]
+  Environment/CourtyardPaving/ProcessionalStep_2                    Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Step            (1.000,1.000,1.000)   [bounds ok]
+  Environment/CourtyardPaving/ProcessionalStep_3                    Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Step            (1.000,1.000,1.000)   [bounds ok]
+  Environment/CourtyardPaving/ProcessionalStep_4                    Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Step            (1.000,1.000,1.000)   [bounds ok]
+  Environment/CourtyardPaving/ProcessionalStep_5                    Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Step            (1.000,1.000,1.000)   [bounds ok]
+  Environment/BrokenWalls/NorthWall_W                               Cube (1.000,1.000,1.000)  -> P7_Swap_L02_WallNorthW      (1.000,1.000,1.000)   [bounds ok]
+  Environment/BrokenWalls/NorthBrokenWing                           Cube (1.000,1.000,1.000)  -> P7_Swap_L02_WallNorthWing   (1.000,1.000,1.000)   [bounds ok]
+  Environment/BrokenWalls/EastWall_N                                Cube (1.000,1.000,1.000)  -> P7_Swap_L02_WallEastN       (1.000,1.000,1.000)   [bounds ok]
+  Environment/BrokenWalls/WestWall_S                                Cube (1.000,1.000,1.000)  -> P7_Swap_L02_WallWestS       (1.000,1.000,1.000)   [bounds ok]
+  Environment/BrokenWalls/InteriorBrokenScreen                      Cube (1.000,1.000,1.000)  -> P7_Swap_L02_ScreenInterior  (1.000,1.000,1.000)   [bounds ok]
+  Environment/PillarsAndFragments/Pillar_0/Plinth                   Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Plinth          (1.000,1.000,1.000)   [bounds ok]
+  Environment/PillarsAndFragments/Pillar_0/Capital                  Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Capital         (1.000,1.000,1.000)   [bounds ok]
+  Environment/PillarsAndFragments/Pillar_1/Plinth                   Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Plinth          (1.000,1.000,1.000)   [bounds ok]
+  Environment/PillarsAndFragments/Pillar_1/Capital                  Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Capital         (1.000,1.000,1.000)   [bounds ok]
+  Environment/PillarsAndFragments/Pillar_2/Plinth                   Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Plinth          (1.000,1.000,1.000)   [bounds ok]
+  Environment/PillarsAndFragments/Pillar_3/Plinth                   Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Plinth          (1.000,1.000,1.000)   [bounds ok]
+  Environment/PillarsAndFragments/Pillar_3/Capital                  Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Capital         (1.000,1.000,1.000)   [bounds ok]
+  Environment/PillarsAndFragments/Pillar_4/Plinth                   Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Plinth          (1.000,1.000,1.000)   [bounds ok]
+  Environment/PillarsAndFragments/Pillar_4/Capital                  Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Capital         (1.000,1.000,1.000)   [bounds ok]
+  Environment/PillarsAndFragments/Pillar_5/Plinth                   Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Plinth          (1.000,1.000,1.000)   [bounds ok]
+  Environment/PillarsAndFragments/Pillar_5/Capital                  Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Capital         (1.000,1.000,1.000)   [bounds ok]
+  Environment/PillarsAndFragments/BrokenLintel                      Cube (1.000,1.000,1.000)  -> P7_Swap_L02_Lintel          (1.000,1.000,1.000)   [bounds ok]
+  Environment/LowCover/Cover_WestSarcophagus                        Cube (1.000,1.000,1.000)  -> P7_Swap_L02_CoverWest       (1.000,1.000,1.000)   [bounds ok]
+  Environment/LowCover/Cover_EastBrokenWall                         Cube (1.000,1.000,1.000)  -> P7_Swap_L02_CoverEast       (1.000,1.000,1.000)   [bounds ok]
+  Environment/LowCover/Cover_NorthRubbleBlock                       Cube (1.000,1.000,1.000)  -> P7_Swap_L02_CoverNorth      (1.000,1.000,1.000)   [bounds ok]
+  Environment/LowCover/Cover_WestRubbleBlock                        Cube (1.000,1.000,1.000)  -> P7_Swap_L02_CoverWestRubble (1.000,1.000,1.000)   [bounds ok]
+  FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/PortalReservationPad Cube (1.000,1.000,1.000)  -> P7_Swap_L02_PortalPad       (1.000,1.000,1.000)   [bounds ok]
+  FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/ReservedFrame_Left Cube (1.000,1.000,1.000)  -> P7_Swap_L02_FrameLeg        (1.000,1.000,1.000)   [bounds ok]
+  FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/ReservedFrame_Right Cube (1.000,1.000,1.000)  -> P7_Swap_L02_FrameLeg        (1.000,1.000,1.000)   [bounds ok]
+  FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/ReservedFrame_Top Cube (1.000,1.000,1.000)  -> P7_Swap_L02_FrameTop        (1.000,1.000,1.000)   [bounds ok]
+-- left unchanged --
+  Graybox_Marker                                1
+-- material map entries unused on this scene (1) --
+  Graybox_Rock
+-- ERRORS -- none --
+scene marked dirty (not saved yet)

@@ -1,0 +1,57 @@
+camera: LevelRoot/Player/CameraRoot/MainCamera pos=(0.00, 1.70, -13.00) euler=(0.00, 0.00, 0.00) fov=76 aspect=1,777778
+=== RENDERERS WITH LONG THIN SCREEN FOOTPRINT (screen elong > 6, bbox diag > 250 px @1080p) ===
+  ArenaGround_40x40m     screenBBox 9676.4 x 1139.4 px  diag=9743.2  elong=8.5  mat=P7_ForestGround
+      from (-3878.2,-635) to (5798.2,504.4)
+      LevelRoot/Environment/Ground/ArenaGround_40x40m
+  Root_05                screenBBox 3017.9 x 279.9 px  diag=3030.8  elong=10.8  mat=P7_Bark
+      from (2766.1,68.7) to (5784,348.6)
+      LevelRoot/Environment/VisualRedo/GroundLitter/Root_05
+  Ridge_E                screenBBox 3832.2 x 486.8 px  diag=3863  elong=7.9  mat=P7_RuinsDark
+      from (1325.5,101) to (5157.8,587.8)
+      LevelRoot/Environment/VisualRedo/BoundaryRidge/Ridge_E
+  Ridge_W                screenBBox 4011.2 x 547.6 px  diag=4048.4  elong=7.3  mat=P7_RuinsDark
+      from (-3416.6,74.1) to (594.6,621.7)
+      LevelRoot/Environment/VisualRedo/BoundaryRidge/Ridge_W
+  Boundary_N             screenBBox 871.9 x 34.1 px  diag=872.6  elong=25.6  mat=P7_Rock
+      from (524,503.8) to (1396,537.9)
+      LevelRoot/Environment/Boundaries/Boundary_N
+  RootBridge_06          screenBBox 2705.3 x 353 px  diag=2728.2  elong=7.7  mat=P7_Bark
+      from (-2769.6,89) to (-64.3,442)
+      LevelRoot/Environment/VisualRedo/GroundLitter/RootBridge_06
+  Debris_27              screenBBox 2284.6 x 263.8 px  diag=2299.8  elong=8.7  mat=P7_Bark
+      from (-3996,3.5) to (-1711.4,267.3)
+      LevelRoot/Environment/VisualRedo/GroundLitter/Debris_27
+  RootBridge_07          screenBBox 2438.5 x 315.6 px  diag=2458.9  elong=7.7  mat=P7_Bark
+      from (2074.6,88.8) to (4513.1,404.4)
+      LevelRoot/Environment/VisualRedo/GroundLitter/RootBridge_07
+  Debris_30              screenBBox 1815.9 x 208.5 px  diag=1827.8  elong=8.7  mat=P7_Bark
+      from (2647.9,154.5) to (4463.8,363)
+      LevelRoot/Environment/VisualRedo/GroundLitter/Debris_30
+  Root_10                screenBBox 1562.8 x 154.5 px  diag=1570.4  elong=10.1  mat=P7_Bark
+      from (2008.1,277.8) to (3570.9,432.3)
+      LevelRoot/Environment/VisualRedo/GroundLitter/Root_10
+  Shrub_13               screenBBox 2430.1 x 380.1 px  diag=2459.7  elong=6.4  mat=P7_Foliage
+      from (-3232.3,71.3) to (-802.2,451.5)
+      LevelRoot/Environment/VisualRedo/Understory/Shrub_13
+  Fern_08                screenBBox 1938.9 x 258.4 px  diag=1956  elong=7.5  mat=P7_Distant
+      from (2984,208) to (4922.9,466.4)
+      LevelRoot/Environment/VisualRedo/Understory/Fern_08
+  Ridge_N                screenBBox 1020.5 x 74.2 px  diag=1023.2  elong=13.7  mat=P7_RuinsDark
+      from (451,485.2) to (1471.6,559.4)
+      LevelRoot/Environment/VisualRedo/BoundaryRidge/Ridge_N
+  Debris_07              screenBBox 1377.1 x 137.7 px  diag=1383.9  elong=10  mat=P7_Bark
+      from (-3998.7,5.6) to (-2621.6,143.2)
+      LevelRoot/Environment/VisualRedo/GroundLitter/Debris_07
+  Soil_17                screenBBox 1438.2 x 165.7 px  diag=1447.7  elong=8.7  mat=P7_RuinsGround
+      from (-1400,252.4) to (38.2,418.1)
+      LevelRoot/Environment/VisualRedo/GroundCarpet/Soil_17
+  Soil_21                screenBBox 1265.4 x 128 px  diag=1271.8  elong=9.9  mat=P7_RuinsGround
+      from (3850.4,-56) to (5115.8,72)
+      LevelRoot/Environment/VisualRedo/GroundCarpet/Soil_21
+  Floor_20               screenBBox 1608.9 x 211.5 px  diag=1622.8  elong=7.6  mat=P7_ForestPath
+      from (1310.8,244.1) to (2919.8,455.6)
+      LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_20
+  Soil_16                screenBBox 755.8 x 46.8 px  diag=757.3  elong=16.2  mat=P7_RuinsGround
+      from (1733.7,403.7) to (2489.5,450.5)
+      LevelRoot/Environment/VisualRedo/GroundCarpet/Soil_16
+  total candidates=55

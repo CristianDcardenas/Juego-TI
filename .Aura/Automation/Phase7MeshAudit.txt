@@ -1,0 +1,70 @@
+mesh	verts	tris	boundsX	boundsY	boundsZ	volume	degenerate	unmatchedEdges	detail
+P7_Arch	1053	351	8.1880	4.1010	0.9076	4.84919	0	9	open/boundary
+P7_Bank	396	132	66.3131	4.0641	1.5721	334.72311	0	0	closed
+P7_Bramble	2142	714	2.2309	1.0686	2.5517	0.05349	0	66	open/boundary
+P7_Canopy_Mass	330	110	1.8753	0.7306	1.9431	1.26944	0	0	closed
+P7_Canopy_Pad	198	66	2.2017	0.3600	2.0157	0.66148	0	0	closed
+P7_Capital	540	180	1.0000	1.0100	1.0000	0.56352	0	24	open/boundary
+P7_Column_Broken	720	240	1.0062	2.1833	1.0253	1.45795	0	0	closed
+P7_Column_Drum	432	144	1.0176	2.1304	1.0342	1.47887	0	0	closed
+P7_Column_Shaft	1092	364	0.9570	2.0060	0.9786	1.26551	0	0	closed
+P7_CrystalCluster	672	224	0.5021	0.5623	0.5542	0.01265	0	0	closed
+P7_Distant_Tower	384	128	8.5942	19.3734	8.0873	670.24565	0	0	closed
+P7_Distant_Tree_A	342	114	4.6892	10.9450	5.1623	66.40468	0	12	open/boundary
+P7_Distant_Tree_B	237	79	5.4550	5.9560	5.8613	49.90803	0	7	open/boundary
+P7_E_Arm	336	112	0.1934	0.7448	0.2167	0.01426	0	0	closed
+P7_E_Claw	450	150	0.1522	0.1495	0.2484	0.00064	0	0	closed
+P7_E_Eye	276	92	0.0919	0.0704	0.0749	0.00025	0	12	open/boundary
+P7_E_Head	324	108	0.4235	0.4959	0.5288	0.03888	0	0	closed
+P7_E_Horn	216	72	0.0692	0.2805	0.0974	0.00048	0	0	closed
+P7_E_Lower	762	254	0.7994	0.8107	0.9101	0.20208	0	0	closed
+P7_E_Neck	168	56	0.1854	0.3165	0.2458	0.00540	0	0	closed
+P7_E_Ridge	480	160	0.0615	0.7801	0.1781	0.00051	0	0	closed
+P7_E_Shoulders	312	104	0.7957	0.3270	0.3694	0.02916	0	0	closed
+P7_E_Torso	444	148	0.6606	1.1671	0.4937	0.20200	0	0	closed
+P7_GroundPatch	78	26	2.0481	0.0385	1.7553	0.03152	0	0	closed
+P7_Limb_Dead	585	195	0.9623	2.0907	0.9608	0.31435	0	17	open/boundary
+P7_Log_X	459	153	1.0964	0.9768	1.0031	0.54535	0	9	open/boundary
+P7_Obelisk	168	56	0.8422	1.1385	0.8312	0.27009	0	0	closed
+P7_Outcrop	600	200	2.6163	1.4953	1.7972	2.92746	0	0	closed
+P7_PathFlag	36	12	0.9510	0.0571	0.9389	0.04387	0	0	closed
+P7_PillarBase	540	180	1.0000	1.0000	1.0000	0.55641	0	24	open/boundary
+P7_Portal_Energy	216	72	1.9140	0.1488	1.9826	0.21991	0	0	closed
+P7_Portal_Ring	870	290	1.9137	1.9146	0.0818	0.02054	0	0	closed
+P7_Portal_SurfaceLocked	108	36	0.9844	0.9821	0.3347	0.36030	0	0	closed
+P7_Portal_Surround	216	72	5.4719	4.3616	1.4705	10.35862	0	0	closed
+P7_Rock_A	240	80	1.0427	1.0170	1.0063	0.48651	0	0	closed
+P7_Rock_B	240	80	1.1003	0.6102	1.1372	0.38225	0	0	closed
+P7_RootFlare	1296	432	2.0775	0.5623	2.0990	0.29404	0	0	closed
+P7_RuinWall	252	84	24.0088	5.2808	1.3683	123.34481	0	0	closed
+P7_RuneMark	720	240	0.3400	0.3725	0.0350	0.00139	0	48	open/boundary
+P7_RuneSlab_Base	216	72	0.9760	0.9820	0.3775	0.31680	0	12	open/boundary
+P7_Shard	60	20	0.1614	0.2417	0.0963	0.00183	0	0	closed
+P7_Slab	36	12	0.9520	0.9520	0.9520	0.80618	0	0	closed
+P7_StandingStone	240	80	1.0124	1.1836	0.9272	0.43196	0	0	closed
+P7_Swap_Ground	36	12	1.0000	1.0000	1.0000	1.00000	0	0	closed
+P7_Swap_Path	36	12	1.0000	1.0000	1.0000	1.00000	0	0	closed
+P7_Swap_TrunkBox_E	36	12	1.0000	1.0000	1.0000	1.00000	0	0	closed
+P7_Swap_TrunkBox_NW	36	12	1.0000	1.0000	1.0000	1.00000	0	0	closed
+P7_Swap_WallLongX	36	12	1.0000	1.0000	1.0000	1.00000	0	0	closed
+P7_Swap_WallLongZ	36	12	1.0000	1.0000	1.0000	1.00000	0	0	closed
+P7_Trunk_Twisted	1350	450	0.9313	2.2871	0.9370	0.53811	0	18	open/boundary
+P7_Trunk_Twisted_Lean	1080	360	1.1215	2.1781	0.9571	0.50564	0	12	open/boundary
+P7_Vein	330	110	0.9948	0.0545	0.1273	0.00157	0	0	closed
+P7_Wall_Rough	180	60	1.0000	0.9536	1.0000	0.94714	0	0	closed
+P7_Wpn_Barrel	288	96	0.1030	0.1029	0.3409	0.00187	0	0	closed
+P7_Wpn_Grip	36	12	0.0604	0.1413	0.0826	0.00066	0	0	closed
+P7_Wpn_Magazine	36	12	0.0496	0.1189	0.0809	0.00046	0	0	closed
+P7_Wpn_MuzzleRing	510	170	0.1249	0.1252	0.0237	0.00010	0	0	closed
+P7_Wpn_Receiver	540	180	0.1050	0.1575	0.3600	0.00320	0	36	open/boundary
+P7_Wpn_RuneCore	180	60	0.0639	0.1954	0.0734	0.00045	0	0	closed
+P7_Wpn_Sight	360	120	0.0340	0.0630	0.0340	0.00003	0	20	open/boundary
+P7_Wpn_Stock	360	120	0.0820	0.1275	0.2800	0.00101	0	24	open/boundary
+
+meshes            : 61
+closed && clean   : 45
+inverted volume   : 0
+with degenerates  : 0
+open (boundary)   : 16
+
+PROBLEMS: none

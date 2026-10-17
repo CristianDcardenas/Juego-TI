@@ -1,0 +1,31 @@
+Phase 7 - Level01 enemy night readability gate
+reason   : complete
+result   : PASS - body mean 0.213 - background mean 0.161 = 0.052   (required >= 0.020).
+output   : C:\Users\carde\Juego TI\.Aura\Automation\Phase7Level01NightGate
+
+scene        : Level01_CursedForest
+enemy        : Assets/Game/Prefabs/Enemies/BasicEnemy_Level01.prefab  (stand-in, controller/agent/health disabled)
+body material: Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Bark.mat
+accent mat   : Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Corruption.mat  (eyes and moss fall into Other, excluded from both means)
+gate camera  : 1920x1080 fov 76.0 post-processing off antialiasing None
+gate         : body mean - background mean >= 0.020  (margin 8 px, band 20 px, silhouette mask from the enemy's own triangles)
+clock now    : 10:00  local 600.6  state Day
+wave mgr     : 3 waves, parked 3
+
+time-of-day   : requested local 1260.0  ->  21:00  local 1260.0  state Night
+lighting      : sun 0.100 rgb 0.360/0.520/0.950  ambientSky 0.520/0.600/0.760  ambientMode Trilight  fog True density 0.019
+
+framing       : creature at (0.00, 0.07, -5.50)  gate camera at (0.00, 1.57, -11.50)  distance 6.0 m  eye height 1.5 m
+hud           : 1 canvas(es) suppressed for the sample
+
+frame         : NightGate_Level01_21-00.png  1702131 B  meanLuma 0.1378  contrast 0.0570
+frame         : NightGate_Level01_21-00_EmissionOff.png  1703707 B  meanLuma 0.1367  contrast 0.0573
+body renderers: 5  (Bark covers Body/Legs/Arms/Hands/Branches)
+mask          : 12553 body px, 174 accent px, 740 other enemy px, rows 418..669, columns 897..1015 of 1920x1080
+
+sample        : masked body mean 0,213 / max 0,426 / min 0,112 from 12553 px; accent mean 0,369 / max 0,402 from 174 px (excluded from the body mean); other enemy px 740; isolated background mean 0,161 / max 0,906 / min 0,053 from 21266 px outside a 8 px margin and inside a 20 px band (beside/between 0,171 from 15031 px, below the feet 0,142 from 2940 px, above the head 0,133 from 3295 px); body - background 0,052 (frame mean 0,138 / max 0,906)
+emission off  : masked body mean 0,033 / max 0,401 / min 0,018 from 12553 px; accent mean 0,348 / max 0,402 from 174 px (excluded from the body mean); other enemy px 740; isolated background mean 0,161 / max 0,906 / min 0,053 from 21266 px outside a 8 px margin and inside a 20 px band (beside/between 0,171 from 15031 px, below the feet 0,142 from 2940 px, above the head 0,133 from 3295 px); body - background -0,128 (frame mean 0,137 / max 0,906)
+
+emission control: body mean 0.033 (down 0.180), accent mean 0.348, background mean 0.161 (down 0.000)
+
+verdict       : body mean 0.213 - background mean 0.161 = 0.052   (required >= 0.020)

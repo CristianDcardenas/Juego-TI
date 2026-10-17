@@ -147,8 +147,8 @@ namespace JuegoTI.UI
         public void RefreshClock()
         {
             if (GameSession.Instance == null || clock == null) return;
-            long minutes = (long)System.Math.Floor(GameSession.Instance.CurrentTime);
-            clockText.text = $"{(minutes / 60) % 24:00}:{minutes % 60:00}";
+            // Local 24-hour presentation of a monotonic absolute clock: 1440 -> 00:00, 1980 -> 09:00.
+            clockText.text = GameSession.FormatClock(GameSession.Instance.CurrentTime);
             stateText.text = clock.VisualStateName;
         }
         public void RefreshWave()

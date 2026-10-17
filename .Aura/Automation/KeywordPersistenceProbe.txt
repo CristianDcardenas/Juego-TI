@@ -1,0 +1,31 @@
+Phase 7 - _EMISSION keyword persistence probe
+
+load         EnemyLeaf01_Bark.mat : _EMISSION OFF  shaderKeywords []  emission (0.035,0.050,0.088)  shader Universal Render Pipeline/Lit
+load         EnemyLeaf01_Corruption.mat : _EMISSION OFF  shaderKeywords []  emission (0.290,0.085,0.430)  shader Universal Render Pipeline/Lit
+load         EnemyLeaf01_Eyes.mat : _EMISSION OFF  shaderKeywords []  emission (0.560,0.165,0.860)  shader Universal Render Pipeline/Lit
+load         EnemyLeaf01_Moss.mat : _EMISSION OFF  shaderKeywords []  emission (0.000,0.000,0.000)  shader Universal Render Pipeline/Lit
+
+--- EnemyLeaf01_Bark.mat
+  before save : _EMISSION OFF  shaderKeywords []  emission (0.035,0.050,0.088)  shader Universal Render Pipeline/Lit
+  after enable: _EMISSION ON   shaderKeywords [_EMISSION]  emission (0.035,0.050,0.088)  shader Universal Render Pipeline/Lit
+  file block  : m_ValidKeywords: - _EMISSION
+  after import: _EMISSION OFF  shaderKeywords []  emission (0.035,0.050,0.088)  shader Universal Render Pipeline/Lit
+
+--- EnemyLeaf01_Corruption.mat
+  before save : _EMISSION OFF  shaderKeywords []  emission (0.290,0.085,0.430)  shader Universal Render Pipeline/Lit
+  after enable: _EMISSION ON   shaderKeywords [_EMISSION]  emission (0.290,0.085,0.430)  shader Universal Render Pipeline/Lit
+  file block  : m_ValidKeywords: - _EMISSION
+  after import: _EMISSION OFF  shaderKeywords []  emission (0.290,0.085,0.430)  shader Universal Render Pipeline/Lit
+
+--- EnemyLeaf01_Eyes.mat
+  before save : _EMISSION OFF  shaderKeywords []  emission (0.560,0.165,0.860)  shader Universal Render Pipeline/Lit
+  after enable: _EMISSION ON   shaderKeywords [_EMISSION]  emission (0.560,0.165,0.860)  shader Universal Render Pipeline/Lit
+  file block  : m_ValidKeywords: - _EMISSION
+  after import: _EMISSION OFF  shaderKeywords []  emission (0.560,0.165,0.860)  shader Universal Render Pipeline/Lit
+
+--- EnemyLeaf01_Moss.mat
+  before save : _EMISSION OFF  shaderKeywords []  emission (0.000,0.000,0.000)  shader Universal Render Pipeline/Lit
+  after enable: _EMISSION ON   shaderKeywords [_EMISSION]  emission (0.000,0.000,0.000)  shader Universal Render Pipeline/Lit
+  file block  : m_ValidKeywords: - _EMISSION
+  after import: _EMISSION OFF  shaderKeywords []  emission (0.000,0.000,0.000)  shader Universal Render Pipeline/Lit
+

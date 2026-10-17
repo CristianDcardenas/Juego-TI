@@ -1,0 +1,23 @@
+APPLY - Level01 environment material swap
+scene: Assets/Scenes/Level01_CursedForest.unity
+backup already present: C:\Users\carde\Juego TI\.Aura\Automation\Backup\Level01_CursedForest.pre_stageB.unity
+renderers under LevelRoot : 91
+skipped (Player/Portal)    : 11
+already P7                : 79
+material slots swapped  : 0
+mesh swaps applied            : 8
+unmapped (left as-is)     : 1
+
+-- swaps --
+-- mesh swaps --
+  Environment/Ground/ArenaGround_40x40m         Cube (1.000,1.000,1.000) -> P7_Swap_Ground (1.000,1.000,1.000)   [bounds ok]
+  Environment/Boundaries/Boundary_N             Cube (1.000,1.000,1.000) -> P7_Swap_WallLongX (1.000,1.000,1.000)   [bounds ok]
+  Environment/Boundaries/Boundary_S             Cube (1.000,1.000,1.000) -> P7_Swap_WallLongX (1.000,1.000,1.000)   [bounds ok]
+  Environment/Boundaries/Boundary_W             Cube (1.000,1.000,1.000) -> P7_Swap_WallLongZ (1.000,1.000,1.000)   [bounds ok]
+  Environment/Boundaries/Boundary_E             Cube (1.000,1.000,1.000) -> P7_Swap_WallLongZ (1.000,1.000,1.000)   [bounds ok]
+  Environment/ClearingPaths/ApproachPath        Cube (1.000,1.000,1.000) -> P7_Swap_Path (1.000,1.000,1.000)   [bounds ok]
+  Environment/LowCover/FallenTrunkCover_E       Cube (1.000,1.000,1.000) -> P7_Swap_TrunkBox_E (1.000,1.000,1.000)   [bounds ok]
+  Environment/LowCover/FallenTrunkCover_NW      Cube (1.000,1.000,1.000) -> P7_Swap_TrunkBox_NW (1.000,1.000,1.000)   [bounds ok]
+-- left unchanged --
+  Graybox_Marker                              1
+scene marked dirty (not saved yet)

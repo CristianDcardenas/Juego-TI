@@ -1,0 +1,39 @@
+=== LEVEL01 ENV PROBE ===
+
+-- NAVMESH --
+  component 'NavMeshSurface' on 'Environment'
+navmesh-related components: 1
+
+-- RENDER SETTINGS --
+fog=True mode=ExponentialSquared color=(0.580,0.710,0.730) density=0.00800 start=0.00 end=300.00
+ambientMode=Trilight sky=(0.480,0.600,0.720) equator=(0.440,0.500,0.430) ground=(0.220,0.250,0.200) intensity=1.000
+main camera far=160.0 near=0.04 fov=76.0 pos=(0.00, 1.70, -13.00)
+
+-- MATERIALS --
+  P7_ForestGround shader=Universal Render Pipeline/Lit
+     base=(0.373,0.436,0.341) emis=(0.000,0.000,0.000) OFF tex=P7_T_ForestGround 256x256 nrm tiling=1.00,1.00
+  P7_ForestPath shader=Universal Render Pipeline/Lit
+     base=(0.535,0.517,0.409) emis=(0.000,0.000,0.000) OFF tex=P7_T_ForestPath 256x256 - tiling=1.00,1.00
+  P7_Rock shader=Universal Render Pipeline/Lit
+     base=(0.557,0.596,0.557) emis=(0.000,0.000,0.000) OFF tex=P7_T_Rock 256x256 nrm tiling=1.00,1.00
+  P7_Bark shader=Universal Render Pipeline/Lit
+     base=(0.356,0.298,0.266) emis=(0.000,0.000,0.000) OFF tex=P7_T_Bark 256x256 nrm tiling=1.00,1.00
+  P7_Foliage shader=Universal Render Pipeline/Lit
+     base=(0.378,0.498,0.396) emis=(0.000,0.000,0.000) OFF tex=P7_T_Foliage 256x256 - tiling=1.00,1.00
+  P7_RuinsGround shader=Universal Render Pipeline/Lit
+     base=(0.323,0.323,0.387) emis=(0.000,0.000,0.000) OFF tex=P7_T_RuinsGround 256x256 nrm tiling=1.00,1.00
+  P7_RuinsStone shader=Universal Render Pipeline/Lit
+     base=(0.610,0.570,0.654) emis=(0.000,0.000,0.000) OFF tex=P7_T_RuinsStone 256x256 nrm tiling=1.00,1.00
+  P7_RuinsDark shader=Universal Render Pipeline/Lit
+     base=(0.362,0.342,0.433) emis=(0.000,0.000,0.000) OFF tex=P7_T_RuinsDark 256x256 nrm tiling=1.00,1.00
+  P7_Distant shader=Universal Render Pipeline/Lit
+     base=(0.055,0.070,0.062) emis=(0.000,0.000,0.000) OFF tex=NULL - tiling=1.00,1.00
+  P7_DistantCold shader=Universal Render Pipeline/Lit
+     base=(0.052,0.058,0.082) emis=(0.000,0.000,0.000) OFF tex=NULL - tiling=1.00,1.00
+  P7_CorruptionCyan shader=Universal Render Pipeline/Lit
+     base=(0.095,0.285,0.305) emis=(0.050,0.330,0.370) ON tex=NULL - tiling=1.00,1.00
+  P7_CorruptionViolet shader=Universal Render Pipeline/Lit
+     base=(0.240,0.110,0.330) emis=(0.255,0.060,0.430) ON tex=NULL - tiling=1.00,1.00
+
+-- SUN --
+  rot=(48.00, 325.00, 0.00) intensity=1.450 color=(1.000,0.960,0.850) shadows=Soft

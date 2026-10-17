@@ -13,19 +13,71 @@ MonoBehaviour:
   m_Name: DayNightSettings_Level02
   m_EditorClassIdentifier: Assembly-CSharp::JuegoTI.World.DayNightSettings
   states:
+  - Name: DeepNight
+    Minutes: 0
+    SunEuler: {x: 36, y: -175, z: 0}
+    SunIntensity: 0.3
+    SunColor: {r: 0.52, g: 0.62, b: 0.88, a: 1}
+    AmbientSky: {r: 0.56, g: 0.64, b: 0.8, a: 1}
+    AmbientEquator: {r: 0.48, g: 0.55, b: 0.7, a: 1}
+    AmbientGround: {r: 0.33, g: 0.4, b: 0.52, a: 1}
+    SkyZenith: {r: 0.012, g: 0.022, b: 0.065, a: 1}
+    SkyHorizon: {r: 0.085, g: 0.12, b: 0.23, a: 1}
+    SkyExposure: 0.82
+    FogColor: {r: 0.11, g: 0.145, b: 0.24, a: 1}
+    FogDensity: 0.014
+  - Name: PreDawn
+    Minutes: 300
+    SunEuler: {x: 26, y: -297, z: 0}
+    SunIntensity: 0.34
+    SunColor: {r: 0.54, g: 0.6, b: 0.9, a: 1}
+    AmbientSky: {r: 0.6, g: 0.64, b: 0.8, a: 1}
+    AmbientEquator: {r: 0.52, g: 0.55, b: 0.7, a: 1}
+    AmbientGround: {r: 0.36, g: 0.39, b: 0.5, a: 1}
+    SkyZenith: {r: 0.022, g: 0.034, b: 0.08, a: 1}
+    SkyHorizon: {r: 0.2, g: 0.19, b: 0.31, a: 1}
+    SkyExposure: 0.84
+    FogColor: {r: 0.15, g: 0.16, b: 0.26, a: 1}
+    FogDensity: 0.0135
+  - Name: Dawn
+    Minutes: 360
+    SunEuler: {x: 8, y: -321, z: 0}
+    SunIntensity: 0.62
+    SunColor: {r: 1, g: 0.62, b: 0.44, a: 1}
+    AmbientSky: {r: 0.7, g: 0.64, b: 0.68, a: 1}
+    AmbientEquator: {r: 0.64, g: 0.54, b: 0.55, a: 1}
+    AmbientGround: {r: 0.36, g: 0.32, b: 0.34, a: 1}
+    SkyZenith: {r: 0.11, g: 0.14, b: 0.31, a: 1}
+    SkyHorizon: {r: 0.96, g: 0.55, b: 0.38, a: 1}
+    SkyExposure: 0.9
+    FogColor: {r: 0.45, g: 0.33, b: 0.35, a: 1}
+    FogDensity: 0.013
+  - Name: Morning
+    Minutes: 420
+    SunEuler: {x: 30, y: -346, z: 0}
+    SunIntensity: 1.05
+    SunColor: {r: 1, g: 0.88, b: 0.72, a: 1}
+    AmbientSky: {r: 0.58, g: 0.6, b: 0.68, a: 1}
+    AmbientEquator: {r: 0.54, g: 0.52, b: 0.48, a: 1}
+    AmbientGround: {r: 0.3, g: 0.28, b: 0.28, a: 1}
+    SkyZenith: {r: 0.16, g: 0.35, b: 0.57, a: 1}
+    SkyHorizon: {r: 0.8, g: 0.74, b: 0.7, a: 1}
+    SkyExposure: 1
+    FogColor: {r: 0.58, g: 0.55, b: 0.58, a: 1}
+    FogDensity: 0.0105
   - Name: Day
     Minutes: 540
     SunEuler: {x: 48, y: -35, z: 0}
-    SunIntensity: 1.45
-    SunColor: {r: 1, g: 0.96, b: 0.85, a: 1}
-    AmbientSky: {r: 0.48, g: 0.6, b: 0.72, a: 1}
-    AmbientEquator: {r: 0.44, g: 0.5, b: 0.43, a: 1}
-    AmbientGround: {r: 0.22, g: 0.25, b: 0.2, a: 1}
-    SkyZenith: {r: 0.16, g: 0.41, b: 0.68, a: 1}
-    SkyHorizon: {r: 0.65, g: 0.78, b: 0.81, a: 1}
-    SkyExposure: 1.1
-    FogColor: {r: 0.58, g: 0.71, b: 0.73, a: 1}
-    FogDensity: 0.008
+    SunIntensity: 1.32
+    SunColor: {r: 1, g: 0.9, b: 0.78, a: 1}
+    AmbientSky: {r: 0.6, g: 0.62, b: 0.72, a: 1}
+    AmbientEquator: {r: 0.56, g: 0.51, b: 0.48, a: 1}
+    AmbientGround: {r: 0.3, g: 0.26, b: 0.3, a: 1}
+    SkyZenith: {r: 0.19, g: 0.36, b: 0.54, a: 1}
+    SkyHorizon: {r: 0.74, g: 0.71, b: 0.7, a: 1}
+    SkyExposure: 1.02
+    FogColor: {r: 0.62, g: 0.59, b: 0.62, a: 1}
+    FogDensity: 0.0085
   - Name: Afternoon
     Minutes: 900
     SunEuler: {x: 30, y: -75, z: 0}
@@ -78,3 +130,16 @@ MonoBehaviour:
     SkyExposure: 0.85
     FogColor: {r: 0.14, g: 0.18, b: 0.28, a: 1}
     FogDensity: 0.013
+  - Name: LateNight
+    Minutes: 1380
+    SunEuler: {x: 28, y: -152, z: 0}
+    SunIntensity: 0.34
+    SunColor: {r: 0.55, g: 0.66, b: 0.91, a: 1}
+    AmbientSky: {r: 0.6, g: 0.68, b: 0.84, a: 1}
+    AmbientEquator: {r: 0.51, g: 0.58, b: 0.73, a: 1}
+    AmbientGround: {r: 0.35, g: 0.42, b: 0.55, a: 1}
+    SkyZenith: {r: 0.015, g: 0.026, b: 0.072, a: 1}
+    SkyHorizon: {r: 0.1, g: 0.135, b: 0.25, a: 1}
+    SkyExposure: 0.83
+    FogColor: {r: 0.125, g: 0.16, b: 0.26, a: 1}
+    FogDensity: 0.0135

@@ -1,0 +1,33 @@
+Phase 7 L01 Stage B screenshot pass
+reason: complete
+captures: 8
+output: C:\Users\carde\AppData\Local\AuraForUnity\CapturedImages\Phase7L01_StageB
+
+disabled player scripts: 5
+frozen gameplay scripts (wave/enemy/portal): 8
+disabled camera: LevelRoot/Phase2Preview_ONLY_NoPlayerController/PreviewCamera
+other cameras disabled: 1
+GameSession resolved: True
+session start time: 558.25 min (9.30 h)
+AdvanceToAtLeast(540.00) -> False
+Day requested: 540.00
+Day settled at 565.06 min (9.42 h)
+pose Overview cam=(0.00, 32.00, -32.00) euler=(40.10, 0.00, 0.00)
+capture -> Day_Overview.png
+pose Portal cam=(0.00, 1.70, -13.00) euler=(0.19, 0.00, 0.00)
+capture -> Day_Portal.png
+pose Combat cam=(-10.50, 1.70, 5.00) euler=(1.83, 61.39, 0.00)
+capture -> Day_Combat.png
+pose BoundaryEast cam=(7.00, 1.70, 0.00) euler=(1.39, 90.00, 0.00)
+capture -> Day_BoundaryEast.png
+AdvanceToAtLeast(1050.00) -> True
+Sunset17-30 requested: 1050.00
+Sunset17-30 settled at 1050.00 min (17.50 h)
+pose Overview cam=(0.00, 32.00, -32.00) euler=(40.10, 0.00, 0.00)
+capture -> Sunset17-30_Overview.png
+pose Portal cam=(0.00, 1.70, -13.00) euler=(0.19, 0.00, 0.00)
+capture -> Sunset17-30_Portal.png
+pose Combat cam=(-10.50, 1.70, 5.00) euler=(1.83, 61.39, 0.00)
+capture -> Sunset17-30_Combat.png
+pose BoundaryEast cam=(7.00, 1.70, 0.00) euler=(1.39, 90.00, 0.00)
+capture -> Sunset17-30_BoundaryEast.png

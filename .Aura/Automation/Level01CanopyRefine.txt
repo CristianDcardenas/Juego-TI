@@ -1,0 +1,20 @@
+BEFORE colliders=44 (box 30 capsule 13 mesh 0) renderers=934
+revert point already present: C:\Users\carde\Juego TI\.Aura\Automation\Backup\Level01_CursedForest.pre_refine.unity
+BEFORE overhead foliage over arena r<=14: 44  (worst nearest 0.00, centre Y 5.54..19.58, below y15: 31)
+
+AFTER  colliders=44 (box 30 capsule 13 mesh 0) renderers=958
+AFTER  overhead foliage over arena r<=14: 28  (worst nearest 7.71, centre Y 5.54..28.14, below y15: 15)
+measured reduction in overhanging canopy pieces: 36.36%
+new renderers created    : 26   deleted: 2
+  canopy reworked=16 deleted=2 rearCanopy pushed back/shrunk=12
+  trees re-scaled for height variation=23
+  major branches added=5
+  understory clustered=75  clusters=7
+  portal pieces nudged clear of the aperture=7
+  portal integration: arch roots=3 grip=2 pierClimb=2 pierFlares=2 rubble=6 fallenColumns=3 violet=3
+
+VisualRedo renderers     : 880 (colliders: 0)
+materials in use: 18
+
+no problems detected
+scene saved

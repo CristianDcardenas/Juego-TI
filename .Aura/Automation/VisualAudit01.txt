@@ -1,0 +1,93 @@
+=== STRETCHED / OVERSIZED SCENE RENDERERS (longest > 8 m AND thinnest < 0.75 m) ===
+flagged: 50
+  Filament_2                 size(0.84, 8.381, 0.005) ctr(2.002, 1.62, 16.7) mat=Graybox_CorruptionCyan [Assets/Game/Materials/Graybox_CorruptionCyan.mat] tris=12 path=LevelRoot/Portal/UnlockedVisual/Filament_2
+  Filament_1                 size(0.979, 8.37, 0.005) ctr(0, 1.62, 16.7) mat=Graybox_CorruptionCyan [Assets/Game/Materials/Graybox_CorruptionCyan.mat] tris=12 path=LevelRoot/Portal/UnlockedVisual/Filament_1
+  Filament_0                 size(1.256, 8.339, 0.005) ctr(-2.002, 1.62, 16.7) mat=Graybox_CorruptionCyan [Assets/Game/Materials/Graybox_CorruptionCyan.mat] tris=12 path=LevelRoot/Portal/UnlockedVisual/Filament_0
+  Floor_18                   size(22.539, 0.036, 22.692) ctr(0.909, 0.032, 2.187) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=72 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_18
+  Floor_06                   size(20.701, 0.04, 18.773) ctr(1.44, 0.035, 7.721) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=78 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_06
+  Floor_10                   size(14.526, 0.037, 18.782) ctr(-4.58, 0.033, 10.187) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=78 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_10
+  ApproachPath               size(3.243, 0.05, 25) ctr(1.227, -0.025, -7) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=156 path=LevelRoot/Environment/ClearingPaths/ApproachPath
+  Floor_05                   size(15.459, 0.034, 16.442) ctr(-4.048, 0.029, 9.996) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=60 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_05
+  Floor_12                   size(17.825, 0.042, 13.99) ctr(5.976, 0.031, 11.181) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=54 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_12
+  Floor_19                   size(14.153, 0.034, 13.71) ctr(-0.347, 0.034, 12.523) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=54 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_19
+  Floor_14                   size(20.687, 0.051, 20.674) ctr(-3.145, 0.041, 3.83) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=78 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_14
+  Floor_17                   size(14.975, 0.037, 13.836) ctr(1.095, 0.031, 11.54) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=54 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_17
+  Floor_04                   size(17.373, 0.046, 17.654) ctr(-8.77, 0.033, 0.885) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=60 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_04
+  Floor_07                   size(20.543, 0.054, 18.308) ctr(1.17, 0.045, -10.226) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=72 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_07
+  Floor_11                   size(18.474, 0.052, 15.481) ctr(2.489, 0.043, -1.709) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=60 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_11
+  Floor_13                   size(14.426, 0.048, 17.156) ctr(2.799, 0.036, 6.06) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=84 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_13
+  Floor_16                   size(18.509, 0.053, 16.247) ctr(6.891, 0.037, -6.932) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=66 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_16
+  Floor_02                   size(13.384, 0.049, 17.108) ctr(2.495, 0.04, 2.555) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=54 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_02
+  Floor_20                   size(15.098, 0.046, 13.493) ctr(10.831, 0.033, -3.977) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=84 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_20
+  Floor_21                   size(15.83, 0.049, 14.012) ctr(6.36, 0.037, -2.816) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=66 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_21
+  Floor_09                   size(15.886, 0.067, 18.598) ctr(5.338, 0.047, 6.153) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=78 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_09
+  Floor_03                   size(17.373, 0.066, 17.558) ctr(9.548, 0.051, 0.5) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=84 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_03
+  Floor_01                   size(17.046, 0.066, 12.394) ctr(7.669, 0.046, 4.042) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=78 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_01
+  Floor_15                   size(14.368, 0.067, 16.364) ctr(6.849, 0.052, 0.246) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=60 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_15
+  Floor_08                   size(13.457, 0.056, 12.655) ctr(-3.106, 0.038, -10.225) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=78 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_08
+  Floor_00                   size(11.422, 0.062, 13.201) ctr(-8.64, 0.042, -3.856) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=54 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Floor_00
+  Trail_60                   size(14.119, 0.068, 14.049) ctr(-0.195, 0.064, 14.68) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=54 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Trail_60
+  Soil_13                    size(7.918, 0.045, 8.743) ctr(-1.796, 0.049, -16.676) mat=P7_RuinsGround [Assets/Game/Materials/Phase7/P7_RuinsGround.mat] tris=78 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Soil_13
+  Trail_56                   size(10.287, 0.054, 10.288) ctr(0.213, 0.06, 12.18) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=84 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Trail_56
+  Soil_19                    size(8.566, 0.048, 8.992) ctr(8.964, 0.054, 6.55) mat=P7_RuinsGround [Assets/Game/Materials/Phase7/P7_RuinsGround.mat] tris=84 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Soil_19
+  Trail_58                   size(10.567, 0.061, 10.554) ctr(-0.018, 0.056, 13.841) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=54 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Trail_58
+  Soil_08                    size(8.345, 0.053, 8.111) ctr(-6.602, 0.053, -13.18) mat=P7_RuinsGround [Assets/Game/Materials/Phase7/P7_RuinsGround.mat] tris=66 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Soil_08
+  Trail_61                   size(11.968, 0.08, 12.072) ctr(0.303, 0.074, 15.49) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=72 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Trail_61
+  Soil_18                    size(8.315, 0.055, 8.132) ctr(-12.001, 0.055, 2.556) mat=P7_RuinsGround [Assets/Game/Materials/Phase7/P7_RuinsGround.mat] tris=66 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Soil_18
+  Soil_10                    size(9.03, 0.062, 8.885) ctr(7.673, 0.049, 12.469) mat=P7_RuinsGround [Assets/Game/Materials/Phase7/P7_RuinsGround.mat] tris=78 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Soil_10
+  Soil_01                    size(8.881, 0.063, 8.696) ctr(-3.625, 0.053, 18.573) mat=P7_RuinsGround [Assets/Game/Materials/Phase7/P7_RuinsGround.mat] tris=84 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Soil_01
+  Trail_62                   size(10.926, 0.085, 9.061) ctr(0.126, 0.066, 16.236) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=66 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Trail_62
+  Trail_57                   size(10.012, 0.081, 10.189) ctr(-0.012, 0.064, 12.984) mat=P7_ForestPath [Assets/Game/Materials/Phase7/P7_ForestPath.mat] tris=84 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Trail_57
+  Soil_04                    size(9.321, 0.081, 8.989) ctr(-4.061, 0.072, 16.591) mat=P7_RuinsGround [Assets/Game/Materials/Phase7/P7_RuinsGround.mat] tris=84 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Soil_04
+  Soil_05                    size(8.471, 0.078, 8.611) ctr(-17.322, 0.058, 0.004) mat=P7_RuinsGround [Assets/Game/Materials/Phase7/P7_RuinsGround.mat] tris=78 path=LevelRoot/Environment/VisualRedo/GroundCarpet/Soil_05
+  Paving_1                   size(10.413, 0.131, 9.534) ctr(-0.072, 0.035, 13.202) mat=P7_RuinsDark [Assets/Game/Materials/Phase7/P7_RuinsDark.mat] tris=240 path=LevelRoot/Environment/VisualRedo/PortalFraming/Paving_1
+  Paving_2                   size(9.012, 0.135, 10.464) ctr(0.302, 0.035, 15.307) mat=P7_RuinsGround [Assets/Game/Materials/Phase7/P7_RuinsGround.mat] tris=288 path=LevelRoot/Environment/VisualRedo/PortalFraming/Paving_2
+  ArenaGround_40x40m         size(40, 0.6, 40) ctr(0, -0.3, 0) mat=P7_ForestGround [Assets/Game/Materials/Phase7/P7_ForestGround.mat] tris=3210 path=LevelRoot/Environment/Ground/ArenaGround_40x40m
+  Paving_0                   size(8.06, 0.132, 7.914) ctr(1.042, 0.034, 11.556) mat=P7_RuinsStone [Assets/Game/Materials/Phase7/P7_RuinsStone.mat] tris=192 path=LevelRoot/Environment/VisualRedo/PortalFraming/Paving_0
+  Root_06                    size(8.494, 0.635, 8.36) ctr(-2.025, 0.193, -7.582) mat=P7_Bark [Assets/Game/Materials/Phase7/P7_Bark.mat] tris=520 path=LevelRoot/Environment/VisualRedo/GroundLitter/Root_06
+  Trunk                      size(0.619, 8.046, 1.103) ctr(5.997, 3.913, 18.262) mat=P7_Bark [Assets/Game/Materials/Phase7/P7_Bark.mat] tris=216 path=LevelRoot/Environment/TreeSilhouettes/Tree_7/Trunk
+  Root_19                    size(8.554, 0.694, 9.008) ctr(3.849, 0.209, -5.626) mat=P7_Bark [Assets/Game/Materials/Phase7/P7_Bark.mat] tris=520 path=LevelRoot/Environment/VisualRedo/GroundLitter/Root_19
+  Trunk                      size(0.698, 8.937, 0.925) ctr(-17.064, 4.269, 11.846) mat=P7_Bark [Assets/Game/Materials/Phase7/P7_Bark.mat] tris=216 path=LevelRoot/Environment/TreeSilhouettes/Tree_4/Trunk
+  Trunk                      size(1.081, 8.203, 0.68) ctr(17.74, 3.799, -7.975) mat=P7_Bark [Assets/Game/Materials/Phase7/P7_Bark.mat] tris=216 path=LevelRoot/Environment/TreeSilhouettes/Tree_11/Trunk
+  Trunk                      size(1.13, 8.187, 0.711) ctr(-16.752, 3.802, 3.076) mat=P7_Bark [Assets/Game/Materials/Phase7/P7_Bark.mat] tris=216 path=LevelRoot/Environment/TreeSilhouettes/Tree_3/Trunk
+
+=== PREFAB Assets/Game/Prefabs/Enemies/BasicEnemy_Level01.prefab ===
+  visual root: Visual
+  visual renderers: 8
+  - BasicEnemy_Level01/Visual/Body
+      mesh=EnemyLeaf01_Body  tris=310  verts=930
+      mat=EnemyLeaf01_Bark  path=Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Bark.mat
+      base=(0.152,0.098,0.064)  emiss=(0.035,0.05,0.088)  _EMISSION=ON  smooth=0.14  metal=0
+  - BasicEnemy_Level01/Visual/Legs
+      mesh=EnemyLeaf01_Legs  tris=444  verts=1332
+      mat=EnemyLeaf01_Bark  path=Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Bark.mat
+      base=(0.152,0.098,0.064)  emiss=(0.035,0.05,0.088)  _EMISSION=ON  smooth=0.14  metal=0
+  - BasicEnemy_Level01/Visual/Arms
+      mesh=EnemyLeaf01_Arms  tris=124  verts=372
+      mat=EnemyLeaf01_Bark  path=Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Bark.mat
+      base=(0.152,0.098,0.064)  emiss=(0.035,0.05,0.088)  _EMISSION=ON  smooth=0.14  metal=0
+  - BasicEnemy_Level01/Visual/Hands
+      mesh=EnemyLeaf01_Hands  tris=160  verts=480
+      mat=EnemyLeaf01_Bark  path=Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Bark.mat
+      base=(0.152,0.098,0.064)  emiss=(0.035,0.05,0.088)  _EMISSION=ON  smooth=0.14  metal=0
+  - BasicEnemy_Level01/Visual/Branches
+      mesh=EnemyLeaf01_Branches  tris=140  verts=420
+      mat=EnemyLeaf01_Bark  path=Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Bark.mat
+      base=(0.152,0.098,0.064)  emiss=(0.035,0.05,0.088)  _EMISSION=ON  smooth=0.14  metal=0
+  - BasicEnemy_Level01/Visual/Vegetation
+      mesh=EnemyLeaf01_Vegetation  tris=72  verts=216
+      mat=EnemyLeaf01_Moss  path=Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Moss.mat
+      base=(0.086,0.121,0.07)  emiss=(0,0,0)  _EMISSION=ON  smooth=0.12  metal=0
+  - BasicEnemy_Level01/Visual/Corruption
+      mesh=EnemyLeaf01_Corruption  tris=56  verts=168
+      mat=EnemyLeaf01_Corruption  path=Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Corruption.mat
+      base=(0.105,0.042,0.15)  emiss=(0.29,0.085,0.43)  _EMISSION=ON  smooth=0.2  metal=0
+  - BasicEnemy_Level01/Visual/Eyes
+      mesh=EnemyLeaf01_Eyes  tris=8  verts=24
+      mat=EnemyLeaf01_Eyes  path=Assets/Game/Materials/EnemyLevel01/EnemyLeaf01_Eyes.mat
+      base=(0.14,0.055,0.205)  emiss=(0.56,0.165,0.86)  _EMISSION=ON  smooth=0.28  metal=0
+  root colliders: 1
+    CapsuleCollider r=0.4 h=1.8 c=(0.00, 0.90, 0.00)
+  root rigidbodies: 0
+  root navmesh agents: 1
+  root component types: Transform, NavMeshAgent, CapsuleCollider, EnemyHealth, EnemyController

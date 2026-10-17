@@ -1,0 +1,55 @@
+=== PLAYER PREFAB HIERARCHY ===
+Player  pos=0,0,0 rot=0,0,0 scale=1,1,1
+  CameraRoot  pos=0,1.65,0 rot=0,0,0 scale=1,1,1
+    MainCamera  pos=0,0,0 rot=0,0,0 scale=1,1,1
+      WeaponRoot  pos=0.22,-0.2,0.4 rot=0,0,0 scale=1,1,1
+        RiflePlaceholder  pos=0,0,0 rot=0,0,0 scale=1,1,1
+          Receiver  pos=0,0,0 rot=0,0,0 scale=0.1,0.12,0.33  [MeshRenderer mesh=Cube verts=24 tris=12 mats=Graybox_FpsWeapon, shadows=Off]
+          Barrel  pos=0,0.01,0.28 rot=0,0,0 scale=0.035,0.035,0.27  [MeshRenderer mesh=Cube verts=24 tris=12 mats=Graybox_FpsAccent, shadows=Off]
+          Stock  pos=0,-0.005,-0.24 rot=0,0,0 scale=0.08,0.1,0.18  [MeshRenderer mesh=Cube verts=24 tris=12 mats=Graybox_FpsWeapon, shadows=Off]
+          Grip  pos=0,-0.1,-0.07 rot=0,0,0 scale=0.065,0.14,0.08  [MeshRenderer mesh=Cube verts=24 tris=12 mats=Graybox_FpsWeapon, shadows=Off]
+          FrontSight  pos=0,0.09,0.29 rot=0,0,0 scale=0.018,0.035,0.025  [MeshRenderer mesh=Cube verts=24 tris=12 mats=Graybox_FpsAccent, shadows=Off]
+          MuzzleFlash  pos=0,0.01,0.44 rot=0,0,0 scale=0.065,0.065,0.09 [inactive]  [MeshRenderer mesh=Sphere verts=515 tris=768 mats=Graybox_FpsFeedback, shadows=Off]
+
+=== MATERIALS REFERENCED ===
+  Assets/Game/Materials/Graybox_FpsWeapon.mat
+  Assets/Game/Materials/Graybox_FpsAccent.mat
+  Assets/Game/Materials/Graybox_FpsFeedback.mat
+  count=3
+
+=== HITSCANWEAPON SERIALIZED FIELDS ===
+  -- PlayerHealth
+     m_Script = Assets/Game/Scripts/Player/PlayerHealth.cs
+     maxHealth = 100
+  -- FpsInput
+     m_Script = Assets/Game/Scripts/Player/FpsInput.cs
+     inputActions = Assets/InputSystem_Actions.inputactions
+     clock = null
+  -- FpsPlayerController
+     m_Script = Assets/Game/Scripts/Player/FpsPlayerController.cs
+     cameraRoot = Assets/Game/Prefabs/Player/Player.prefab
+     walkSpeed = 4.5
+     sprintSpeed = 7
+     jumpHeight = 1
+     gravity = -19.62
+     mouseSensitivity = 0.1
+     pitchLimit = 85
+  -- HitscanWeapon
+     m_Script = Assets/Game/Scripts/Combat/HitscanWeapon.cs
+     gameplayCamera = Assets/Game/Prefabs/Player/Player.prefab
+     input = Assets/Game/Prefabs/Player/Player.prefab
+     health = Assets/Game/Prefabs/Player/Player.prefab
+     muzzleFlash = Assets/Game/Prefabs/Player/Player.prefab
+     impactMaterial = Assets/Game/Materials/Graybox_FpsFeedback.mat
+     damage = 25
+     fireInterval = 0.25
+     range = 80
+     hitMask = mask=769
+  -- GameHud
+     m_Script = Assets/Game/Scripts/UI/GameHud.cs
+     health = Assets/Game/Prefabs/Player/Player.prefab
+     clock = null
+     waveManager = null
+     portal = null
+     finalLevel = False
+     font = Library/unity default resources

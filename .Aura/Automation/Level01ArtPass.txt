@@ -1,0 +1,36 @@
+backup already present: C:\Users\carde\Juego TI\.Aura\Automation\Backup\Level01_CursedForest.pre_artpass.unity
+BEFORE colliders=44 (box 30 capsule 13 mesh 0) renderers=934
+
+AFTER  colliders=44 (box 30 capsule 13 mesh 0) renderers=934
+new renderers created    : 863
+local brazier lights     : 4
+  floor=22 trail domes=63 soil=28 damp=9
+  boulders=54 roots=22 bridges=9 debris=32
+  shrubs=54 ferns=62 saplings=24
+  trees near=44 mid=26 far=30 gate=2
+  canopy=18 skyClosure=18+12 backdrop=40 skirt=44 gateLitterPruned=7 bankSpill=30/14 coral=7
+
+VisualRedo renderers     : 856 (colliders: 0)
+
+-- materials in use --
+  Graybox_CorruptionCyan
+  Graybox_FpsAccent
+  Graybox_FpsFeedback
+  Graybox_FpsWeapon
+  Graybox_Marker
+  P7_Bark
+  P7_CorruptionViolet
+  P7_Distant
+  P7_Foliage
+  P7_ForestGround
+  P7_ForestPath
+  P7_MuzzleFlash
+  P7_Rock
+  P7_RuinsDark
+  P7_RuinsGround
+  P7_RuinsStone
+  Portal_Energy_Locked
+  Portal_Energy_Unlocked
+
+no problems detected
+scene saved

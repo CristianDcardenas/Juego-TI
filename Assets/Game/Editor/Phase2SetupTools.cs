@@ -222,9 +222,10 @@ public static class Phase2SetupTools
         serialized.FindProperty("skyboxTemplate").objectReferenceValue = Palette["Sky"];
         serialized.FindProperty("inputActions").objectReferenceValue = AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/InputSystem_Actions.inputactions");
         serialized.FindProperty("minutesPerRealSecond").floatValue = ruins ? 1.5f : 4.25f;
-        serialized.FindProperty("progressionCeiling").doubleValue = ruins ? 1260d : 1050d;
         serialized.FindProperty("accelerationMultiplier").floatValue = 8;
-        serialized.FindProperty("editorColdStartMinutes").doubleValue = ruins ? 1080d : 0d;
+        // Phase 7 supersedes the per-scene time ceilings: the absolute clock is unbounded and the visual day
+        // repeats through a modulo of 1440 minutes. Both scenes cold-start inside daylight at 09:00.
+        serialized.FindProperty("editorColdStartMinutes").doubleValue = 540d;
         serialized.FindProperty("atmosphereTint").colorValue = ruins ? new Color(.82f,.78f,.98f) : Color.white;
         serialized.FindProperty("ambientMultiplier").floatValue = ruins ? .88f : 1;
         serialized.FindProperty("sunlightMultiplier").floatValue = ruins ? .86f : 1;

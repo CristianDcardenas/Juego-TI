@@ -30,7 +30,7 @@ public static class Phase6SetupTools
     public const string ForestScene = Phase3SetupTools.Forest;
     public const string RuinsScene = Phase3SetupTools.Ruins;
     public const string Level02Path = "Assets/Scenes/Level02_CorruptedRuins.unity";
-    public const double Level02ClockFloor = 1080d;
+    public const double Level02HandoffLocalMinutes = 540d;   // Phase 7: Level02 receives the next 09:00, never an 18:00 floor.
 
     // Layer "Ignore Raycast". Not part of HitscanWeapon's mask (Default|World|Enemy = 769), so the portal can
     // never intercept a shot, and it still collides physically so the locked barrier stops the player.
@@ -183,7 +183,7 @@ public static class Phase6SetupTools
         var portal = portalGo.AddComponent<LevelPortal>();
         var so = new SerializedObject(portal);
         so.FindProperty("destinationScene").stringValue = Level02Path;
-        so.FindProperty("advanceClockToAtLeast").doubleValue = Level02ClockFloor;
+        so.FindProperty("handoffLocalMinutes").doubleValue = Level02HandoffLocalMinutes;
         so.FindProperty("waveManager").objectReferenceValue = manager;
         so.FindProperty("entryTrigger").objectReferenceValue = trigger;
         so.FindProperty("lockedVisual").objectReferenceValue = lockedVisual;
@@ -204,7 +204,7 @@ public static class Phase6SetupTools
 
         LevelPortal authored = portalGo.GetComponent<LevelPortal>();
         Require(authored != null && authored.DestinationScene == Level02Path &&
-                Math.Abs(authored.ClockFloor - Level02ClockFloor) < .001d &&
+                Math.Abs(authored.HandoffLocalMinutes - Level02HandoffLocalMinutes) < .001d &&
                 authored.Waves == manager && authored.EntryTrigger == trigger &&
                 authored.LockedVisual == lockedVisual && authored.UnlockedVisual == unlockedVisual,
             "Portal wiring was not written as authored.");
@@ -312,8 +312,8 @@ public static class Phase6SetupTools
                 LevelPortal portal = portals[0];
                 Require(portal.gameObject.scene == scene && portal.transform.parent == root.transform,
                     "The portal must be a LevelRoot child of Level01.");
-                Require(portal.DestinationScene == Level02Path && Math.Abs(portal.ClockFloor - Level02ClockFloor) < .001d,
-                    "Level01 portal must target Level02 with a 1080 (18:00) clock floor.");
+                Require(portal.DestinationScene == Level02Path && Math.Abs(portal.HandoffLocalMinutes - Level02HandoffLocalMinutes) < .001d,
+                    "Level01 portal must target Level02 with a next-09:00 (540 local minutes) handoff.");
                 Require(portal.Waves == managers[0], "The portal must reference the scene WaveManager.");
                 Require(portal.LockedVisual != null && portal.LockedVisual.activeSelf &&
                         portal.LockedVisual.GetComponent<Collider>() != null && !portal.LockedVisual.GetComponent<Collider>().isTrigger,
@@ -388,7 +388,7 @@ public static class Phase6SetupTools
         var cycle = new SerializedObject(root.GetComponentInChildren<DayNightCycle>());
         foreach (string property in new[] { "settings", "skyboxTemplate", "inputActions" })
             text.Append(property).Append('=').AppendLine(AssetDatabase.GetAssetPath(cycle.FindProperty(property).objectReferenceValue));
-        foreach (string property in new[] { "minutesPerRealSecond", "progressionCeiling", "accelerationMultiplier", "editorColdStartMinutes", "ambientMultiplier", "fogMultiplier", "sunlightMultiplier" })
+        foreach (string property in new[] { "minutesPerRealSecond", "accelerationMultiplier", "editorColdStartMinutes", "ambientMultiplier", "fogMultiplier", "sunlightMultiplier" })
             text.Append(property).Append('=').AppendLine(cycle.FindProperty(property).doubleValue.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
         text.AppendLine(cycle.FindProperty("atmosphereTint").colorValue.ToString("R"));
         return text.ToString();

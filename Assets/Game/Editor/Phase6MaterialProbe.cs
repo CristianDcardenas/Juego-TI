@@ -53,7 +53,7 @@ public static class Phase6MaterialProbe
         if (portal == null) { sb.AppendLine("  no LevelPortal in the open scene"); return sb.ToString(); }
         sb.AppendLine("  path: " + portal.transform.parent.name + "/" + portal.name);
         sb.AppendLine("  isUnlocked: " + portal.IsUnlocked + " | consumed: " + portal.HasConsumedEntry);
-        sb.AppendLine("  destination: " + portal.DestinationScene + " | clockFloor: " + portal.ClockFloor);
+        sb.AppendLine("  destination: " + portal.DestinationScene + " | handoffLocalMinutes: " + portal.HandoffLocalMinutes);
         sb.AppendLine("  waves wired: " + (portal.Waves != null) + " | trigger: " + (portal.EntryTrigger != null) +
                       " (enabled=" + (portal.EntryTrigger != null && portal.EntryTrigger.enabled) + ")");
         sb.AppendLine("  lockedVisual: " + (portal.LockedVisual != null ? portal.LockedVisual.name + " active=" + portal.LockedVisual.activeSelf : "NULL"));

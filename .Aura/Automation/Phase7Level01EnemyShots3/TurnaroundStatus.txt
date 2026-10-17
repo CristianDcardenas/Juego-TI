@@ -1,0 +1,16 @@
+Level01 enemy turnaround (Visual04 refinement)
+reason   : complete
+captures : 5
+output   : C:\Users\carde\Juego TI\.Aura\Automation\Phase7Level01EnemyShots3
+
+scene      : Level01_CursedForest
+renderers  : 8   verts 2808   tris 936
+materials  : 4
+bounds     : size (0.98, 2.17, 0.64) centre (0.06, 601.09, 0.08)
+capture    : RenderTexture 1080x1440 AA4, 3.6 m, fov 40.0, elevation 6.0 deg
+
+F01_Front  yaw   0  bg 42/42/45  bodyLuma 0.2930  content 20.8%  85652 B  -> F01_Front.png
+F02_FrontThreeQuarter  yaw  40  bg 42/42/45  bodyLuma 0.2900  content 21.5%  97515 B  -> F02_FrontThreeQuarter.png
+F03_Side  yaw  90  bg 42/42/45  bodyLuma 0.2848  content 13.6%  73949 B  -> F03_Side.png
+F04_BackThreeQuarter  yaw 140  bg 42/42/45  bodyLuma 0.3268  content 20.3%  93779 B  -> F04_BackThreeQuarter.png
+F05_Back  yaw 180  bg 42/42/45  bodyLuma 0.3425  content 19.2%  83229 B  -> F05_Back.png

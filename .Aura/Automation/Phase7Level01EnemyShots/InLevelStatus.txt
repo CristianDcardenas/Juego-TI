@@ -1,0 +1,19 @@
+Level01 enemy in-level plates
+reason   : complete
+output   : C:\Users\carde\Juego TI\.Aura\Automation\Phase7Level01EnemyShots
+
+scene      : Level01_CursedForest
+plate cam  : fov 42, 1600x900, post-processing off
+clock now  : 23:38  local 1419.0  state LateNight
+wave mgr   : prefab BasicEnemy_Level01, waves 3, max alive 5, parked 3
+
+F09_Level01_Dawn  local 360.0  state Dawn  clock 06:00
+  -> F09_Level01_Dawn.png  meanLuma 0.1854  contrast 0.0850  1117655 B
+F06_Level01_Day  local 540.0  state Day  clock 09:00
+  -> F06_Level01_Day.png  meanLuma 0.2935  contrast 0.1474  1366892 B
+F07_Level01_Sunset  local 1050.0  state Sunset  clock 17:30
+  -> F07_Level01_Sunset.png  meanLuma 0.1546  contrast 0.0718  1097642 B
+F08_Level01_Night  local 1260.0  state Night  clock 21:00
+  -> F08_Level01_Night.png  meanLuma 0.1375  contrast 0.0601  1049067 B
+F10  wave 1/3  alive 3  peak 3  centroid (-0.3, 0.1, -12.0)
+  -> F10_Level01_CombatGroup.png  meanLuma 0.0895  contrast 0.0624  861724 B

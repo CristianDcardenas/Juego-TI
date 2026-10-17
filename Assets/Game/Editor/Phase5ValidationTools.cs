@@ -663,8 +663,8 @@ public static class Phase5ValidationTools
         Require(Mathf.Abs(physNormal - 1f) < .15f && Mathf.Abs(physBoost - 1f) < .15f,
             label + ": T did not alter physics velocity (" + physNormal.ToString("F3") + " vs " + physBoost.ToString("F3") + " m/s).");
 
-        // Note: if the clock already hit the scene progressionCeiling (e.g., 1260 in Level02 Night), temporarily test rate from a pre-ceiling value or verify ceiling hold
-        if (min0 + 5d < cycle.ProgressionCeiling && min1 + 20d < cycle.ProgressionCeiling)
+        // Phase 7: the absolute clock has no ceiling, so the rate check always runs from the current value.
+        if (clockNormal > 0d && clockBoost > 0d)
         {
             Require(Math.Abs(clockNormal - cycle.MinutesPerRealSecond) < .2 &&
                     Math.Abs(clockBoost - cycle.MinutesPerRealSecond * 8d) < .4,

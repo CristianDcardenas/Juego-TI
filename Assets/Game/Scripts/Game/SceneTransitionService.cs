@@ -11,9 +11,10 @@ namespace JuegoTI.Game
     /// <summary>
     /// The single persistent owner of scene transitions: it validates the destination, refuses overlapping
     /// requests, locks player input, freezes the authoritative clock, fades a full-screen overlay to black on
-    /// real (unscaled) time, applies the >= 18:00 clock floor through the existing GameSession, loads the
-    /// destination in Single mode, then fades back in. It never creates, resets or destroys a GameSession,
-    /// never uses Time.timeScale, and never reads or writes a local game clock.
+    /// real (unscaled) time, advances the persistent absolute clock forward to the next occurrence of the
+    /// requested local time of day through the existing GameSession, loads the destination in Single mode,
+    /// then fades back in. It never creates, resets or destroys a GameSession, never moves the clock
+    /// backwards, never uses Time.timeScale, and never reads or writes a local game clock.
     /// </summary>
     [DefaultExecutionOrder(-990)]
     [DisallowMultipleComponent]
@@ -39,7 +40,7 @@ namespace JuegoTI.Game
         public string LastDestination { get; private set; }
         public string LastCompletedScene { get; private set; }
         public string LastRequestedBy { get; private set; }
-        public double LastClockFloor { get; private set; }
+        public double LastHandoffLocalMinutes { get; private set; }
         public double LastClockAtStart { get; private set; }
         public double LastClockAtArrival { get; private set; }
         public float LastFadeOutSeconds { get; private set; }
@@ -119,7 +120,7 @@ namespace JuegoTI.Game
         /// Starts one transition. Returns false without side effects when a transition is already in flight or
         /// the destination is not a registered loadable scene, so a caller can keep offering entry.
         /// </summary>
-        public bool BeginTransition(string destinationScenePath, double clockFloor, string requestedBy)
+        public bool BeginTransition(string destinationScenePath, double handoffTargetLocalMinutes, string requestedBy)
         {
             if (transitioning)
             {
@@ -136,25 +137,27 @@ namespace JuegoTI.Game
                 return false;
             }
 
-            if (clockFloor < 0d || double.IsNaN(clockFloor) || double.IsInfinity(clockFloor))
+            if (handoffTargetLocalMinutes < 0d || handoffTargetLocalMinutes >= GameSession.MinutesPerDay ||
+                double.IsNaN(handoffTargetLocalMinutes) || double.IsInfinity(handoffTargetLocalMinutes))
             {
                 RejectedCount++;
-                Debug.LogError($"[Scene] Invalid clock floor {clockFloor:R} requested by '{requestedBy}'.", this);
+                Debug.LogError($"[Scene] Invalid handoff local time of day {handoffTargetLocalMinutes:R} requested by '{requestedBy}' " +
+                    $"(expected 0..1439 game minutes).", this);
                 return false;
             }
 
             LastDestination = destinationScenePath;
             LastRequestedBy = requestedBy;
-            LastClockFloor = clockFloor;
+            LastHandoffLocalMinutes = handoffTargetLocalMinutes;
             LastStartedAt = Time.unscaledTimeAsDouble;
             LastTimeScaleAtStart = Time.timeScale;
             StartedCount++;
             transitioning = true;
-            StartCoroutine(Run(destinationScenePath, clockFloor, requestedBy));
+            StartCoroutine(Run(destinationScenePath, handoffTargetLocalMinutes, requestedBy));
             return true;
         }
 
-        private IEnumerator Run(string destination, double clockFloor, string requestedBy)
+        private IEnumerator Run(string destination, double handoffTargetLocalMinutes, string requestedBy)
         {
             string source = SceneManager.GetActiveScene().name;
             GameSession session = GameSession.GetOrCreate();
@@ -169,15 +172,17 @@ namespace JuegoTI.Game
             if (cycle != null) cycle.SetClockSuspended(true);
 
             Debug.Log($"[Scene] Transition '{source}' -> '{destination}' requested by '{requestedBy}' at " +
-                $"{LastStartedAt:F3}s unscaled; clock {session.CurrentTime:F3} -> at least {clockFloor:F0} absolute minutes.", this);
+                $"{LastStartedAt:F3}s unscaled; clock {session.CurrentTime:F3} -> next occurrence of " +
+                $"{GameSession.FormatClock(handoffTargetLocalMinutes)} local.", this);
 
             SetCoverage(0f);
             double fadeOutStart = Time.unscaledTimeAsDouble;
             yield return Fade(0f, 1f, fadeOutSeconds);
             LastFadeOutSeconds = (float)(Time.unscaledTimeAsDouble - fadeOutStart);
 
-            // >= 18:00 handoff through the existing GameSession API; AdvanceToAtLeast never moves the clock back.
-            session.AdvanceToAtLeast(clockFloor);
+            // Forward-only handoff through the existing GameSession API: the absolute clock advances to the
+            // next occurrence of the requested local time of day and can never move backwards.
+            session.AdvanceToNextOccurrenceOfTimeOfDay(handoffTargetLocalMinutes);
             LastClockAtStart = session.CurrentTime;
             if (holdSeconds > 0f) yield return WaitUnscaled(holdSeconds);
 
@@ -209,8 +214,8 @@ namespace JuegoTI.Game
 
             LastCompletedScene = SceneManager.GetActiveScene().name;
             LastClockAtArrival = GameSession.Instance != null ? GameSession.Instance.CurrentTime : -1d;
-            Debug.Log($"[Scene] '{source}' -> '{LastCompletedScene}' loaded; clock {LastClockAtArrival:F3} absolute minutes; " +
-                $"one GameSession: {GameSession.Instance != null}.", this);
+            Debug.Log($"[Scene] '{source}' -> '{LastCompletedScene}' loaded; clock {LastClockAtArrival:F3} absolute minutes " +
+                $"({GameSession.FormatClock(LastClockAtArrival)} local); one GameSession: {GameSession.Instance != null}.", this);
 
             double fadeInStart = Time.unscaledTimeAsDouble;
             yield return Fade(1f, 0f, fadeInSeconds);

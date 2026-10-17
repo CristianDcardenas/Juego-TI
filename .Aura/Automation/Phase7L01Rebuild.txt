@@ -1,0 +1,30 @@
+backup: C:\Users\carde\Juego TI\.Aura\Automation\Backup\Level01_CursedForest.pre_visualredo.unity
+BEFORE colliders=44 (box 30 capsule 13 mesh 0) renderers=91
+
+AFTER  colliders=44 (box 30 capsule 13 mesh 0) renderers=392
+new renderers created    : 335
+
+VisualRedo renderers     : 314 (colliders: 0)
+
+-- materials in use --
+  Graybox_CorruptionCyan
+  Graybox_FpsAccent
+  Graybox_FpsFeedback
+  Graybox_FpsWeapon
+  Graybox_Marker
+  P7_Bark
+  P7_CorruptionCyan
+  P7_CorruptionViolet
+  P7_Distant
+  P7_Foliage
+  P7_ForestGround
+  P7_ForestPath
+  P7_Rock
+  P7_RuinsDark
+  P7_RuinsGround
+  P7_RuinsStone
+  Portal_Energy_Locked
+  Portal_Energy_Unlocked
+
+no problems detected
+scene saved

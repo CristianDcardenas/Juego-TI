@@ -1,0 +1,215 @@
+=== LEVEL02 PROBE ===
+active scene: Assets/Scenes/Level02_CorruptedRuins.unity
+
+--- ENVIRONMENT RENDERERS ---
+Environment/Ground/ArenaGround_40x40m                         Cube                Graybox_RuinsGround        c(0.00,-0.30,0.00) s(40.00,0.60,40.00)
+Environment/Boundaries/Boundary_N                             Cube                Graybox_RuinsDarkStone     c(0.00,0.80,20.00) s(41.00,1.60,1.00)
+Environment/Boundaries/Boundary_S                             Cube                Graybox_RuinsDarkStone     c(0.00,0.80,-20.00) s(41.00,1.60,1.00)
+Environment/Boundaries/Boundary_W                             Cube                Graybox_RuinsDarkStone     c(-20.00,0.80,0.00) s(1.00,1.60,40.00)
+Environment/Boundaries/Boundary_E                             Cube                Graybox_RuinsDarkStone     c(20.00,0.80,0.00) s(1.00,1.60,40.00)
+Environment/CourtyardPaving/CentralCourtInset                 Cube                Graybox_RuinsDarkStone     c(0.00,0.03,1.00) s(13.00,0.05,14.00)
+Environment/CourtyardPaving/ProcessionalStep_0                Cube                Graybox_RuinsStone         c(2.00,0.05,-15.00) s(4.00,0.09,1.80)
+Environment/CourtyardPaving/ProcessionalStep_1                Cube                Graybox_RuinsStone         c(2.00,0.05,-12.90) s(4.00,0.09,1.80)
+Environment/CourtyardPaving/ProcessionalStep_2                Cube                Graybox_RuinsStone         c(2.00,0.05,-10.80) s(4.00,0.09,1.80)
+Environment/CourtyardPaving/ProcessionalStep_3                Cube                Graybox_RuinsStone         c(2.00,0.05,-8.70) s(4.00,0.09,1.80)
+Environment/CourtyardPaving/ProcessionalStep_4                Cube                Graybox_RuinsStone         c(2.00,0.05,-6.60) s(4.00,0.09,1.80)
+Environment/CourtyardPaving/ProcessionalStep_5                Cube                Graybox_RuinsStone         c(2.00,0.05,-4.50) s(4.00,0.09,1.80)
+Environment/BrokenWalls/NorthWall_W                           Cube                Graybox_RuinsStone         c(-10.00,2.60,18.50) s(15.00,5.20,1.30)
+Environment/BrokenWalls/NorthBrokenWing                       Cube                Graybox_RuinsDarkStone     c(2.00,1.50,18.50) s(6.00,3.00,1.30)
+Environment/BrokenWalls/EastWall_N                            Cube                Graybox_RuinsStone         c(18.20,2.00,11.00) s(1.20,4.00,12.00)
+Environment/BrokenWalls/WestWall_S                            Cube                Graybox_RuinsDarkStone     c(-18.20,2.00,-6.00) s(1.20,4.00,13.00)
+Environment/BrokenWalls/InteriorBrokenScreen                  Cube                Graybox_RuinsStone         c(-10.00,1.30,7.00) s(1.10,2.60,7.00)
+Environment/PillarsAndFragments/Pillar_0/Plinth               Cube                Graybox_RuinsDarkStone     c(-7.00,0.20,11.00) s(1.90,0.40,1.90)
+Environment/PillarsAndFragments/Pillar_0/Shaft                Cylinder            Graybox_RuinsStone         c(-7.00,2.70,11.00) s(1.15,4.60,1.15)
+Environment/PillarsAndFragments/Pillar_0/Capital              Cube                Graybox_RuinsStone         c(-7.00,5.10,11.00) s(1.70,0.35,1.70)
+Environment/PillarsAndFragments/Pillar_1/Plinth               Cube                Graybox_RuinsDarkStone     c(6.00,0.20,11.00) s(1.90,0.40,1.90)
+Environment/PillarsAndFragments/Pillar_1/Shaft                Cylinder            Graybox_RuinsStone         c(6.00,3.20,11.00) s(1.15,5.60,1.15)
+Environment/PillarsAndFragments/Pillar_1/Capital              Cube                Graybox_RuinsStone         c(6.00,6.10,11.00) s(1.70,0.35,1.70)
+Environment/PillarsAndFragments/Pillar_2/Plinth               Cube                Graybox_RuinsDarkStone     c(-7.00,0.20,-4.00) s(1.90,0.40,1.90)
+Environment/PillarsAndFragments/Pillar_2/Shaft                Cylinder            Graybox_RuinsStone         c(-7.00,1.40,-4.00) s(1.15,2.00,1.15)
+Environment/PillarsAndFragments/Pillar_3/Plinth               Cube                Graybox_RuinsDarkStone     c(6.00,0.20,-4.00) s(1.90,0.40,1.90)
+Environment/PillarsAndFragments/Pillar_3/Shaft                Cylinder            Graybox_RuinsStone         c(6.00,3.20,-4.00) s(1.15,5.60,1.15)
+Environment/PillarsAndFragments/Pillar_3/Capital              Cube                Graybox_RuinsStone         c(6.00,6.10,-4.00) s(1.70,0.35,1.70)
+Environment/PillarsAndFragments/Pillar_4/Plinth               Cube                Graybox_RuinsDarkStone     c(14.00,0.20,6.00) s(1.90,0.40,1.90)
+Environment/PillarsAndFragments/Pillar_4/Shaft                Cylinder            Graybox_RuinsStone         c(14.00,2.70,6.00) s(1.15,4.60,1.15)
+Environment/PillarsAndFragments/Pillar_4/Capital              Cube                Graybox_RuinsStone         c(14.00,5.10,6.00) s(1.70,0.35,1.70)
+Environment/PillarsAndFragments/Pillar_5/Plinth               Cube                Graybox_RuinsDarkStone     c(-14.00,0.20,15.00) s(1.90,0.40,1.90)
+Environment/PillarsAndFragments/Pillar_5/Shaft                Cylinder            Graybox_RuinsStone         c(-14.00,3.20,15.00) s(1.15,5.60,1.15)
+Environment/PillarsAndFragments/Pillar_5/Capital              Cube                Graybox_RuinsStone         c(-14.00,6.10,15.00) s(1.70,0.35,1.70)
+Environment/PillarsAndFragments/BrokenLintel                  Cube                Graybox_RuinsDarkStone     c(-0.50,5.40,11.00) s(13.00,0.65,1.20)
+Environment/LowCover/Cover_WestSarcophagus                    Cube                Graybox_RuinsStone         c(-8.00,0.65,-8.00) s(2.50,1.30,4.00)
+Environment/LowCover/Cover_EastBrokenWall                     Cube                Graybox_RuinsStone         c(10.00,0.60,-1.00) s(5.00,1.20,1.30)
+Environment/LowCover/Cover_NorthRubbleBlock                   Cube                Graybox_RuinsDarkStone     c(1.00,0.55,12.00) s(3.60,1.10,1.40)
+Environment/LowCover/Cover_WestRubbleBlock                    Cube                Graybox_RuinsDarkStone     c(-12.00,0.50,1.00) s(3.00,1.00,2.00)
+Environment/Rubble/Rubble_0                                   GrayboxRock         Graybox_RuinsDarkStone     c(-15.00,0.30,12.00) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_1                                   GrayboxRock         Graybox_RuinsDarkStone     c(-12.40,0.30,12.00) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_2                                   GrayboxRock         Graybox_RuinsDarkStone     c(-9.80,0.30,12.00) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_3                                   GrayboxRock         Graybox_RuinsDarkStone     c(-15.00,0.30,13.30) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_4                                   GrayboxRock         Graybox_RuinsDarkStone     c(-12.40,0.30,13.30) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_5                                   GrayboxRock         Graybox_RuinsDarkStone     c(-9.80,0.30,13.30) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_6                                   GrayboxRock         Graybox_RuinsDarkStone     c(-15.00,0.30,14.60) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_7                                   GrayboxRock         Graybox_RuinsDarkStone     c(-12.40,0.30,14.60) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_8                                   GrayboxRock         Graybox_RuinsDarkStone     c(-9.80,0.30,14.60) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_9                                   GrayboxRock         Graybox_RuinsDarkStone     c(10.00,0.30,15.00) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_10                                  GrayboxRock         Graybox_RuinsDarkStone     c(12.20,0.30,7.00) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_11                                  GrayboxRock         Graybox_RuinsDarkStone     c(14.40,0.30,9.00) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_12                                  GrayboxRock         Graybox_RuinsDarkStone     c(10.00,0.30,11.00) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_13                                  GrayboxRock         Graybox_RuinsDarkStone     c(12.20,0.30,13.00) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_14                                  GrayboxRock         Graybox_RuinsDarkStone     c(14.40,0.30,15.00) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_15                                  GrayboxRock         Graybox_RuinsDarkStone     c(10.00,0.30,7.00) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_16                                  GrayboxRock         Graybox_RuinsDarkStone     c(12.20,0.30,9.00) s(1.54,0.60,1.30)
+Environment/Rubble/Rubble_17                                  GrayboxRock         Graybox_RuinsDarkStone     c(14.40,0.30,11.00) s(1.54,0.60,1.30)
+Environment/CorruptionPlaceholders/InlaidCorruption_0         Cube                Graybox_CorruptionCyan     c(-4.70,0.07,-1.00) s(0.69,0.03,1.64)
+Environment/CorruptionPlaceholders/InlaidCorruption_1         Cube                Graybox_CorruptionViolet   c(-4.70,0.07,1.70) s(0.83,0.03,1.59)
+Environment/CorruptionPlaceholders/InlaidCorruption_2         Cube                Graybox_CorruptionCyan     c(-4.70,0.07,4.40) s(0.69,0.03,1.64)
+Environment/CorruptionPlaceholders/InlaidCorruption_3         Cube                Graybox_CorruptionViolet   c(-4.70,0.07,7.10) s(0.83,0.03,1.59)
+Environment/CorruptionPlaceholders/InlaidCorruption_4         Cube                Graybox_CorruptionCyan     c(4.70,0.07,-1.00) s(0.69,0.03,1.64)
+Environment/CorruptionPlaceholders/InlaidCorruption_5         Cube                Graybox_CorruptionViolet   c(4.70,0.07,1.70) s(0.83,0.03,1.59)
+Environment/CorruptionPlaceholders/InlaidCorruption_6         Cube                Graybox_CorruptionCyan     c(4.70,0.07,4.40) s(0.69,0.03,1.64)
+Environment/CorruptionPlaceholders/InlaidCorruption_7         Cube                Graybox_CorruptionViolet   c(4.70,0.07,7.10) s(0.83,0.03,1.59)
+Environment/CorruptionPlaceholders/CorruptedObelisk_0         Cube                Graybox_CorruptionViolet   c(-9.00,1.00,7.00) s(0.75,2.03,0.63)
+Environment/CorruptionPlaceholders/CorruptedObelisk_1         Cube                Graybox_CorruptionCyan     c(11.00,1.20,7.00) s(0.66,2.42,0.58)
+Environment/CorruptionPlaceholders/CorruptedObelisk_2         Cube                Graybox_CorruptionViolet   c(-9.00,1.40,-3.00) s(0.52,2.81,0.50)
+Environment/CorruptionPlaceholders/CorruptedObelisk_3         Cube                Graybox_CorruptionCyan     c(11.00,1.60,-3.00) s(0.62,3.21,0.56)
+
+--- GAMEPLAY ANCHORS (must stay clear) ---
+OK FutureGameplayMarkers/PlayerSpawn           pos (0.00,0.05,-13.00)
+OK WaveManager                                 pos (0.00,0.00,0.00)
+OK Player                                      pos (0.00,0.05,-13.00)
+OK Lighting/Sun                                pos (0.00,0.00,0.00)
+SPAWN EnemySpawn_1                           pos (-16.75,0.00,12.00)
+SPAWN EnemySpawn_2                           pos (0.00,0.00,16.00)
+SPAWN EnemySpawn_3                           pos (15.00,0.00,10.00)
+SPAWN EnemySpawn_4                           pos (-16.00,0.00,-3.00)
+RESERVED-FRAME world bounds c(12.00,1.84,15.00) s(4.00,3.68,3.00)  x 10.00..14.00  y 0.00..3.68  z 13.50..16.50
+
+--- SERIALIZED CONFIG (read only) ---
+WaveManager component JuegoTI.Waves.WaveManager
+    m_Script = WaveManager
+    enemyPrefab = BasicEnemy
+    spawnPoints.Array.data[0] = EnemySpawn_1
+    spawnPoints.Array.data[1] = EnemySpawn_2
+    spawnPoints.Array.data[2] = EnemySpawn_3
+    spawnPoints.Array.data[3] = EnemySpawn_4
+    enemiesPerWave.Array.data[0] = 3
+    enemiesPerWave.Array.data[1] = 4
+    enemiesPerWave.Array.data[2] = 5
+    spawnDelay = 1.500
+    interWaveDelay = 6.000
+    maxSimultaneousAlive = 5
+    spawnedEnemiesParent = null
+DayNightCycle component UnityEngine.Light
+    m_Type = 1
+    m_Color = RGBA(0.709, 0.338, 0.377, 1.000)
+    m_Intensity = 0.492
+    m_Range = 10.000
+    m_SpotAngle = 30.000
+    m_InnerSpotAngle = 21.802
+    m_CookieSize2D.x = 0.500
+    m_CookieSize2D.y = 0.500
+    m_Shadows.m_Type = 2
+    m_Shadows.m_Resolution = 0
+    m_Shadows.m_CustomResolution = -1
+    m_Shadows.m_Strength = 0.850
+    m_Shadows.m_Bias = 0.080
+    m_Shadows.m_NormalBias = 0.350
+    m_Shadows.m_NearPlane = 0.200
+    m_Shadows.m_CullingMatrixOverride.e00 = 1.000
+    m_Shadows.m_CullingMatrixOverride.e01 = 0.000
+    m_Shadows.m_CullingMatrixOverride.e02 = 0.000
+    m_Shadows.m_CullingMatrixOverride.e03 = 0.000
+    m_Shadows.m_CullingMatrixOverride.e10 = 0.000
+    m_Shadows.m_CullingMatrixOverride.e11 = 1.000
+    m_Shadows.m_CullingMatrixOverride.e12 = 0.000
+    m_Shadows.m_CullingMatrixOverride.e13 = 0.000
+    m_Shadows.m_CullingMatrixOverride.e20 = 0.000
+    m_Shadows.m_CullingMatrixOverride.e21 = 0.000
+    m_Shadows.m_CullingMatrixOverride.e22 = 1.000
+    m_Shadows.m_CullingMatrixOverride.e23 = 0.000
+    m_Shadows.m_CullingMatrixOverride.e30 = 0.000
+    m_Shadows.m_CullingMatrixOverride.e31 = 0.000
+    m_Shadows.m_CullingMatrixOverride.e32 = 0.000
+    m_Shadows.m_CullingMatrixOverride.e33 = 1.000
+    m_Shadows.m_UseCullingMatrixOverride = False
+    m_Cookie = null
+    m_DrawHalo = False
+    m_BakingOutput.probeOcclusionLightIndex = -1
+    m_BakingOutput.occlusionMaskChannel = -1
+    m_BakingOutput.lightmapBakeMode.lightmapBakeType = 2
+    m_BakingOutput.lightmapBakeMode.mixedLightingMode = 2
+    m_BakingOutput.isBaked = False
+    m_Flare = null
+    m_RenderMode = 0
+    m_RenderingLayerMask = 1
+    m_Lightmapping = 2
+    m_LightShadowCasterMode = 0
+    m_AreaSize.x = 1.000
+    m_AreaSize.y = 1.000
+    m_BounceIntensity = 1.000
+    m_ColorTemperature = 6570.000
+    m_UseColorTemperature = False
+    m_BoundingSphereOverride.x = 0.000
+    m_BoundingSphereOverride.y = 0.000
+    m_BoundingSphereOverride.z = 0.000
+    m_BoundingSphereOverride.w = 0.000
+    m_UseBoundingSphereOverride = False
+    m_UseViewFrustumForShadowCasterCull = True
+    m_ForceVisible = False
+    m_ShapeRadius = 0.025
+    m_ShadowAngle = 0.000
+    m_LightUnit = 1
+    m_LuxAtDistance = 1.000
+    m_EnableSpotReflector = True
+DayNightCycle component JuegoTI.World.DayNightCycle
+    m_Script = DayNightCycle
+    settings = DayNightSettings_Level02
+    sun = Sun
+    skyboxTemplate = GrayboxSky
+    inputActions = InputSystem_Actions
+    minutesPerRealSecond = 1.500
+    progressionCeiling = 1260.000
+    accelerationMultiplier = 8.000
+    editorColdStartMinutes = 1080.000
+    atmosphereTint = RGBA(0.820, 0.780, 0.980, 1.000)
+    ambientMultiplier = 0.880
+    fogMultiplier = 1.450
+    sunlightMultiplier = 0.860
+DayNightCycle component UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+    m_Script = UniversalAdditionalLightData
+    m_UsePipelineSettings = True
+    m_AdditionalLightsShadowResolutionTier = 2
+    m_CustomShadowLayers = False
+    m_LightCookieSize.x = 1.000
+    m_LightCookieSize.y = 1.000
+    m_LightCookieOffset.x = 0.000
+    m_LightCookieOffset.y = 0.000
+    m_SoftShadowQuality = 0
+    m_Version = 3
+    m_LightLayerMask = 1
+    m_ShadowLayerMask = 1
+    m_RenderingLayers = 1
+    m_ShadowRenderingLayers = 1
+
+--- CAMERA ---
+Camera.main MainCamera fov=76.00 pos (0.00,1.70,-13.00) near=0.04 far=160.00
+
+--- RENDER SETTINGS ---
+fog=True mode=ExponentialSquared color=RGBA(0.344,0.196,0.302,1.000) density=0.02035 start=0.00 end=300.00
+ambient mode=Trilight
+skybox=GrayboxSky
+defaultRenderPipeline=NULL
+
+--- SUMMARY ---
+environment renderers = 69
+environment colliders = 54
+materials: Graybox_* = 69   P7_* = 0
+distinct materials (5):
+    Graybox_RuinsGround               1
+    Graybox_RuinsDarkStone            34
+    Graybox_RuinsStone                22
+    Graybox_CorruptionCyan            6
+    Graybox_CorruptionViolet          6
+distinct meshes (3):
+    Cube                              45
+    Cylinder                          6
+    GrayboxRock                       18

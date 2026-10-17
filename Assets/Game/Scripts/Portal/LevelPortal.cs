@@ -17,8 +17,9 @@ namespace JuegoTI.Portal
     {
         [Header("Destination")]
         [SerializeField] private string destinationScene = "Assets/Scenes/Level02_CorruptedRuins.unity";
-        [Tooltip("Authoritative clock floor applied by the transition service (1080 = 18:00). Never moves the clock backwards.")]
-        [SerializeField, Min(0)] private double advanceClockToAtLeast = 1080d;
+        [Tooltip("Local time of day the destination must present (540 = 09:00 Day). The transition advances the persistent " +
+            "absolute clock forward to the next occurrence of this time; it never moves the clock backwards.")]
+        [SerializeField, Min(0)] private double handoffLocalMinutes = 540d;
 
         [Header("Wiring")]
         [SerializeField] private WaveManager waveManager;
@@ -35,7 +36,7 @@ namespace JuegoTI.Portal
         public bool IsUnlocked { get; private set; }
         public bool HasConsumedEntry => consumedEntry;
         public string DestinationScene => destinationScene;
-        public double ClockFloor => advanceClockToAtLeast;
+        public double HandoffLocalMinutes => handoffLocalMinutes;
         public int UnlockCount { get; private set; }
         public int AcceptedEntryCount { get; private set; }
         public int RejectedLockedEntryCount { get; private set; }
@@ -106,9 +107,9 @@ namespace JuegoTI.Portal
 
             ApplyState(true);
             UnlockCount++;
-            int minutes = Mathf.RoundToInt((float)advanceClockToAtLeast);
             Debug.Log($"[Portal] Unlocked once after WaveManager completion; destination '{destinationScene}', " +
-                $"clock floor {minutes:00}:{(int)advanceClockToAtLeast % 60:00} ({advanceClockToAtLeast:F0} absolute minutes).", this);
+                $"handoff to the next {GameSession.FormatClock(handoffLocalMinutes)} " +
+                $"({handoffLocalMinutes:F0} local minutes).", this);
             StateChanged?.Invoke();
             return true;
         }
@@ -149,7 +150,7 @@ namespace JuegoTI.Portal
 
             // The transition service is the single arbiter of scene loads: it refuses an overlapping request.
             SceneTransitionService service = SceneTransitionService.GetOrCreate();
-            if (!service.BeginTransition(destinationScene, advanceClockToAtLeast, name))
+            if (!service.BeginTransition(destinationScene, handoffLocalMinutes, name))
             {
                 TransitionRefusalCount++;
                 Debug.LogWarning("[Portal] Transition request was refused; the portal stays enterable.", this);
