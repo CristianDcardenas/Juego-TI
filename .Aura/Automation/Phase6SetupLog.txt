@@ -1,0 +1,3 @@
+Phase 6 install
+scene Level01_CursedForest: portal built on the existing reservation, wired to WaveManager and GameHud.
+scene Level02_CorruptedRuins: no portal (final MVP scene); GameHud.finalLevel=true, portal=null.

@@ -1,0 +1,132 @@
+LevelRoot/Environment|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/Ground|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/Ground/ArenaGround_40x40m|(0, -0.3, 0)|(0, 0, 0, 1)|(40, 0.6, 40)|0|Library/unity default resources/Cube|BoxCollider/True/False/(0, 0, 0)/(1, 1, 1)
+LevelRoot/Environment/Boundaries|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/Boundaries/Boundary_N|(0, 0.8, 20)|(0, 0, 0, 1)|(41, 1.6, 1)|0|Library/unity default resources/Cube|BoxCollider/True/False/(0, 0, 0)/(1, 1, 1)
+LevelRoot/Environment/Boundaries/Boundary_S|(0, 0.8, -20)|(0, 0, 0, 1)|(41, 1.6, 1)|0|Library/unity default resources/Cube|BoxCollider/True/False/(0, 0, 0)/(1, 1, 1)
+LevelRoot/Environment/Boundaries/Boundary_W|(-20, 0.8, 0)|(0, 0, 0, 1)|(1, 1.6, 40)|0|Library/unity default resources/Cube|BoxCollider/True/False/(0, 0, 0)/(1, 1, 1)
+LevelRoot/Environment/Boundaries/Boundary_E|(20, 0.8, 0)|(0, 0, 0, 1)|(1, 1.6, 40)|0|Library/unity default resources/Cube|BoxCollider/True/False/(0, 0, 0)/(1, 1, 1)
+LevelRoot/Environment/ClearingPaths|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/ClearingPaths/ApproachPath|(0, 0.015, -7)|(0, 0, 0, 1)|(4, 0.03, 24)|0|Library/unity default resources/Cube
+LevelRoot/Environment/TreeSilhouettes|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/TreeSilhouettes/Tree_1|(-17, 0, -14)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/TreeSilhouettes/Tree_1/Trunk|(0, 2.9, 0)|(0, 0, 0, 1)|(0.65, 2.9, 0.65)|0|Library/unity default resources/Cylinder|CapsuleCollider/True/False/(0, 0, 0)/0,5/2
+LevelRoot/Environment/TreeSilhouettes/Tree_1/DeadBranch|(-0.7, 3.94400024, 0)|(0.120590478, -0.049950216, 0.379409552, 0.91597563)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_1/DeadBranch|(0.65, 4.44400024, 0)|(-0.150886565, 0.593492448, -0.392514944, 0.686244845)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_2|(-18, 0, -6)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/TreeSilhouettes/Tree_2/Trunk|(0, 3.30000019, 0)|(0, 0, 0, 1)|(0.65, 3.30000019, 0.65)|0|Library/unity default resources/Cylinder|CapsuleCollider/True/False/(0, 0, 0)/0,5/2
+LevelRoot/Environment/TreeSilhouettes/Tree_2/SparseCanopy|(0, 4.29, 0)|(0, 0, 0, 1)|(2.4, 3.8, 2.4)|0|Assets/Game/Models/GrayboxCanopy.asset/GrayboxCanopy
+LevelRoot/Environment/TreeSilhouettes/Tree_2/DeadBranch|(-0.7, 4.48800039, 0)|(0.120590478, -0.049950216, 0.379409552, 0.91597563)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_2/DeadBranch|(0.65, 4.98800039, 0)|(-0.150886565, 0.593492448, -0.392514944, 0.686244845)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_3|(-17, 0, 3)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/TreeSilhouettes/Tree_3/Trunk|(0, 3.7, 0)|(0, 0, 0, 1)|(0.65, 3.7, 0.65)|0|Library/unity default resources/Cylinder|CapsuleCollider/True/False/(0, 0, 0)/0,5/2
+LevelRoot/Environment/TreeSilhouettes/Tree_3/SparseCanopy|(0, 4.81, 0)|(0, 0, 0, 1)|(2.4, 3.8, 2.4)|0|Assets/Game/Models/GrayboxCanopy.asset/GrayboxCanopy
+LevelRoot/Environment/TreeSilhouettes/Tree_3/DeadBranch|(-0.7, 5.032, 0)|(0.120590478, -0.049950216, 0.379409552, 0.91597563)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_3/DeadBranch|(0.65, 5.532, 0)|(-0.150886565, 0.593492448, -0.392514944, 0.686244845)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_4|(-17, 0, 12)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/TreeSilhouettes/Tree_4/Trunk|(0, 4.1, 0)|(0, 0, 0, 1)|(0.65, 4.1, 0.65)|0|Library/unity default resources/Cylinder|CapsuleCollider/True/False/(0, 0, 0)/0,5/2
+LevelRoot/Environment/TreeSilhouettes/Tree_4/DeadBranch|(-0.7, 5.57599974, 0)|(0.120590478, -0.049950216, 0.379409552, 0.91597563)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_4/DeadBranch|(0.65, 6.07599974, 0)|(-0.150886565, 0.593492448, -0.392514944, 0.686244845)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_5|(-11, 0, 17)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/TreeSilhouettes/Tree_5/Trunk|(0, 2.9, 0)|(0, 0, 0, 1)|(0.65, 2.9, 0.65)|0|Library/unity default resources/Cylinder|CapsuleCollider/True/False/(0, 0, 0)/0,5/2
+LevelRoot/Environment/TreeSilhouettes/Tree_5/SparseCanopy|(0, 3.77, 0)|(0, 0, 0, 1)|(2.4, 3.8, 2.4)|0|Assets/Game/Models/GrayboxCanopy.asset/GrayboxCanopy
+LevelRoot/Environment/TreeSilhouettes/Tree_5/DeadBranch|(-0.7, 3.94400024, 0)|(0.120590478, -0.049950216, 0.379409552, 0.91597563)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_5/DeadBranch|(0.65, 4.44400024, 0)|(-0.150886565, 0.593492448, -0.392514944, 0.686244845)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_6|(-5, 0, 18)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/TreeSilhouettes/Tree_6/Trunk|(0, 3.30000019, 0)|(0, 0, 0, 1)|(0.65, 3.30000019, 0.65)|0|Library/unity default resources/Cylinder|CapsuleCollider/True/False/(0, 0, 0)/0,5/2
+LevelRoot/Environment/TreeSilhouettes/Tree_6/SparseCanopy|(0, 4.29, 0)|(0, 0, 0, 1)|(2.4, 3.8, 2.4)|0|Assets/Game/Models/GrayboxCanopy.asset/GrayboxCanopy
+LevelRoot/Environment/TreeSilhouettes/Tree_6/DeadBranch|(-0.7, 4.48800039, 0)|(0.120590478, -0.049950216, 0.379409552, 0.91597563)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_6/DeadBranch|(0.65, 4.98800039, 0)|(-0.150886565, 0.593492448, -0.392514944, 0.686244845)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_7|(6, 0, 18)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/TreeSilhouettes/Tree_7/Trunk|(0, 3.7, 0)|(0, 0, 0, 1)|(0.65, 3.7, 0.65)|0|Library/unity default resources/Cylinder|CapsuleCollider/True/False/(0, 0, 0)/0,5/2
+LevelRoot/Environment/TreeSilhouettes/Tree_7/DeadBranch|(-0.7, 5.032, 0)|(0.120590478, -0.049950216, 0.379409552, 0.91597563)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_7/DeadBranch|(0.65, 5.532, 0)|(-0.150886565, 0.593492448, -0.392514944, 0.686244845)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_8|(13, 0, 17)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/TreeSilhouettes/Tree_8/Trunk|(0, 4.1, 0)|(0, 0, 0, 1)|(0.65, 4.1, 0.65)|0|Library/unity default resources/Cylinder|CapsuleCollider/True/False/(0, 0, 0)/0,5/2
+LevelRoot/Environment/TreeSilhouettes/Tree_8/SparseCanopy|(0, 5.32999945, 0)|(0, 0, 0, 1)|(2.4, 3.8, 2.4)|0|Assets/Game/Models/GrayboxCanopy.asset/GrayboxCanopy
+LevelRoot/Environment/TreeSilhouettes/Tree_8/DeadBranch|(-0.7, 5.57599974, 0)|(0.120590478, -0.049950216, 0.379409552, 0.91597563)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_8/DeadBranch|(0.65, 6.07599974, 0)|(-0.150886565, 0.593492448, -0.392514944, 0.686244845)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_9|(18, 0, 10)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/TreeSilhouettes/Tree_9/Trunk|(0, 2.9, 0)|(0, 0, 0, 1)|(0.65, 2.9, 0.65)|0|Library/unity default resources/Cylinder|CapsuleCollider/True/False/(0, 0, 0)/0,5/2
+LevelRoot/Environment/TreeSilhouettes/Tree_9/SparseCanopy|(0, 3.77, 0)|(0, 0, 0, 1)|(2.4, 3.8, 2.4)|0|Assets/Game/Models/GrayboxCanopy.asset/GrayboxCanopy
+LevelRoot/Environment/TreeSilhouettes/Tree_9/DeadBranch|(-0.7, 3.94400024, 0)|(0.120590478, -0.049950216, 0.379409552, 0.91597563)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_9/DeadBranch|(0.65, 4.44400024, 0)|(-0.150886565, 0.593492448, -0.392514944, 0.686244845)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_10|(17, 0, 1)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/TreeSilhouettes/Tree_10/Trunk|(0, 3.30000019, 0)|(0, 0, 0, 1)|(0.65, 3.30000019, 0.65)|0|Library/unity default resources/Cylinder|CapsuleCollider/True/False/(0, 0, 0)/0,5/2
+LevelRoot/Environment/TreeSilhouettes/Tree_10/DeadBranch|(-0.7, 4.48800039, 0)|(0.120590478, -0.049950216, 0.379409552, 0.91597563)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_10/DeadBranch|(0.65, 4.98800039, 0)|(-0.150886565, 0.593492448, -0.392514944, 0.686244845)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_11|(18, 0, -8)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/TreeSilhouettes/Tree_11/Trunk|(0, 3.7, 0)|(0, 0, 0, 1)|(0.65, 3.7, 0.65)|0|Library/unity default resources/Cylinder|CapsuleCollider/True/False/(0, 0, 0)/0,5/2
+LevelRoot/Environment/TreeSilhouettes/Tree_11/SparseCanopy|(0, 4.81, 0)|(0, 0, 0, 1)|(2.4, 3.8, 2.4)|0|Assets/Game/Models/GrayboxCanopy.asset/GrayboxCanopy
+LevelRoot/Environment/TreeSilhouettes/Tree_11/DeadBranch|(-0.7, 5.032, 0)|(0.120590478, -0.049950216, 0.379409552, 0.91597563)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_11/DeadBranch|(0.65, 5.532, 0)|(-0.150886565, 0.593492448, -0.392514944, 0.686244845)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_12|(15, 0, -16)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/TreeSilhouettes/Tree_12/Trunk|(0, 4.1, 0)|(0, 0, 0, 1)|(0.65, 4.1, 0.65)|0|Library/unity default resources/Cylinder|CapsuleCollider/True/False/(0, 0, 0)/0,5/2
+LevelRoot/Environment/TreeSilhouettes/Tree_12/SparseCanopy|(0, 5.32999945, 0)|(0, 0, 0, 1)|(2.4, 3.8, 2.4)|0|Assets/Game/Models/GrayboxCanopy.asset/GrayboxCanopy
+LevelRoot/Environment/TreeSilhouettes/Tree_12/DeadBranch|(-0.7, 5.57599974, 0)|(0.120590478, -0.049950216, 0.379409552, 0.91597563)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_12/DeadBranch|(0.65, 6.07599974, 0)|(-0.150886565, 0.593492448, -0.392514944, 0.686244845)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_13|(-10, 0, -18)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/TreeSilhouettes/Tree_13/Trunk|(0, 2.9, 0)|(0, 0, 0, 1)|(0.65, 2.9, 0.65)|0|Library/unity default resources/Cylinder|CapsuleCollider/True/False/(0, 0, 0)/0,5/2
+LevelRoot/Environment/TreeSilhouettes/Tree_13/DeadBranch|(-0.7, 3.94400024, 0)|(0.120590478, -0.049950216, 0.379409552, 0.91597563)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/TreeSilhouettes/Tree_13/DeadBranch|(0.65, 4.44400024, 0)|(-0.150886565, 0.593492448, -0.392514944, 0.686244845)|(0.18, 1.1, 0.18)|0|Library/unity default resources/Cylinder
+LevelRoot/Environment/RockSilhouettes|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/RockSilhouettes/PerimeterRock_0|(-18, 1.2, -15)|(0, 0, 0, 1)|(3, 2.4, 3.5)|0|Assets/Game/Models/GrayboxRock.asset/GrayboxRock|BoxCollider/True/False/(0, 0, 0)/(0.78, 0.75, 0.78)
+LevelRoot/Environment/RockSilhouettes/PerimeterRock_1|(-18, 1.2, -9)|(0, 0, 0, 1)|(3, 2.4, 3.5)|0|Assets/Game/Models/GrayboxRock.asset/GrayboxRock|BoxCollider/True/False/(0, 0, 0)/(0.78, 0.75, 0.78)
+LevelRoot/Environment/RockSilhouettes/PerimeterRock_2|(-18, 1.2, -3)|(0, 0, 0, 1)|(3, 2.4, 3.5)|0|Assets/Game/Models/GrayboxRock.asset/GrayboxRock|BoxCollider/True/False/(0, 0, 0)/(0.78, 0.75, 0.78)
+LevelRoot/Environment/RockSilhouettes/PerimeterRock_3|(-18, 1.2, 3)|(0, 0, 0, 1)|(3, 2.4, 3.5)|0|Assets/Game/Models/GrayboxRock.asset/GrayboxRock|BoxCollider/True/False/(0, 0, 0)/(0.78, 0.75, 0.78)
+LevelRoot/Environment/RockSilhouettes/PerimeterRock_4|(-18, 1.2, 9)|(0, 0, 0, 1)|(3, 2.4, 3.5)|0|Assets/Game/Models/GrayboxRock.asset/GrayboxRock|BoxCollider/True/False/(0, 0, 0)/(0.78, 0.75, 0.78)
+LevelRoot/Environment/RockSilhouettes/PerimeterRock_5|(-18, 1.2, 15)|(0, 0, 0, 1)|(3, 2.4, 3.5)|0|Assets/Game/Models/GrayboxRock.asset/GrayboxRock|BoxCollider/True/False/(0, 0, 0)/(0.78, 0.75, 0.78)
+LevelRoot/Environment/RockSilhouettes/PerimeterRock_6|(18, 1.2, -15)|(0, 0, 0, 1)|(3, 2.4, 3.5)|0|Assets/Game/Models/GrayboxRock.asset/GrayboxRock|BoxCollider/True/False/(0, 0, 0)/(0.78, 0.75, 0.78)
+LevelRoot/Environment/RockSilhouettes/PerimeterRock_7|(18, 1.2, -9)|(0, 0, 0, 1)|(3, 2.4, 3.5)|0|Assets/Game/Models/GrayboxRock.asset/GrayboxRock|BoxCollider/True/False/(0, 0, 0)/(0.78, 0.75, 0.78)
+LevelRoot/Environment/RockSilhouettes/PerimeterRock_8|(18, 1.2, -3)|(0, 0, 0, 1)|(3, 2.4, 3.5)|0|Assets/Game/Models/GrayboxRock.asset/GrayboxRock|BoxCollider/True/False/(0, 0, 0)/(0.78, 0.75, 0.78)
+LevelRoot/Environment/RockSilhouettes/PerimeterRock_9|(18, 1.2, 3)|(0, 0, 0, 1)|(3, 2.4, 3.5)|0|Assets/Game/Models/GrayboxRock.asset/GrayboxRock|BoxCollider/True/False/(0, 0, 0)/(0.78, 0.75, 0.78)
+LevelRoot/Environment/RockSilhouettes/PerimeterRock_10|(18, 1.2, 9)|(0, 0, 0, 1)|(3, 2.4, 3.5)|0|Assets/Game/Models/GrayboxRock.asset/GrayboxRock|BoxCollider/True/False/(0, 0, 0)/(0.78, 0.75, 0.78)
+LevelRoot/Environment/RockSilhouettes/PerimeterRock_11|(18, 1.2, 15)|(0, 0, 0, 1)|(3, 2.4, 3.5)|0|Assets/Game/Models/GrayboxRock.asset/GrayboxRock|BoxCollider/True/False/(0, 0, 0)/(0.78, 0.75, 0.78)
+LevelRoot/Environment/LowCover|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/LowCover/BoulderCover_W|(-6, 0.65, -2)|(0, 0, 0, 1)|(4, 1.3, 2.8)|0|Assets/Game/Models/GrayboxRock.asset/GrayboxRock|BoxCollider/True/False/(0, 0, 0)/(0.78, 0.75, 0.78)
+LevelRoot/Environment/LowCover/BoulderCover_NE|(8, 0.7, 7)|(0, 0, 0, 1)|(3.8, 1.4, 2.8)|0|Assets/Game/Models/GrayboxRock.asset/GrayboxRock|BoxCollider/True/False/(0, 0, 0)/(0.78, 0.75, 0.78)
+LevelRoot/Environment/LowCover/FallenTrunkCover_E|(7, 0.55, -7)|(0, 0.190809011, 0, 0.9816272)|(4.5, 1.1, 1.2)|0|Library/unity default resources/Cube|BoxCollider/True/False/(0, 0, 0)/(1, 1, 1)
+LevelRoot/Environment/LowCover/FallenTrunkCover_NW|(-7, 0.55, 9)|(0, -0.2419219, 0, 0.9702957)|(4, 1.1, 1.1)|0|Library/unity default resources/Cube|BoxCollider/True/False/(0, 0, 0)/(1, 1, 1)
+LevelRoot/Environment/CursedBoundaryStones|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Environment/CursedBoundaryStones/StandingStone_0|(12, 1.5, 13)|(0, 0, 0.06975647, 0.9975641)|(0.65, 3, 0.65)|0|Library/unity default resources/Cube|BoxCollider/True/False/(0, 0, 0)/(1, 1, 1)
+LevelRoot/Environment/CursedBoundaryStones/MutedCurseMark_0|(12, 1.7, 12.65)|(0, 0, 0, 1)|(0.13, 0.6, 0.04)|0|Library/unity default resources/Cube
+LevelRoot/Environment/CursedBoundaryStones/StandingStone_1|(13.4, 1.5, 12)|(0, 0, 0.008726535, 0.9999619)|(0.65, 3, 0.65)|0|Library/unity default resources/Cube|BoxCollider/True/False/(0, 0, 0)/(1, 1, 1)
+LevelRoot/Environment/CursedBoundaryStones/MutedCurseMark_1|(13.4, 1.7, 11.65)|(0, 0, 0, 1)|(0.13, 0.6, 0.04)|0|Library/unity default resources/Cube
+LevelRoot/Environment/CursedBoundaryStones/StandingStone_2|(14.8, 1.5, 11)|(0, 0, -0.05233596, 0.9986295)|(0.65, 3, 0.65)|0|Library/unity default resources/Cube|BoxCollider/True/False/(0, 0, 0)/(1, 1, 1)
+LevelRoot/Environment/CursedBoundaryStones/MutedCurseMark_2|(14.8, 1.7, 10.65)|(0, 0, 0, 1)|(0.13, 0.6, 0.04)|0|Library/unity default resources/Cube
+LevelRoot/FutureGameplayMarkers|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/FutureGameplayMarkers/PlayerSpawn|(0, 0.05, -13)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/FutureGameplayMarkers/EnemySpawns|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/FutureGameplayMarkers/EnemySpawns/EnemySpawn_1|(-15, 0, 13)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/FutureGameplayMarkers/EnemySpawns/EnemySpawn_2|(0, 0, 16)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/FutureGameplayMarkers/EnemySpawns/EnemySpawn_3|(15, 0, 10)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/FutureGameplayMarkers/EnemySpawns/EnemySpawn_4|(-16, 0, -3)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY|(0, 0, 16.7)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/PortalReservationPad|(0, 0.06, 0)|(0, 0, 0, 1)|(4, 0.12, 3)|0|Library/unity default resources/Cube|BoxCollider/True/False/(0, 0, 0)/(1, 1, 1)
+LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/ReservedFrame_Left|(-1.7, 1.7, 0)|(0, 0, 0, 1)|(0.45, 3.4, 0.5)|0|Library/unity default resources/Cube|BoxCollider/True/False/(0, 0, 0)/(1, 1, 1)
+LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/ReservedFrame_Right|(1.7, 1.7, 0)|(0, 0, 0, 1)|(0.45, 3.4, 0.5)|0|Library/unity default resources/Cube|BoxCollider/True/False/(0, 0, 0)/(1, 1, 1)
+LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/ReservedFrame_Top|(0, 3.45, 0)|(0, 0, 0, 1)|(3.85, 0.45, 0.5)|0|Library/unity default resources/Cube|BoxCollider/True/False/(0, 0, 0)/(1, 1, 1)
+LevelRoot/FutureGameplayMarkers/FuturePortalLocation_NO_FUNCTIONALITY/ReservedLocationStripe|(0, 0.13, -1)|(0, 0, 0, 1)|(2.8, 0.04, 0.18)|0|Library/unity default resources/Cube
+LevelRoot/Lighting|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Lighting/Sun|(0, 0, 0)|(0.387911648, -0.27470842, 0.122308068, 0.8712638)|(1, 1, 1)|0
+LevelRoot/Phase2Preview_ONLY_NoPlayerController|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)|0
+LevelRoot/Phase2Preview_ONLY_NoPlayerController/PreviewCamera|(0, 4.8, -18)|(0.06325382, 0, 0, 0.9979975)|(1, 1, 1)|0|camera:76/0,15/160
+LevelRoot/Portal|(0, 0, 16.7)|(0, 0, 0, 1)|(1, 1, 1)|2
+LevelRoot/Portal/LockedVisual|(0, 1.645, 0)|(0, 0, 0, 1)|(2.9, 3.05, 0.14)|2|Library/unity default resources/Cube|BoxCollider/True/False/(0, 0, 0)/(1, 1, 1)
+LevelRoot/Portal/UnlockedVisual|(0, 1.62, 0)|(0, 0, 0, 1)|(2.86, 3, 0.1)|2|Library/unity default resources/Cube
+LevelRoot/Portal/UnlockedVisual/Filament_0|(-0.7, 0, 0)|(0, 0, 0.06975647, 0.9975641)|(0.05, 2.8, 0.05)|2|Library/unity default resources/Cube
+LevelRoot/Portal/UnlockedVisual/Filament_1|(0, 0, 0)|(0, 0, -0.05233596, 0.9986295)|(0.05, 2.8, 0.05)|2|Library/unity default resources/Cube
+LevelRoot/Portal/UnlockedVisual/Filament_2|(0.7, 0, 0)|(0, 0, 0.0436193869, 0.999048233)|(0.05, 2.8, 0.05)|2|Library/unity default resources/Cube
+LevelRoot/Portal/UnlockedVisual/EnergyLight|(0, 0, -0.3)|(0, 0, 0, 1)|(1, 1, 1)|2
+LevelRoot/Portal/EntryTrigger|(0, 0, 0)|(0, 0, 0, 1)|(1, 1, 1)|2|BoxCollider/False/True/(0, 1.55, -0.5)/(2.7, 3, 1.8)
+settings=Assets/Game/Config/DayNightSettings.asset
+skyboxTemplate=Assets/Game/Materials/GrayboxSky.mat
+inputActions=Assets/InputSystem_Actions.inputactions
+minutesPerRealSecond=4.25
+progressionCeiling=1050
+accelerationMultiplier=8
+editorColdStartMinutes=0
+ambientMultiplier=1
+fogMultiplier=1
+sunlightMultiplier=1
+RGBA(1, 1, 1, 1)

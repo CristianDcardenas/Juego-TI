@@ -1,0 +1,29 @@
+PASS
+PASS: Level01_CursedForest: runtime counts verified — 1 player, 1 camera, 1 AudioListener, 1 GameSession, 1 WaveManager, 8 owned input actions, no duplicate ownership.
+PASS: Level01_CursedForest: WaveManager configuration verified (Waves: 3/4/5, spawnDelay: 1.5s, interWaveDelay: 6.0s, maxAlive: 5, 4 valid NavMesh spawn markers).
+PASS: Level01: one authored LevelPortal on the approved reservation, locked at boot (dormant barrier active with its solid collider, energy surface hidden, entry trigger disabled, layer 2) and HUD shows 'PORTAL LOCKED'.
+PASS: Evidence .Aura/Automation/Phase6Screenshots/Level01_CursedForest_Portal_Locked.png (Day, 540,0 min, HUD 'WAVE 1/3 / ENEMIES: 1 / PORTAL LOCKED').
+PASS: Level01: the locked portal physically blocked the player (closest approach -0,46 m before the doorway plane) and loaded nothing — 0 accepted entries, 0 started transitions, the entry trigger stayed disabled, and the HUD kept showing 'PORTAL LOCKED'.
+PASS: Level01_CursedForest: runtime counts verified — 1 player, 1 camera, 1 AudioListener, 1 GameSession, 1 WaveManager, 8 owned input actions, no duplicate ownership.
+PASS: Level01_CursedForest Wave 1: spawned exactly 3 enemies; the portal stayed locked.
+PASS: Level01_CursedForest Wave 2: spawned exactly 4 enemies; the portal stayed locked.
+PASS: Level01_CursedForest Wave 3: spawned exactly 5 enemies; the portal stayed locked.
+PASS: Level01_CursedForest: all 12 enemies defeated through the real HitscanWeapon path; one completion event; HUD shows 'WAVE 3/3 / AREA CLEARED'.
+PASS: Level01_CursedForest: wave completion unlocked the portal exactly once (UnlockCount=1) — dormant barrier hidden, energy surface shown, entry trigger enabled, no entry consumed.
+PASS: Level01 unlocked visual: energy surface emissive (keyword on, emission 1,000) while the dormant barrier stays at 0,018; energy light enabled and unshadowed; HUD shows 'PORTAL OPEN'.
+PASS: Evidence .Aura/Automation/Phase6Screenshots/Level01_CursedForest_Portal_Unlocked.png (Day, 540,0 min, HUD 'WAVE 3/3 / AREA CLEARED / PORTAL OPEN').
+PASS: Level01: a non-player probe (kinematic Rigidbody, solid collider, no PlayerHealth) sat inside the enabled entry volume for 1.5s and was refused — 0 accepted entries, 0 transitions, 0 scene loads. The same trigger accepts the living player in the next step, which proves the volume itself is live.
+PASS: Level01: the unlocked portal accepted exactly one living player entry (UnlockCount=1, AcceptedEntryCount=1), disabled its own trigger immediately, and the HUD switched to 'PORTAL ENTERED'.
+PASS: Level01 -> Level02: one portal entry produced exactly one transition (controller 'Portal'), clock 540,00 -> floor 1080 applied before the load, frozen at 1080 across the 0,304s fade-out while T was held, arriving at 1080; full-screen fade peaked at 1,000.
+PASS: Level02 arrival: one scene loaded, the same GameSession with CurrentLevel='Level02_CorruptedRuins' and clock 1080,00 (>= 1080, never reset), one camera and AudioListener, eight enabled input actions, control restored.
+PASS: Level02 after the portal load advanced at 12,00 game-min/s with T held (1.50 normal, 12.00 boosted), so the handed-off clock is driven by the destination scene's own presenter at its own rate.
+PASS: Level02_CorruptedRuins: runtime counts verified — 1 player, 1 camera, 1 AudioListener, 1 GameSession, 1 WaveManager, 8 owned input actions, no duplicate ownership.
+PASS: Level02: no portal and no portal panel; the MVP completion banner stays hidden until the level is cleared.
+PASS: Level02_CorruptedRuins Wave 1: spawned exactly 3 enemies.
+PASS: Level02_CorruptedRuins Wave 2: spawned exactly 4 enemies.
+PASS: Level02_CorruptedRuins Wave 3: spawned exactly 5 enemies.
+PASS: Level02_CorruptedRuins: all 12 enemies defeated through the real HitscanWeapon path; one completion event; HUD shows 'WAVE 3/3 / AREA CLEARED'.
+PASS: Evidence .Aura/Automation/Phase6Screenshots/Level02_CorruptedRuins_Completion_Banner.png (Sunset, 1090,6 min, HUD 'WAVE 3/3 / AREA CLEARED / ').
+PASS: Level02 final-level end state: 'DEMO COMPLETE / MVP COMPLETADO' shown exactly once after all 12 enemies, with no portal, no portal panel, and a stable single completion event.
+PASS: Phase 6 loop complete: locked portal blocks and never loads, wave completion unlocks exactly once, non-player contact is refused, one living player entry drives one 18:00 handoff under held T, and Level02 reaches its final-level end state exactly once.
+PASS: Time.timeScale stayed 1 and Time.fixedDeltaTime stayed 0.0199999921 for the whole run; no runtime errors or exceptions were produced. Warnings observed: Account API did not become accessible within 30 seconds. This may be due to network issues or editor focus.
