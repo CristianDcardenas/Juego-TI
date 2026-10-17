@@ -1,0 +1,7 @@
+PASS: 33 protected Phase1/2/2.1 sources/config/materials/meshes/render settings/input meta byte-identical.
+PASS: BasicEnemy prefab and EnemyConfig_BasicEnemy (75 HP, 3 m/s, 60 m, 1.6 m, 10 dmg, 1 s) unchanged.
+PASS: portal materials exist and separate dormant (emission 0,018) from active (emission 1,000) states.
+PASS: Level01 one authored LevelPortal on the approved reservation ((0.00, 0.00, 16.70)), locked state active, trigger disabled, Level02 destination, 1080 clock floor, WaveManager + HUD wired.
+PASS: Level01_CursedForest arena/lighting/clock/NavMesh signature byte-identical to the approved Phase 5 baseline (125 records), one player/camera/listener, no stale enemies.
+PASS: Level02 contains no portal (no third level exists); GameHud.finalLevel=true provides the restrained MVP end state.
+PASS: Level02_CorruptedRuins arena/lighting/clock/NavMesh signature byte-identical to the approved Phase 5 baseline (115 records), one player/camera/listener, no stale enemies.

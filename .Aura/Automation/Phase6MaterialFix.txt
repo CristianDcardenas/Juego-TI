@@ -1,0 +1,15 @@
+Phase 6 portal material emission repair
+editor playing: False | compiling: False
+
+Portal_Energy_Locked.mat
+  before: IsKeywordEnabled(_EMISSION)=False shaderKeywords=[] giFlags=0 base=RGBA(0.045, 0.042, 0.065, 1.000) emission=RGBA(0.010, 0.008, 0.018, 1.000) shader=Universal Render Pipeline/Lit
+  step 1 in memory: IsKeywordEnabled(_EMISSION)=True shaderKeywords=[_EMISSION] giFlags=1 base=RGBA(0.045, 0.042, 0.065, 1.000) emission=RGBA(0.010, 0.008, 0.018, 1.000) shader=Universal Render Pipeline/Lit
+  step 1 after disk round trip: IsKeywordEnabled(_EMISSION)=True shaderKeywords=[_EMISSION] giFlags=1 base=RGBA(0.045, 0.042, 0.065, 1.000) emission=RGBA(0.010, 0.008, 0.018, 1.000) shader=Universal Render Pipeline/Lit
+  RESULT: _EMISSION persists via EnableKeyword + SaveAssets + reimport.
+
+Portal_Energy_Unlocked.mat
+  before: IsKeywordEnabled(_EMISSION)=False shaderKeywords=[] giFlags=0 base=RGBA(0.300, 0.140, 0.550, 1.000) emission=RGBA(0.620, 0.350, 1.000, 1.000) shader=Universal Render Pipeline/Lit
+  step 1 in memory: IsKeywordEnabled(_EMISSION)=True shaderKeywords=[_EMISSION] giFlags=1 base=RGBA(0.300, 0.140, 0.550, 1.000) emission=RGBA(0.620, 0.350, 1.000, 1.000) shader=Universal Render Pipeline/Lit
+  step 1 after disk round trip: IsKeywordEnabled(_EMISSION)=True shaderKeywords=[_EMISSION] giFlags=1 base=RGBA(0.300, 0.140, 0.550, 1.000) emission=RGBA(0.620, 0.350, 1.000, 1.000) shader=Universal Render Pipeline/Lit
+  RESULT: _EMISSION persists via EnableKeyword + SaveAssets + reimport.
+

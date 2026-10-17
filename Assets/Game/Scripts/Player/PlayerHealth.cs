@@ -42,6 +42,13 @@ namespace JuegoTI.Player
         public void RetryCurrentLevel()
         {
             if (!IsDead || RetryInProgress) return;
+            // A portal scene transition already owns the scene load; a second overlapping request is refused
+            // so exactly one LoadSceneAsync can ever be in flight.
+            if (SceneTransitionService.IsTransitioning)
+            {
+                Debug.Log("[Player] Retry ignored: a scene transition is already loading the next scene.", this);
+                return;
+            }
             string path = gameObject.scene.path;
             if (!Application.CanStreamedLevelBeLoaded(path))
             {

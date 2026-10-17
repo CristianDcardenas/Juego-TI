@@ -1,5 +1,6 @@
 using JuegoTI.Game;
 using JuegoTI.Player;
+using JuegoTI.Portal;
 using JuegoTI.Waves;
 using JuegoTI.World;
 using UnityEngine;
@@ -14,9 +15,12 @@ namespace JuegoTI.UI
         [SerializeField] private PlayerHealth health;
         [SerializeField] private DayNightCycle clock;
         [SerializeField] private WaveManager waveManager;
+        [SerializeField] private LevelPortal portal;
+        [Tooltip("True only in the final MVP scene; shows the restrained end-of-demo banner once every wave is cleared.")]
+        [SerializeField] private bool finalLevel;
         [SerializeField] private Font font;
-        private Text healthText, clockText, stateText, waveTitleText, waveDetailText;
-        private GameObject deathOverlay, crosshair, wavePanel;
+        private Text healthText, clockText, stateText, waveTitleText, waveDetailText, portalText, completionTitleText, completionDetailText;
+        private GameObject deathOverlay, crosshair, wavePanel, portalPanel, completionBanner;
         private float nextRefresh;
         public string DisplayedHealth => healthText != null ? healthText.text : "";
         public string DisplayedClock => clockText != null ? clockText.text : "";
@@ -27,6 +31,13 @@ namespace JuegoTI.UI
             ? (string.IsNullOrEmpty(DisplayedWaveDetail) ? DisplayedWaveTitle : $"{DisplayedWaveTitle}\n{DisplayedWaveDetail}")
             : "";
         public bool DeathVisible => deathOverlay != null && deathOverlay.activeSelf;
+        public string DisplayedPortalState => portalPanel != null && portalPanel.activeSelf && portalText != null ? portalText.text : "";
+        public bool PortalPanelVisible => portalPanel != null && portalPanel.activeSelf;
+        public LevelPortal Portal => portal;
+        public bool FinalLevel => finalLevel;
+        public bool CompletionVisible => completionBanner != null && completionBanner.activeSelf;
+        public string DisplayedCompletionTitle => completionTitleText != null ? completionTitleText.text : "";
+        public string DisplayedCompletionDetail => completionDetailText != null ? completionDetailText.text : "";
 
         private void Awake()
         {
@@ -45,12 +56,22 @@ namespace JuegoTI.UI
             wavePanel = waveRect.gameObject;
             waveTitleText = Label("WaveTitle", waveRect, "WAVE 1/3", 18, new Vector2(16,-10), new Vector2(190,26), new Color(.65f,.84f,.87f));
             waveDetailText = Label("WaveDetail", waveRect, "ENEMIES: 0", 22, new Vector2(16,-38), new Vector2(190,30), Color.white);
+            RectTransform portalRect = Panel("PortalPanel", root, new Vector2(0,1), new Vector2(0,1), new Vector2(24,-200), new Vector2(220,54), new Color(.025f,.035f,.055f,.9f));
+            portalPanel = portalRect.gameObject;
+            portalText = Label("PortalState", portalRect, "PORTAL LOCKED", 18, new Vector2(16,-13), new Vector2(190,30), new Color(.95f,.62f,.5f));
             RectTransform right = Panel("ClockPanel", root, new Vector2(1,1), new Vector2(1,1), new Vector2(-24,-24), new Vector2(220,82), new Color(.025f,.035f,.055f,.9f));
             clockText = Label("GlobalTime", right, "09:00", 30, new Vector2(16,-7), new Vector2(190,42), Color.white);
             stateText = Label("DayState", right, "Day", 16, new Vector2(16,-50), new Vector2(190,24), new Color(.65f,.84f,.87f));
             RectTransform hint = Panel("TimeHint", root, new Vector2(.5f,0), new Vector2(.5f,0), new Vector2(0,22), new Vector2(370,38), new Color(.025f,.035f,.055f,.9f));
             Text instructions = Label("Instruction", hint, "Mantén T para acelerar el tiempo", 18, new Vector2(10,-4), new Vector2(350,30), Color.white);
             instructions.alignment = TextAnchor.MiddleCenter;
+            RectTransform banner = Panel("CompletionBanner", root, new Vector2(.5f,1), new Vector2(.5f,1), new Vector2(0,-24), new Vector2(420,84), new Color(.03f,.05f,.045f,.92f));
+            completionBanner = banner.gameObject;
+            completionTitleText = Label("CompletionTitle", banner, "DEMO COMPLETE", 28, new Vector2(20,-8), new Vector2(380,38), new Color(.6f,1f,.7f));
+            completionTitleText.alignment = TextAnchor.MiddleCenter;
+            completionDetailText = Label("CompletionDetail", banner, "MVP COMPLETADO", 18, new Vector2(20,-46), new Vector2(380,28), new Color(.65f,.84f,.87f));
+            completionDetailText.alignment = TextAnchor.MiddleCenter;
+            completionBanner.SetActive(false);
             var cross = new GameObject("Crosshair", typeof(RectTransform)); cross.transform.SetParent(root, false); cross.layer = 5;
             var cr = cross.GetComponent<RectTransform>(); cr.anchorMin = cr.anchorMax = cr.pivot = new Vector2(.5f,.5f); cr.anchoredPosition = Vector2.zero; cr.sizeDelta = Vector2.zero;
             crosshair = cross;
@@ -70,13 +91,16 @@ namespace JuegoTI.UI
             health.HealthChanged += RefreshHealth;
             health.Died += ShowDeath;
             if (waveManager != null) waveManager.StateChanged += RefreshWave;
+            if (portal != null) portal.StateChanged += RefreshPortal;
         }
         private void Start()
         {
             if (clock == null) clock = GetComponent<FpsInput>().Clock;
             BindWaveManager();
+            BindPortal();
             RefreshClock();
             RefreshWave();
+            RefreshPortal();
         }
         private void Update()
         {
@@ -84,6 +108,7 @@ namespace JuegoTI.UI
             {
                 RefreshClock();
                 RefreshWave();
+                RefreshPortal();
                 nextRefresh = Time.unscaledTime + .1f;
             }
         }
@@ -101,6 +126,22 @@ namespace JuegoTI.UI
             {
                 waveManager.StateChanged -= RefreshWave;
                 waveManager.StateChanged += RefreshWave;
+            }
+        }
+        private void BindPortal()
+        {
+            if (portal == null)
+            {
+                foreach (GameObject root in gameObject.scene.GetRootGameObjects())
+                {
+                    portal = root.GetComponentInChildren<LevelPortal>(true);
+                    if (portal != null) break;
+                }
+            }
+            if (portal != null)
+            {
+                portal.StateChanged -= RefreshPortal;
+                portal.StateChanged += RefreshPortal;
             }
         }
         public void RefreshClock()
@@ -137,6 +178,33 @@ namespace JuegoTI.UI
                 waveTitleText.text = $"WAVE {waveNum}/{waveManager.TotalWaveCount}";
                 waveDetailText.text = $"ENEMIES: {waveManager.EnemiesAlive}";
             }
+            RefreshCompletion();
+        }
+        public void RefreshPortal()
+        {
+            if (portalPanel == null) return;
+            if (portal == null) BindPortal();
+            if (portal == null)
+            {
+                portalPanel.SetActive(false);
+                RefreshCompletion();
+                return;
+            }
+            portalPanel.SetActive(true);
+            bool unlocked = portal.IsUnlocked;
+            string value = portal.HasConsumedEntry ? "PORTAL ENTERED" : unlocked ? "PORTAL OPEN" : "PORTAL LOCKED";
+            if (portalText.text != value)
+            {
+                portalText.text = value;
+                portalText.color = unlocked ? new Color(.62f,1f,.72f) : new Color(.95f,.62f,.5f);
+            }
+            RefreshCompletion();
+        }
+        private void RefreshCompletion()
+        {
+            if (completionBanner == null) return;
+            bool visible = finalLevel && waveManager != null && waveManager.AllWavesCompleted;
+            if (completionBanner.activeSelf != visible) completionBanner.SetActive(visible);
         }
         private void RefreshHealth(float value, float maximum) { if (healthText != null) healthText.text = $"{Mathf.CeilToInt(value)} / {Mathf.CeilToInt(maximum)}"; }
         private void ShowDeath() { deathOverlay.SetActive(true); crosshair.SetActive(false); }
@@ -144,6 +212,7 @@ namespace JuegoTI.UI
         {
             if (health != null) { health.HealthChanged -= RefreshHealth; health.Died -= ShowDeath; }
             if (waveManager != null) waveManager.StateChanged -= RefreshWave;
+            if (portal != null) portal.StateChanged -= RefreshPortal;
         }
         private RectTransform Panel(string name, RectTransform parent, Vector2 anchor, Vector2 pivot, Vector2 position, Vector2 size, Color color)
         {
