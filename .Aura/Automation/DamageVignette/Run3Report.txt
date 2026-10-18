@@ -1,0 +1,15 @@
+--- Level01: real enemy attack test ---
+scene=Level01_CursedForest
+canvas sorting order (DamageVignetteCanvas)=19 | HUD canvas=20
+maxHealth=100 hp=100
+enemies with an acquired target: 1
+player moved next to enemy 'BasicEnemy_W1_1' at (-13.95, 0.07, 12.79); player now (-13.95, 0.17, 13.99)
+ENEMY DAMAGE: hp 100 -> 90  vignette alpha=0,013  (frame 83)
+t+1s: hp=90 alpha=0,362
+t+3s: hp=80 alpha=0,288
+enemy damage total: 20 hp; attacks landed=yes
+--- switching to Level02 ---
+Level02 scene=Level02_CorruptedRuins hp=100
+Level02 hit 25 -> hp=75
+Level02 peak alpha=0,261 (expect ~0.573)
+Level02 settled alpha=0,286

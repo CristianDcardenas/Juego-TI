@@ -1,0 +1,5 @@
+Level02 loaded: scene=Level02_CorruptedRuins hp=100 max=100
+vignette canvas order=19 | components on player=1
+applied 25 damage -> hp=75
+peak alpha in Level02 = 0,573 at frame 72 (25 damage expects 0.573); alpha now=0,000 hp=75
+frames sampled=140

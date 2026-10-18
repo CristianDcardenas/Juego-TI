@@ -1113,6 +1113,7 @@ GameObject:
   - component: {fileID: 6678816044787115122}
   - component: {fileID: 328068664508700239}
   - component: {fileID: 8261913052275280054}
+  - component: {fileID: 4050490170796201439}
   m_Layer: 10
   m_Name: Player
   m_TagString: Untagged
@@ -1248,6 +1249,19 @@ MonoBehaviour:
   portal: {fileID: 0}
   finalLevel: 0
   font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &4050490170796201439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6533210074035121709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d361604658247054a98d5bdebfa53c33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JuegoTI.UI.DamageVignette
+  health: {fileID: 5361147896857930876}
 --- !u!1 &7983381761094092624
 GameObject:
   m_ObjectHideFlags: 0
