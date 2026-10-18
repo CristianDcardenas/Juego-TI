@@ -1,0 +1,20 @@
+PASS
+PASS: Level01_CursedForest: one HUD canvas, one countdown subtree, full green bar reading '100 / 100', reticle and wave panel intact, clock authoritative at 09:00.
+PASS: Level01_CursedForest: 45 damage -> '55 / 100', bar animated to 0,550 of the track in amber.
+PASS: Level01_CursedForest: 25/100 is red with a restrained danger pulse (overlay alpha 0,119, ceiling 0.30).
+PASS: Evidence .Aura/Automation/HudScreenshots/Level01_CursedForest_Health_Critical.png (critical health bar, HUD health '25 / 100', wave 'WAVE 1/3 / ENEMIES: 1', countdown 'hidden').
+PASS: Level01_CursedForest: a heal from 25 to 100 animated the bar back to 1,000 and reset the green tier.
+PASS: Level01_CursedForest: the reticle is intact and HitscanWeapon still deals 25 damage per shot.
+PASS: Level01_CursedForest: walking moved the player 2,43 m in 0.50 s (about 4,87 m/s), consistent with the untouched 4.5 m/s walk speed.
+PASS: Level01_CursedForest: the countdown faded in at the start of the authoritative inter-wave interval (6,00s) with the reticle still visible.
+PASS: Level01_CursedForest: the countdown tracked the schedule digit-for-digit: 6 -> 5 -> 4 -> 3 -> 2 -> 1 -> 0.
+PASS: Level01_CursedForest: intermission 1->2 showed the countdown for exactly the scheduled 6,00s (6 -> 5 -> 4 -> 3 -> 2 -> 1 -> 0), hid it when Wave 2 spawned, and Wave 2 still started at 6,013s after the clear.
+PASS: Level01_CursedForest: the countdown faded in at the start of the authoritative inter-wave interval (6,00s) with the reticle still visible.
+PASS: Evidence .Aura/Automation/HudScreenshots/Level01_CursedForest_Countdown_6.png (center-screen wave countdown, HUD health '100 / 100', wave 'WAVE 3/3 / NEXT WAVE...', countdown '5').
+PASS: Level01_CursedForest: the countdown tracked the schedule digit-for-digit: 5 -> 4.
+PASS: Level01_CursedForest: death at countdown digit 4 showed '0 / 100', emptied the bar, hid the reticle and stopped the countdown instantly.
+PASS: Level01_CursedForest: R retry rebuilt the HUD with a full green bar, no stale countdown, one countdown subtree and Wave 1/3 restarted.
+PASS: Evidence .Aura/Automation/HudScreenshots/Level01_CursedForest_AfterRetry.png (HUD after R retry, HUD health '100 / 100', wave 'WAVE 1/3 / ENEMIES: 1', countdown 'hidden').
+PASS: Level02_CorruptedRuins: the same redesigned HUD boots correctly in the second gameplay scene at 18:00 with a full green bar, intact reticle and no countdown.
+PASS: Evidence .Aura/Automation/HudScreenshots/Level02_CorruptedRuins_HudBoot.png (Level02 HUD, HUD health '100 / 100', wave 'WAVE 1/3 / ENEMIES: 1', countdown 'hidden').
+PASS: No runtime errors or exceptions were produced during the whole HUD run. Time.timeScale stayed 1 and Time.fixedDeltaTime stayed 0.0199999921. Warnings observed: Account API did not become accessible within 30 seconds. This may be due to network issues or editor focus.
