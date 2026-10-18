@@ -63,16 +63,17 @@ namespace JuegoTI.EditorTools
             // ---- Receiver: upper + lower + magwell, trigger group, charging handle, controls ----
             {
                 var mb = new MeshBuilder();
-                Box(mb, c(0, .024f, -.030f), s(.082f, .068f, .250f), .0035f);       // upper receiver
-                Box(mb, c(0, .060f, -.030f), s(.062f, .012f, .250f), .0020f);       // top deck
-                Box(mb, c(0, -.036f, -.055f), s(.068f, .066f, .180f), .0035f);      // lower receiver
-                Box(mb, c(0, -.050f, -.010f), s(.060f, .058f, .080f), .0040f);      // magwell flare
-                Box(mb, c(0, -.076f, .014f), s(.018f, .028f, .011f), .0015f);       // trigger guard front
-                Box(mb, c(0, -.088f, -.019f), s(.018f, .010f, .070f), .0015f);      // trigger guard floor
-                Box(mb, c(0, -.076f, -.052f), s(.018f, .028f, .011f), .0015f);      // trigger guard rear
-                Box(mb, c(-.050f, .042f, -.098f), s(.018f, .014f, .038f), .0020f);  // charging handle
-                Box(mb, c(-.0375f, -.008f, -.012f), s(.007f, .012f, .024f), .0010f);// bolt catch
-                Box(mb, c(-.0375f, -.028f, -.058f), s(.009f, .010f, .028f), .0010f);// fire selector
+                Box(mb, c(0, .028f, -.030f), s(.082f, .066f, .250f), .0060f);       // upper receiver
+                Box(mb, c(0, .062f, -.030f), s(.060f, .014f, .250f), .0030f);       // top deck
+                Box(mb, c(-.0425f, .024f, -.030f), s(.005f, .044f, .186f), .0040f); // raised side panel
+                Box(mb, c(0, -.030f, -.055f), s(.066f, .052f, .180f), .0060f);      // lower receiver
+                Box(mb, c(0, -.046f, -.008f), s(.058f, .052f, .082f), .0060f);      // magwell
+                Box(mb, c(0, -.076f, .014f), s(.020f, .030f, .013f), .0020f);       // trigger guard front
+                Box(mb, c(0, -.088f, -.019f), s(.020f, .011f, .068f), .0020f);      // trigger guard floor
+                Box(mb, c(0, -.076f, -.052f), s(.020f, .026f, .013f), .0020f);      // trigger guard rear
+                Box(mb, c(0, .040f, -.148f), s(.042f, .016f, .026f), .0030f);       // charging handle
+                Box(mb, c(-.0375f, -.008f, -.012f), s(.008f, .014f, .026f), .0020f);// bolt catch
+                Box(mb, c(-.0375f, -.026f, -.058f), s(.010f, .012f, .030f), .0020f);// fire selector
                 meshes["Wpn_Receiver"] = Save(mb, "Wpn_Receiver", report);
             }
 
@@ -88,12 +89,12 @@ namespace JuegoTI.EditorTools
             // ---- Handguard: capped top/bottom plates braced by ribs, so the windows read as vents ----
             {
                 var mb = new MeshBuilder();
-                Box(mb, c(0, .022f, .086f), s(.070f, .078f, .014f), .0030f);        // rear cap
-                Box(mb, c(0, .022f, .334f), s(.070f, .078f, .014f), .0030f);        // front cap
-                Box(mb, c(0, .048f, .210f), s(.070f, .022f, .234f), .0030f);        // top plate
-                Box(mb, c(0, -.008f, .210f), s(.070f, .020f, .234f), .0030f);       // bottom plate
+                Box(mb, c(0, .022f, .086f), s(.070f, .078f, .014f), .0050f);        // rear cap
+                Box(mb, c(0, .022f, .334f), s(.070f, .078f, .014f), .0050f);        // front cap
+                Box(mb, c(0, .048f, .210f), s(.070f, .022f, .234f), .0050f);        // top plate
+                Box(mb, c(0, -.008f, .210f), s(.070f, .020f, .234f), .0050f);       // bottom plate
                 for (int i = 0; i < 4; i++)
-                    Box(mb, c(0, .022f, .126f + i * .054f), s(.070f, .056f, .018f), .0025f);
+                    Box(mb, c(0, .022f, .126f + i * .054f), s(.070f, .056f, .018f), .0040f);
                 meshes["Wpn_Handguard"] = Save(mb, "Wpn_Handguard", report);
             }
 
@@ -139,10 +140,10 @@ namespace JuegoTI.EditorTools
             // ---- Backup front sight on the handguard rail ----
             {
                 var mb = new MeshBuilder();
-                Box(mb, c(0, .082f, .300f), s(.024f, .012f, .028f), .0015f);        // base
-                Box(mb, c(0, .098f, .300f), s(.005f, .022f, .005f), .0006f);        // post
-                Box(mb, c(-.011f, .092f, .300f), s(.004f, .014f, .004f), .0006f);   // left wing
-                Box(mb, c(.011f, .092f, .300f), s(.004f, .014f, .004f), .0006f);    // right wing
+                Box(mb, c(0, .082f, .300f), s(.024f, .012f, .028f), .0020f);        // base
+                Box(mb, c(0, .098f, .300f), s(.005f, .022f, .005f), .0008f);        // post
+                Box(mb, c(-.011f, .092f, .300f), s(.004f, .014f, .004f), .0008f);   // left wing
+                Box(mb, c(.011f, .092f, .300f), s(.004f, .014f, .004f), .0008f);    // right wing
                 meshes["Wpn_FrontSight"] = Save(mb, "Wpn_FrontSight", report);
             }
 
@@ -151,34 +152,41 @@ namespace JuegoTI.EditorTools
                 var mb = new MeshBuilder();
                 MeshGen.Tube(mb, MeshGen.Spine(c(0, .014f, -.120f), Vector3.back, .110f, 3, Vector3.zero, 21, 0f),
                     MeshGen.Radii(.0215f, .0215f, 3, 1f), 12, 1f, 21, 0f, true, true, 0f, 0f);
-                Box(mb, c(0, .004f, -.278f), s(.050f, .078f, .108f), .0040f);       // stock body
-                Box(mb, c(0, .046f, -.268f), s(.038f, .012f, .086f), .0020f);       // cheek riser
-                Box(mb, c(0, -.040f, -.270f), s(.040f, .016f, .070f), .0025f);      // underside swell
-                Box(mb, c(-.026f, .008f, -.250f), s(.008f, .014f, .014f), .0020f);  // sling socket
+                Box(mb, c(0, .030f, -.272f), s(.046f, .024f, .116f), .0050f);       // comb
+                Box(mb, c(0, -.016f, -.274f), s(.048f, .056f, .112f), .0050f);      // stock body
+                Box(mb, c(0, -.016f, -.332f), s(.048f, .090f, .018f), .0040f);      // rear support
+                Box(mb, c(0, -.056f, -.296f), s(.044f, .022f, .078f), .0040f);      // lower brace
+                Box(mb, c(-.026f, .006f, -.240f), s(.008f, .014f, .014f), .0020f);  // sling socket
                 meshes["Wpn_Stock"] = Save(mb, "Wpn_Stock", report);
             }
 
             // ---- Pistol grip: raked back into the lower receiver ----
             {
                 var mb = new MeshBuilder();
-                BoxR(mb, c(0, -.098f, -.088f), s(.042f, .118f, .056f), Quaternion.Euler(12f, 0f, 0f), .0030f);
+                BoxR(mb, c(0, -.066f, -.080f), s(.042f, .056f, .058f), Quaternion.Euler(12f, 0f, 0f), .0050f);
+                BoxR(mb, c(0, -.112f, -.092f), s(.038f, .060f, .050f), Quaternion.Euler(16f, 0f, 0f), .0050f);
+                for (int i = 0; i < 3; i++)
+                    BoxR(mb, c(0, -.058f - i * .018f, -.056f - i * .006f), s(.040f, .008f, .012f),
+                        Quaternion.Euler(12f, 0f, 0f), .0015f);
                 meshes["Wpn_Grip"] = Save(mb, "Wpn_Grip", report);
             }
 
-            // ---- Magazine: three raked segments that read as a curved body ----
+            // ---- Magazine: four raked segments that read as a curved body ----
             {
                 var mb = new MeshBuilder();
-                BoxR(mb, c(0, -.100f, -.028f), s(.046f, .052f, .076f), Quaternion.Euler(4f, 0f, 0f), .0025f);
-                BoxR(mb, c(0, -.146f, -.021f), s(.046f, .048f, .074f), Quaternion.Euler(8f, 0f, 0f), .0025f);
-                BoxR(mb, c(0, -.188f, -.011f), s(.046f, .042f, .072f), Quaternion.Euler(12f, 0f, 0f), .0025f);
+                BoxR(mb, c(0, -.092f, -.024f), s(.044f, .042f, .072f), Quaternion.Euler(3f, 0f, 0f), .0035f);
+                BoxR(mb, c(0, -.130f, -.018f), s(.044f, .038f, .070f), Quaternion.Euler(7f, 0f, 0f), .0035f);
+                BoxR(mb, c(0, -.161f, -.010f), s(.044f, .034f, .068f), Quaternion.Euler(11f, 0f, 0f), .0035f);
+                BoxR(mb, c(0, -.188f, -.001f), s(.044f, .030f, .066f), Quaternion.Euler(15f, 0f, 0f), .0035f);
                 meshes["Wpn_Magazine"] = Save(mb, "Wpn_Magazine", report);
             }
 
             // ---- Rubber: recoil pad and magazine floorplate ----
             {
                 var mb = new MeshBuilder();
-                Box(mb, c(0, .004f, -.340f), s(.052f, .086f, .016f), .0040f);
-                BoxR(mb, c(0, -.210f, -.007f), s(.050f, .012f, .078f), Quaternion.Euler(12f, 0f, 0f), .0020f);
+                Box(mb, c(0, -.014f, -.350f), s(.050f, .100f, .014f), .0050f);
+                BoxR(mb, c(0, -.204f, .006f), s(.048f, .012f, .070f), Quaternion.Euler(15f, 0f, 0f), .0030f);
+                BoxR(mb, c(0, -.152f, -.104f), s(.040f, .014f, .052f), Quaternion.Euler(16f, 0f, 0f), .0030f);
                 meshes["Wpn_Rubber"] = Save(mb, "Wpn_Rubber", report);
             }
 
@@ -186,11 +194,11 @@ namespace JuegoTI.EditorTools
             {
                 var mb = new MeshBuilder();
                 Box(mb, c(0, -.072f, -.028f), s(.008f, .026f, .008f), .0010f);       // trigger blade
-                Box(mb, c(-.0355f, .010f, .086f), s(.006f, .006f, .006f), .0008f);   // handguard screw
-                Box(mb, c(-.0355f, .010f, .334f), s(.006f, .006f, .006f), .0008f);   // handguard screw
-                Box(mb, c(-.0365f, -.010f, -.030f), s(.006f, .006f, .006f), .0008f); // receiver pin
-                Box(mb, c(-.0365f, -.022f, -.120f), s(.006f, .006f, .006f), .0008f);// receiver pin
-                Box(mb, c(-.060f, .042f, -.098f), s(.008f, .010f, .010f), .0010f);   // charging latch
+                Box(mb, c(-.0355f, .010f, .086f), s(.006f, .006f, .006f), .0012f);   // handguard screw
+                Box(mb, c(-.0355f, .010f, .334f), s(.006f, .006f, .006f), .0012f);   // handguard screw
+                Box(mb, c(-.0365f, -.010f, -.030f), s(.006f, .006f, .006f), .0012f); // receiver pin
+                Box(mb, c(-.0365f, -.022f, -.120f), s(.006f, .006f, .006f), .0012f);// receiver pin
+                Box(mb, c(-.028f, .040f, -.148f), s(.012f, .012f, .012f), .0015f);   // charging latch
                 meshes["Wpn_Details"] = Save(mb, "Wpn_Details", report);
             }
 
@@ -203,24 +211,27 @@ namespace JuegoTI.EditorTools
         {
             var mats = new Dictionary<string, Material>();
 
-            // Dark gunmetal receiver/rail/optic group.
-            mats["Gunmetal"] = Lit("Wpn_Gunmetal", new Color(.105f, .112f, .125f), .44f, .82f,
-                new Color(.030f, .032f, .036f));
+            // Metallic is kept very low. A viewmodel has no reflection probe of its own, so a
+            // metallic surface gets almost no diffuse and collapses onto the same dim value as its
+            // neighbours — that flattening, not the lighting, is what made the first pass read as a
+            // single silhouette. Albedo does the tonal work; smoothness carries the material feel.
+            mats["Gunmetal"] = Lit("Wpn_Gunmetal", new Color(.400f, .415f, .450f), .50f, .10f,
+                new Color(.022f, .023f, .026f));
             // Matte polymer furniture: stock, grip.
-            mats["Polymer"] = Lit("Wpn_Polymer", new Color(.062f, .064f, .070f), .30f, .00f,
-                new Color(.020f, .021f, .023f));
+            mats["Polymer"] = Lit("Wpn_Polymer", new Color(.170f, .174f, .186f), .30f, .00f,
+                new Color(.010f, .010f, .011f));
             // Satin steel: barrel, brake, trigger, screws and pins.
-            mats["Steel"] = Lit("Wpn_Steel", new Color(.175f, .180f, .190f), .62f, 1.00f,
-                new Color(.045f, .046f, .048f));
+            mats["Steel"] = Lit("Wpn_Steel", new Color(.620f, .635f, .670f), .62f, .15f,
+                new Color(.030f, .031f, .034f));
             // Graphite handguard and magazine: distinct from both the receiver and the polymer.
-            mats["Graphite"] = Lit("Wpn_Graphite", new Color(.088f, .092f, .100f), .38f, .45f,
-                new Color(.026f, .027f, .030f));
+            mats["Graphite"] = Lit("Wpn_Graphite", new Color(.260f, .268f, .288f), .42f, .05f,
+                new Color(.015f, .015f, .017f));
             // Near-black rubber for the recoil pad, floorplate and grip furniture.
-            mats["Rubber"] = Lit("Wpn_Rubber", new Color(.038f, .038f, .041f), .18f, .00f,
-                new Color(.014f, .014f, .015f));
-            // Coated optic glass: smooth and only slightly metallic, no emission bloom.
-            mats["Glass"] = Lit("Wpn_OpticGlass", new Color(.045f, .070f, .080f), .92f, .30f,
-                new Color(.020f, .035f, .040f));
+            mats["Rubber"] = Lit("Wpn_Rubber", new Color(.085f, .085f, .090f), .16f, .00f,
+                new Color(.006f, .006f, .007f));
+            // Coated optic glass: smooth and near-dielectric, no emission bloom.
+            mats["Glass"] = Lit("Wpn_OpticGlass", new Color(.080f, .120f, .140f), .95f, .10f,
+                new Color(.014f, .024f, .028f));
 
             foreach (var kv in mats)
             {

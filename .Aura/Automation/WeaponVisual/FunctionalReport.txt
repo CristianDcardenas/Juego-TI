@@ -1,0 +1,12 @@
+=== setup ===
+Damage=25 FireInterval=0,25 ShotsFired(before)=0
+target enemy = BasicEnemy_W1_1 health before = 75
+shot 1 accepted=True health after=50 delta=25 muzzleVisible=True shotsFired=1 lastHit=BasicEnemy_W1_1 (layer 9)
+shot 2 fired immediately: accepted=False (must be False: cooldown) health=50
+shot 3 after cooldown: accepted=True health=25 totalDamage=50 lastHit=BasicEnemy_W1_1 (layer 9)
+=== hud ===
+HUD present on Player healthBarFraction=1,000
+crosshair child = not under HUD
+shotsFired total = 2
+player health = 100
+DONE
