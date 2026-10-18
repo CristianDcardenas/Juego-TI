@@ -1,0 +1,164 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1af1475b4260c274fa77f2a5397574bf, type: 3}
+  m_Name: GameAudioLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::JuegoTI.Audio.GameAudioLibrary
+  masterGain: 0.85
+  weaponGain: 0.8
+  enemyGain: 0.75
+  playerGain: 0.85
+  interactionGain: 0.7
+  ambienceGain: 0.45
+  cues:
+  - id: weapon.shot
+    clips: []
+    synth: 1
+    synthVariants: 3
+    volume: 0.9
+    pitchRange: {x: 0.95, y: 1.05}
+    minDistance: 4
+    maxDistance: 60
+    rolloff: 0
+    spatialBlend: 0.8
+    loop: 0
+  - id: weapon.reload.start
+    clips: []
+    synth: 2
+    synthVariants: 2
+    volume: 0.6
+    pitchRange: {x: 0.95, y: 1.05}
+    minDistance: 3
+    maxDistance: 25
+    rolloff: 0
+    spatialBlend: 0.55
+    loop: 0
+  - id: weapon.reload.complete
+    clips: []
+    synth: 3
+    synthVariants: 2
+    volume: 0.62
+    pitchRange: {x: 0.97, y: 1.03}
+    minDistance: 3
+    maxDistance: 25
+    rolloff: 0
+    spatialBlend: 0.55
+    loop: 0
+  - id: enemy.attack
+    clips: []
+    synth: 4
+    synthVariants: 3
+    volume: 0.85
+    pitchRange: {x: 0.9, y: 1.1}
+    minDistance: 3
+    maxDistance: 45
+    rolloff: 0
+    spatialBlend: 1
+    loop: 0
+  - id: enemy.footstep
+    clips: []
+    synth: 5
+    synthVariants: 3
+    volume: 0.5
+    pitchRange: {x: 0.85, y: 1.15}
+    minDistance: 2
+    maxDistance: 28
+    rolloff: 0
+    spatialBlend: 1
+    loop: 0
+  - id: enemy.hurt
+    clips: []
+    synth: 6
+    synthVariants: 2
+    volume: 0.8
+    pitchRange: {x: 0.92, y: 1.08}
+    minDistance: 3
+    maxDistance: 40
+    rolloff: 0
+    spatialBlend: 1
+    loop: 0
+  - id: enemy.death
+    clips: []
+    synth: 7
+    synthVariants: 2
+    volume: 0.9
+    pitchRange: {x: 0.92, y: 1.06}
+    minDistance: 4
+    maxDistance: 55
+    rolloff: 0
+    spatialBlend: 1
+    loop: 0
+  - id: player.hurt
+    clips: []
+    synth: 8
+    synthVariants: 2
+    volume: 0.8
+    pitchRange: {x: 0.95, y: 1.05}
+    minDistance: 2
+    maxDistance: 12
+    rolloff: 1
+    spatialBlend: 0.25
+    loop: 0
+  - id: player.death
+    clips: []
+    synth: 9
+    synthVariants: 1
+    volume: 0.9
+    pitchRange: {x: 0.98, y: 1.02}
+    minDistance: 2
+    maxDistance: 15
+    rolloff: 1
+    spatialBlend: 0.3
+    loop: 0
+  - id: pickup.ammo
+    clips: []
+    synth: 10
+    synthVariants: 2
+    volume: 0.8
+    pitchRange: {x: 0.96, y: 1.08}
+    minDistance: 3
+    maxDistance: 30
+    rolloff: 0
+    spatialBlend: 0.9
+    loop: 0
+  - id: portal.unlock
+    clips: []
+    synth: 11
+    synthVariants: 1
+    volume: 0.85
+    pitchRange: {x: 0.98, y: 1.02}
+    minDistance: 6
+    maxDistance: 70
+    rolloff: 0
+    spatialBlend: 1
+    loop: 0
+  - id: ambience.day
+    clips: []
+    synth: 12
+    synthVariants: 1
+    volume: 0.55
+    pitchRange: {x: 1, y: 1}
+    minDistance: 1
+    maxDistance: 500
+    rolloff: 1
+    spatialBlend: 0
+    loop: 1
+  - id: ambience.night
+    clips: []
+    synth: 13
+    synthVariants: 1
+    volume: 0.55
+    pitchRange: {x: 1, y: 1}
+    minDistance: 1
+    maxDistance: 500
+    rolloff: 1
+    spatialBlend: 0
+    loop: 1

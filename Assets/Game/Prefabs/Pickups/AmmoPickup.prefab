@@ -372,6 +372,7 @@ GameObject:
   - component: {fileID: 82205288713626230}
   - component: {fileID: 127545908155436258}
   - component: {fileID: 4992138056712213840}
+  - component: {fileID: 4622569462925250096}
   m_Layer: 0
   m_Name: AmmoPickup
   m_TagString: Untagged
@@ -460,6 +461,20 @@ MonoBehaviour:
   spinDegreesPerSecond: 55
   bobAmplitude: 0.08
   bobSeconds: 2.4
+--- !u!114 &4622569462925250096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6023981581959161145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3137ed0a46144184b8531a287dacae3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JuegoTI.Audio.PickupAudio
+  pickup: {fileID: 4992138056712213840}
+  director: {fileID: 0}
 --- !u!1 &6163315313281590872
 GameObject:
   m_ObjectHideFlags: 0

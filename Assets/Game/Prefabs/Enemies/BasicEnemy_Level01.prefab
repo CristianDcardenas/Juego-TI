@@ -643,6 +643,7 @@ GameObject:
   - component: {fileID: 6571601171619345325}
   - component: {fileID: 3084752912451535808}
   - component: {fileID: 6725287073323249898}
+  - component: {fileID: 7522757226072561652}
   m_Layer: 9
   m_Name: BasicEnemy_Level01
   m_TagString: Untagged
@@ -743,6 +744,23 @@ MonoBehaviour:
   sightMask:
     serializedVersion: 2
     m_Bits: 257
+--- !u!114 &7522757226072561652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3732566876286421765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfe83c9c4021be64387079dab273943f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JuegoTI.Audio.EnemyAudio
+  controller: {fileID: 6725287073323249898}
+  health: {fileID: 3084752912451535808}
+  director: {fileID: 0}
+  strideDistance: 2.4
+  minimumFootstepSpeed: 0.4
 --- !u!1 &5142148587834262315
 GameObject:
   m_ObjectHideFlags: 0
