@@ -1,3 +1,4 @@
+using JuegoTI.Combat;
 using JuegoTI.Game;
 using JuegoTI.Player;
 using JuegoTI.Portal;
@@ -34,10 +35,19 @@ namespace JuegoTI.UI
         private const float DamageFlashSeconds = .34f;
         private const float CriticalFraction = .3f;
 
+        // ---- Ammunition panel geometry -----------------------------------------------
+        private const float AmmoPanelWidth = 240f;
+        private const float AmmoTrackWidth = 202f;
+        private const float AmmoLowFraction = .25f;
+        private const float AmmoFillSeconds = .10f;
+        private const float RefillFeedbackSeconds = 1.2f;
+
         [SerializeField] private PlayerHealth health;
         [SerializeField] private DayNightCycle clock;
         [SerializeField] private WaveManager waveManager;
         [SerializeField] private LevelPortal portal;
+        [Tooltip("Ammunition source of truth. Resolved from this GameObject when left empty.")]
+        [SerializeField] private HitscanWeapon weapon;
         [Tooltip("True only in the final MVP scene; shows the restrained end-of-demo banner once every wave is cleared.")]
         [SerializeField] private bool finalLevel;
         [SerializeField] private Font font;
@@ -45,6 +55,17 @@ namespace JuegoTI.UI
         private Text healthText, clockText, stateText, waveTitleText, waveDetailText, portalText, completionTitleText, completionDetailText;
         private GameObject deathOverlay, crosshair, wavePanel, portalPanel, completionBanner;
         private float nextRefresh;
+
+        // ---- Ammunition runtime state -------------------------------------------------
+        private GameObject ammoPanel;
+        private Text ammoText, ammoStateText;
+        private RectTransform ammoFill;
+        private Image ammoFillImage, ammoAccentImage;
+        private Image[] ammoRounds;
+        private Color ammoTierColor = AccentColor;
+        private bool ammoTierIsWarning;
+        private float ammoFillFraction = 1f, ammoPulse, refillFlash;
+        private int refillAmount, lastReserve = -1;
 
         // ---- Health bar runtime state ------------------------------------------------
         private RectTransform barFill, barGhost;
@@ -87,9 +108,20 @@ namespace JuegoTI.UI
         public float HealthOverlayAlpha => barOverlayImage != null ? barOverlayImage.color.a : 0f;
         public bool CrosshairVisible => crosshair != null && crosshair.activeSelf;
 
+        // ---- Ammunition presentation --------------------------------------------------
+        public string DisplayedAmmo => ammoText != null ? ammoText.text : "";
+        public string DisplayedAmmoState => ammoStateText != null ? ammoStateText.text : "";
+        public bool AmmoPanelVisible => ammoPanel != null && ammoPanel.activeSelf;
+        public float AmmoFillFraction => ammoFill != null ? Mathf.Clamp01(ammoFill.sizeDelta.x / AmmoTrackWidth) : 0f;
+        public Color AmmoFillColor => ammoFillImage != null ? ammoFillImage.color : Color.clear;
+        public bool AmmoLowWarningActive => ammoPulse > 0f;
+        public HitscanWeapon Weapon => weapon;
+        public RectTransform AmmoPanelRect => ammoPanel != null ? ammoPanel.GetComponent<RectTransform>() : null;
+
         private void Awake()
         {
             if (health == null) health = GetComponent<PlayerHealth>();
+            if (weapon == null) weapon = GetComponent<HitscanWeapon>();
             if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             var canvasObject = new GameObject("GameHudCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
             canvasObject.transform.SetParent(transform, false); canvasObject.layer = 5;
@@ -99,6 +131,7 @@ namespace JuegoTI.UI
             RectTransform root = canvasObject.GetComponent<RectTransform>();
 
             BuildHealthPanel(root);
+            BuildAmmoPanel(root);
             BuildWavePanel(root);
             BuildPortalPanel(root);
             BuildClockPanel(root);
@@ -116,6 +149,11 @@ namespace JuegoTI.UI
             healthFillFraction = healthTargetFraction;
             barGhostFraction = healthTargetFraction;
             ApplyBarWidths();
+
+            // Boot the ammunition readout from the weapon itself, never from a placeholder value.
+            RefreshAmmo(weapon != null ? weapon.Magazine : 0, weapon != null ? weapon.Reserve : 0);
+            ammoFillFraction = weapon != null ? weapon.MagazineFraction : 0f;
+            if (ammoFill != null) ammoFill.sizeDelta = new Vector2(AmmoTrackWidth * ammoFillFraction, ammoFill.sizeDelta.y);
         }
 
         private void BuildHealthPanel(RectTransform root)
@@ -189,6 +227,36 @@ namespace JuegoTI.UI
             completionBanner.SetActive(false);
         }
 
+        // Bottom-right ammunition readout. It mirrors the health panel's frame, typography and accent rule so
+        // the two corners read as one HUD, and every value is read straight off HitscanWeapon.
+        private void BuildAmmoPanel(RectTransform root)
+        {
+            RectTransform panel = Panel("AmmoPanel", root, new Vector2(1,0), new Vector2(1,0), new Vector2(-30,30), new Vector2(AmmoPanelWidth,108), PanelColor);
+            ammoPanel = panel.gameObject;
+            Panel("AmmoRule", panel, Vector2.zero, Vector2.zero, new Vector2(0,106), new Vector2(AmmoPanelWidth,1), new Color(1f,1f,1f,.07f));
+            ammoAccentImage = Panel("AmmoAccent", panel, Vector2.zero, Vector2.zero, new Vector2(AmmoPanelWidth - 3,0), new Vector2(3,108), AccentColor).GetComponent<Image>();
+
+            // Three stacked rounds read as ammunition at a glance and match the medical cross's icon slot.
+            RectTransform iconFrame = Panel("AmmoIconFrame", panel, Vector2.zero, Vector2.zero, new Vector2(18,46), new Vector2(26,26), new Color(.10f,.12f,.15f,.95f));
+            ammoRounds = new Image[3];
+            for (int i = 0; i < ammoRounds.Length; i++)
+                ammoRounds[i] = Panel("Round" + i, iconFrame, Vector2.zero, Vector2.zero, new Vector2(6 + i * 5, 6), new Vector2(3,14), AccentColor).GetComponent<Image>();
+
+            Text title = Label("AmmoTitle", panel, "MUNICIÓN", 13, new Vector2(54,-12), new Vector2(110,18), MutedColor);
+            title.fontStyle = FontStyle.Bold;
+            ammoStateText = Label("AmmoState", panel, string.Empty, 13, new Vector2(120,-12), new Vector2(100,18), CautionColor);
+            ammoStateText.alignment = TextAnchor.MiddleRight;
+            ammoStateText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            ammoText = Label("AmmoValue", panel, "30 / 90", 27, new Vector2(54,-32), new Vector2(170,34), Color.white);
+            ammoText.fontStyle = FontStyle.Bold;
+
+            RectTransform track = Panel("AmmoTrack", panel, Vector2.zero, Vector2.zero, new Vector2(18,20), new Vector2(AmmoTrackWidth,10), TrackColor);
+            ammoFill = Panel("AmmoFill", track, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(AmmoTrackWidth,10), AccentColor);
+            ammoFillImage = ammoFill.GetComponent<Image>();
+            for (int i = 1; i <= 2; i++)
+                Panel("AmmoTick" + i, track, Vector2.zero, Vector2.zero, new Vector2(AmmoTrackWidth * i / 3f,0), new Vector2(1,10), new Color(0f,0f,0f,.5f));
+        }
+
         private void BuildCrosshair(RectTransform root)
         {
             var cross = new GameObject("Crosshair", typeof(RectTransform)); cross.transform.SetParent(root, false); cross.layer = 5;
@@ -242,11 +310,13 @@ namespace JuegoTI.UI
             }
             if (waveManager != null) { waveManager.StateChanged -= RefreshWave; waveManager.StateChanged += RefreshWave; }
             if (portal != null) { portal.StateChanged -= RefreshPortal; portal.StateChanged += RefreshPortal; }
+            if (weapon != null) { weapon.AmmoChanged -= RefreshAmmo; weapon.AmmoChanged += RefreshAmmo; }
         }
 
         private void Start()
         {
             if (clock == null) clock = GetComponent<FpsInput>().Clock;
+            BindWeapon();
             BindWaveManager();
             BindPortal();
             RefreshClock();
@@ -257,6 +327,7 @@ namespace JuegoTI.UI
         private void Update()
         {
             AnimateHealthBar();
+            AnimateAmmo();
             AnimateCountdown();
             if (Time.unscaledTime >= nextRefresh)
             {
@@ -396,6 +467,83 @@ namespace JuegoTI.UI
             if (iconCrossB != null) iconCrossB.color = tier;
         }
 
+        // Resolved from the same GameObject when the serialized reference is empty, so the panel can never
+        // display a placeholder: it either reads the weapon or shows nothing meaningful.
+        private void BindWeapon()
+        {
+            if (weapon == null) weapon = GetComponent<HitscanWeapon>();
+            if (weapon == null) return;
+            weapon.AmmoChanged -= RefreshAmmo;
+            weapon.AmmoChanged += RefreshAmmo;
+            RefreshAmmo(weapon.Magazine, weapon.Reserve);
+            ammoFillFraction = weapon.MagazineFraction;
+            if (ammoFill != null) ammoFill.sizeDelta = new Vector2(AmmoTrackWidth * ammoFillFraction, ammoFill.sizeDelta.y);
+        }
+
+        // Authoritative ammunition only: HitscanWeapon raises this on every shot, reload and reserve refill.
+        private void RefreshAmmo(int magazine, int reserve)
+        {
+            if (ammoText == null) return;
+            ammoText.text = $"{magazine} / {reserve}";
+
+            if (lastReserve >= 0 && reserve > lastReserve)
+            {
+                refillAmount = reserve - lastReserve;
+                refillFlash = 1f;
+            }
+
+            lastReserve = reserve;
+            RefreshAmmoColour();
+        }
+
+        private void RefreshAmmoColour()
+        {
+            if (weapon == null) return;
+            if (weapon.IsReloading) { ammoTierColor = CautionColor; ammoTierIsWarning = true; }
+            else if (weapon.Magazine <= 0) { ammoTierColor = CriticalColor; ammoTierIsWarning = true; }
+            else if (weapon.MagazineFraction <= AmmoLowFraction) { ammoTierColor = CautionColor; ammoTierIsWarning = true; }
+            else { ammoTierColor = AccentColor; ammoTierIsWarning = false; }
+        }
+
+        // Per-frame polish only: the fill sweeps to the live magazine fraction (or to the reload progress), the
+        // low-ammunition warning pulses subtly, and a collected pickup flashes its accepted amount. No value is
+        // invented here - every number comes from the weapon.
+        private void AnimateAmmo()
+        {
+            if (ammoFill == null || weapon == null) return;
+            float dt = Time.unscaledDeltaTime;
+
+            float target = weapon.IsReloading ? weapon.ReloadProgress : weapon.MagazineFraction;
+            ammoFillFraction = Mathf.MoveTowards(ammoFillFraction, target, dt / AmmoFillSeconds);
+            ammoFill.sizeDelta = new Vector2(AmmoTrackWidth * ammoFillFraction, ammoFill.sizeDelta.y);
+
+            bool low = !weapon.IsReloading && weapon.Magazine > 0 && weapon.MagazineFraction <= AmmoLowFraction;
+            ammoPulse = low ? Mathf.Repeat(ammoPulse + dt * 1.5f, 1f) : 0f;
+            float alpha = low ? .70f + .30f * (.5f + .5f * Mathf.Sin(ammoPulse * Mathf.PI * 2f)) : 1f;
+            Color tier = new Color(ammoTierColor.r, ammoTierColor.g, ammoTierColor.b, alpha);
+
+            if (ammoFillImage != null) ammoFillImage.color = tier;
+            if (ammoAccentImage != null) ammoAccentImage.color = new Color(tier.r, tier.g, tier.b, low ? alpha : .95f);
+            if (ammoRounds != null)
+            {
+                for (int i = 0; i < ammoRounds.Length; i++)
+                    if (ammoRounds[i] != null) ammoRounds[i].color = tier;
+            }
+            if (ammoText != null) ammoText.color = ammoTierIsWarning ? new Color(tier.r, tier.g, tier.b, alpha) : Color.white;
+
+            refillFlash = Mathf.MoveTowards(refillFlash, 0f, dt / RefillFeedbackSeconds);
+            string state = refillFlash > .01f ? "+" + refillAmount
+                : weapon.IsReloading ? "RECARGANDO"
+                : weapon.Magazine <= 0 && weapon.Reserve <= 0 ? "SIN MUNICIÓN"
+                : weapon.Magazine <= 0 ? "VACÍO"
+                : string.Empty;
+            if (ammoStateText != null)
+            {
+                if (ammoStateText.text != state) ammoStateText.text = state;
+                ammoStateText.color = refillFlash > .01f ? HealthyColor : weapon.IsReloading ? CautionColor : CriticalColor;
+            }
+        }
+
         private void AnimateHealthBar()
         {
             if (barFill == null) return;
@@ -497,6 +645,7 @@ namespace JuegoTI.UI
         private void OnDisable()
         {
             if (health != null) { health.HealthChanged -= RefreshHealth; health.Died -= ShowDeath; }
+            if (weapon != null) weapon.AmmoChanged -= RefreshAmmo;
             if (waveManager != null) waveManager.StateChanged -= RefreshWave;
             if (portal != null) portal.StateChanged -= RefreshPortal;
         }

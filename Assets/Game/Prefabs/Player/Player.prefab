@@ -1231,6 +1231,12 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 769
+  magazineSize: 30
+  startingMagazine: 30
+  maxReserveAmmo: 120
+  startingReserveAmmo: 90
+  reloadSeconds: 1.15
+  autoReloadWhenEmpty: 1
 --- !u!114 &8261913052275280054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1247,6 +1253,7 @@ MonoBehaviour:
   clock: {fileID: 0}
   waveManager: {fileID: 0}
   portal: {fileID: 0}
+  weapon: {fileID: 328068664508700239}
   finalLevel: 0
   font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!114 &4050490170796201439
