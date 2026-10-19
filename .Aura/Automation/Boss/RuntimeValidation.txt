@@ -1,0 +1,35 @@
+PASS
+PASS: Waves are authored as 5/6/7 (found 5/6/7).
+PASS: maxSimultaneousAlive is 7 (found 7).
+PASS: The WaveManager has a boss prefab assigned.
+PASS: The boss joins wave 3 (found 3).
+PASS: The level still has 3 waves.
+PASS: Regular enemies share EnemyConfig_BasicEnemy at 90 HP (found 90 on EnemyConfig_BasicEnemy).
+PASS: The boss prefab is BasicEnemy_Level01_Boss.
+PASS: The boss prefab carries an EnemyBoss marker.
+PASS: The boss presents itself as 'GUARDIÁN DEL BOSQUE' (found 'GUARDIÁN DEL BOSQUE').
+PASS: The boss encounter tier is 1 (found 1).
+PASS: The boss has 450 HP (found 450).
+PASS: EnemyHealth and EnemyController read the same boss config (one source of truth).
+PASS: The boss reaches further than the regular enemy (2,3 m vs 1.6 m).
+PASS: Boss damage, cadence and speed are unchanged at 10 / 1 s / 3.
+PASS: The boss silhouette is scaled up (Visual scale (1.45, 1.45, 1.45)).
+PASS: The boss capsule grew with it (r 0,58, h 2,61).
+PASS: The boss wears only its own materials (Boss01_Body, Boss01_Armor, Boss01_Accent, Boss01_Eyes).
+PASS: No visual part of the boss carries a collider, so it has one hit box.
+PASS: The boss has its authored silhouette parts (8 found).
+PASS: The portal is still authored locked, exactly as the previous feature set left it.
+PASS: Wave director reports waves 5/6/7, maxAlive 7, boss on wave 3, and no boss or bar yet.
+PASS: Fixture: spawn/inter-wave delays collapsed to 0.05 s for this run only (not saved).
+PASS: Exactly one boss ('GUARDIÁN DEL BOSQUE', 450 HP) joined wave 3 once, is registered, and is counted as a living wave enemy.
+PASS: The wave has not cleared while the boss stands (alive 2, spawned 1/7).
+PASS: Evidence .Aura/Automation/Boss/Screenshots/Boss_Bar_Level01.png (boss alive with the top-centre bar at full health).
+PASS: The single boss bar appeared, bound to the boss only, showing 'GUARDIÁN DEL BOSQUE' at 100%.
+PASS: The bar followed the boss's authoritative health (100% -> 95% -> 14%) and switched to its low palette.
+PASS: No regular enemy is ever registered or tracked, and the HUD still builds exactly one boss panel.
+PASS: The bar drained to 0%, released the defeated boss and faded out; no second panel was created.
+PASS: Refreshing the registry after the kill cannot resurrect the bar or re-bind the dead boss.
+PASS: Level 01 completed: the portal unlocked once, after the boss wave cleared.
+PASS: Evidence .Aura/Automation/Boss/Screenshots/Boss_After_Death_Level01.png (boss defeated, bar gone, level complete).
+PASS: No runtime errors or exceptions. Time.timeScale stayed 1.
+Warnings observed: none.

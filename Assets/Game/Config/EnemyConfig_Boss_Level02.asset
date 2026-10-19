@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d13493e5aaa9d1d4da087832132f93ba, type: 3}
+  m_Name: EnemyConfig_Boss_Level02
+  m_EditorClassIdentifier: Assembly-CSharp::JuegoTI.Enemies.EnemyConfig
+  maxHealth: 650
+  moveSpeed: 3
+  acceleration: 12
+  angularSpeed: 480
+  senseInterval: 0.2
+  detectionRange: 60
+  meleeRange: 2.1
+  meleeReleaseRange: 2.6
+  damage: 10
+  attackCooldown: 1
+  attackFacingTolerance: 35
+  turnSpeed: 540
+  eyeHeight: 1.75
+  targetAimHeight: 1
+  deathVisualLifetime: 1.25

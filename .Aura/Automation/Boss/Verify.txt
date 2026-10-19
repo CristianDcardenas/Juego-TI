@@ -1,0 +1,50 @@
+=== REGULAR L01 Assets/Game/Prefabs/Enemies/BasicEnemy_Level01.prefab ===
+  visual localScale (1.00, 1.00, 1.00)
+  capsule r 0,40 h 1,80 center (0.00, 0.90, 0.00)
+  agent r 0,40 h 1,80 speed 3 stop 1,6
+  health.config EnemyConfig_BasicEnemy | controller.config EnemyConfig_BasicEnemy
+  EnemyBoss ABSENT (expected on regular enemies only)
+  renderers 53 | distinct materials 8 | EnemyLeaf01_Bark, Soldier_Leather, EnemyLeaf01_Moss, Soldier_Armor_Forest, EnemyLeaf01_Corruption, Soldier_Skin, Soldier_Helmet, EnemyLeaf01_Eyes
+  boss detail parts 0
+  colliders inside Visual 0 (clean)
+=== REGULAR L02 Assets/Game/Prefabs/Enemies/BasicEnemy.prefab ===
+  visual localScale (1.00, 1.00, 1.00)
+  capsule r 0,40 h 1,80 center (0.00, 0.90, 0.00)
+  agent r 0,40 h 1,80 speed 3 stop 1,6
+  health.config EnemyConfig_BasicEnemy | controller.config EnemyConfig_BasicEnemy
+  EnemyBoss ABSENT (expected on regular enemies only)
+  renderers 53 | distinct materials 8 | Enemy_GrayboxBody, Soldier_Leather, Soldier_Webbing, Soldier_Armor_Ruins, Enemy_GrayboxAccent, Soldier_Skin, Soldier_Helmet, Soldier_Visor
+  boss detail parts 0
+  colliders inside Visual 0 (clean)
+=== BOSS L01 Assets/Game/Prefabs/Enemies/BasicEnemy_Level01_Boss.prefab ===
+  visual localScale (1.45, 1.45, 1.45)
+  capsule r 0,58 h 2,61 center (0.00, 1.31, 0.00)
+  agent r 0,58 h 2,61 speed 3 stop 1,6
+  health.config EnemyConfig_Boss_Level01 | controller.config EnemyConfig_Boss_Level01
+  EnemyBoss name 'GUARDIÁN DEL BOSQUE' tier 1 health wired True alive True
+  renderers 63 | distinct materials 4 | Boss01_Body, Boss01_Armor, Boss01_Accent, Boss01_Eyes
+  boss detail parts 8 | BossCrown_0, BossCrown_1, BossCrown_2, BossCrown_3, BossCrown_4, BossCrown_5, BossEye_L, BossEye_R
+  colliders inside Visual 0 (clean)
+=== BOSS L02 Assets/Game/Prefabs/Enemies/BasicEnemy_Level02_Boss.prefab ===
+  visual localScale (1.75, 1.62, 1.70)
+  capsule r 0,60 h 2,92 center (0.00, 1.46, 0.00)
+  agent r 0,60 h 2,92 speed 3 stop 1,6
+  health.config EnemyConfig_Boss_Level02 | controller.config EnemyConfig_Boss_Level02
+  EnemyBoss name 'CAMPEÓN DE LAS RUINAS' tier 2 health wired True alive True
+  renderers 62 | distinct materials 4 | Boss02_Body, Boss02_Armor, Boss02_Accent, Boss02_Eyes
+  boss detail parts 9 | BossCore, BossBackPlate, BossBackRidge, BossHorn1_L, BossHorn2_L, BossEye_L, BossHorn1_R, BossHorn2_R
+  colliders inside Visual 0 (clean)
+=== CONFIG Assets/Game/Config/EnemyConfig_BasicEnemy.asset ===
+  hp 90 speed 3 damage 10 cooldown 1 reach 1,6/2 eye 1,5 death 0,75 valid True
+=== CONFIG Assets/Game/Config/EnemyConfig_Boss_Level01.asset ===
+  hp 450 speed 3 damage 10 cooldown 1 reach 2,3/2,8 eye 1,9 death 1,15 valid True
+=== CONFIG Assets/Game/Config/EnemyConfig_Boss_Level02.asset ===
+  hp 650 speed 3 damage 10 cooldown 1 reach 2,1/2,6 eye 1,75 death 1,25 valid True
+=== SCENE Assets/Scenes/Level01_CursedForest.unity ===
+  waves [5, 6, 7] maxAlive 7 enemyPrefab BasicEnemy_Level01
+  bossPrefab BasicEnemy_Level01_Boss bossWaveIndex 3
+  HasBossConfigured True BossWaveNumber 3 TotalWaveCount 3
+=== SCENE Assets/Scenes/Level02_CorruptedRuins.unity ===
+  waves [5, 6, 7] maxAlive 7 enemyPrefab BasicEnemy
+  bossPrefab BasicEnemy_Level02_Boss bossWaveIndex 3
+  HasBossConfigured True BossWaveNumber 3 TotalWaveCount 3

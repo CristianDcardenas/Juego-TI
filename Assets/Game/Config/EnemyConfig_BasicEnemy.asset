@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d13493e5aaa9d1d4da087832132f93ba, type: 3}
   m_Name: EnemyConfig_BasicEnemy
   m_EditorClassIdentifier: Assembly-CSharp::JuegoTI.Enemies.EnemyConfig
-  maxHealth: 75
+  maxHealth: 90
   moveSpeed: 3
   acceleration: 12
   angularSpeed: 480

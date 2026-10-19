@@ -289,6 +289,10 @@ public static class Phase6ValidationTools
 
     private static void InspectWaveSetup(string label)
     {
+        // Historical harness: these counts are pinned to the configuration that existed when Phase 6 was
+        // validated. The boss work later re-authored the scenes to waves 5/6/7 with maxSimultaneousAlive 7, so a
+        // failure here is the pinned expectation, not a regression. BossValidation is the living acceptance
+        // harness for the current tuning.
         Require(!waveManager.StartupFailed && waveManager.enabled, label + ": WaveManager initialized cleanly without startup failure.");
         Require(waveManager.TotalWaveCount == 3, label + ": total wave count must be 3 (observed " + waveManager.TotalWaveCount + ").");
         Require(waveManager.EnemiesPerWave.Count == 3 &&

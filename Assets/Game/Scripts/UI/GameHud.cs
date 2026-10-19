@@ -1,4 +1,5 @@
 using JuegoTI.Combat;
+using JuegoTI.Enemies;
 using JuegoTI.Game;
 using JuegoTI.Player;
 using JuegoTI.Portal;
@@ -34,6 +35,18 @@ namespace JuegoTI.UI
         private const float GhostHoldSeconds = .22f;
         private const float DamageFlashSeconds = .34f;
         private const float CriticalFraction = .3f;
+
+        // ---- Boss bar ---------------------------------------------------------------
+        private static readonly Color BossAccentColor = new Color(.86f, .20f, .30f, .96f);
+        private static readonly Color BossLowColor = new Color(1f, .38f, .18f, 1f);
+        private const float BossBarWidth = 560f;
+        private const float BossBarHeight = 16f;
+        private const float BossPanelWidth = 640f;
+        private const float BossFillSeconds = .22f;
+        private const float BossGhostSeconds = .5f;
+        private const float BossGhostHoldSeconds = .25f;
+        private const float BossFadeSeconds = .3f;
+        private const float BossDismissDelay = .45f;
 
         // ---- Ammunition panel geometry -----------------------------------------------
         private const float AmmoPanelWidth = 240f;
@@ -80,6 +93,18 @@ namespace JuegoTI.UI
         private float countdownAlpha, countdownPulse;
         private int countdownSeconds = -1;
 
+        // ---- Boss bar runtime state -------------------------------------------------
+        private GameObject bossPanel;
+        private CanvasGroup bossGroup;
+        private Text bossNameText, bossPercentText;
+        private RectTransform bossFill, bossGhost;
+        private Image bossFillImage, bossAccentImage, bossFlashImage;
+        private EnemyBoss boundBoss;
+        private EnemyHealth boundBossHealth;
+        private float bossMax = 1f, bossTargetFraction, bossFillFraction, bossGhostFraction;
+        private float bossGhostHold, bossFlash, bossAlpha, bossDismissAt;
+        private int bossPercentShown = -1;
+
         public string DisplayedHealth => healthText != null ? healthText.text : "";
         public string DisplayedClock => clockText != null ? clockText.text : "";
         public string DisplayedDayState => stateText != null ? stateText.text : "";
@@ -107,6 +132,16 @@ namespace JuegoTI.UI
         public Color HealthBarColor => barFillImage != null ? barFillImage.color : Color.clear;
         public float HealthOverlayAlpha => barOverlayImage != null ? barOverlayImage.color.a : 0f;
         public bool CrosshairVisible => crosshair != null && crosshair.activeSelf;
+
+        // ---- Boss presentation surface -----------------------------------------------
+        public bool BossBarVisible => bossPanel != null && bossPanel.activeSelf && bossAlpha > .02f;
+        public string DisplayedBossName => bossNameText != null ? bossNameText.text : "";
+        public string DisplayedBossPercent => bossPercentText != null ? bossPercentText.text : "";
+        public float BossBarFraction => bossFill != null ? Mathf.Clamp01(bossFill.sizeDelta.x / BossBarWidth) : 0f;
+        public float BossTargetFraction => bossTargetFraction;
+        public Color BossBarColor => bossFillImage != null ? bossFillImage.color : Color.clear;
+        public EnemyBoss TrackedBoss => boundBoss;
+        public EnemyHealth TrackedBossHealth => boundBossHealth;
 
         // ---- Ammunition presentation --------------------------------------------------
         public string DisplayedAmmo => ammoText != null ? ammoText.text : "";
@@ -139,6 +174,7 @@ namespace JuegoTI.UI
             BuildCompletionBanner(root);
             BuildCrosshair(root);
             BuildWaveCountdown(root);
+            BuildBossBar(root);
             BuildDeathOverlay(root);
 
             float current = health != null ? health.CurrentHealth : healthMax;
@@ -287,6 +323,45 @@ namespace JuegoTI.UI
             countdownRoot.SetActive(false);
         }
 
+        // Top-centre boss bar. Same primitives, palette family and tick language as the player health panel, but
+        // wider, centred, dark-backed and red-accented so it can never be mistaken for the player's own vitals.
+        // It is built once and simply shown or hidden; no bar is ever created for a second boss.
+        private void BuildBossBar(RectTransform root)
+        {
+            RectTransform panel = Panel("BossPanel", root, new Vector2(.5f,1), new Vector2(.5f,1),
+                new Vector2(0,-22), new Vector2(BossPanelWidth, 78), new Color(.018f,.012f,.020f,.92f));
+            bossPanel = panel.gameObject;
+            bossGroup = bossPanel.AddComponent<CanvasGroup>();
+            bossGroup.alpha = 0f; bossGroup.interactable = false; bossGroup.blocksRaycasts = false;
+
+            bossAccentImage = Panel("BossAccent", panel, new Vector2(.5f,1), new Vector2(.5f,1),
+                new Vector2(0,0), new Vector2(BossPanelWidth, 2), BossAccentColor).GetComponent<Image>();
+
+            bossNameText = Label("BossName", panel, "BOSS", 21, new Vector2(40,-8), new Vector2(400,28), Color.white);
+            bossNameText.fontStyle = FontStyle.Bold;
+            bossNameText.horizontalOverflow = HorizontalWrapMode.Overflow;
+
+            bossPercentText = Label("BossPercent", panel, "100%", 18, new Vector2(-40,-9), new Vector2(90,26), BossAccentColor);
+            RectTransform percentRect = bossPercentText.rectTransform;
+            percentRect.anchorMin = percentRect.anchorMax = percentRect.pivot = new Vector2(1,1);
+            percentRect.anchoredPosition = new Vector2(-40,-9);
+            bossPercentText.alignment = TextAnchor.MiddleRight;
+            bossPercentText.fontStyle = FontStyle.Bold;
+
+            RectTransform track = Panel("BossTrack", panel, new Vector2(.5f,1), new Vector2(.5f,1),
+                new Vector2(0,-44), new Vector2(BossBarWidth, BossBarHeight), TrackColor);
+            // Ghost first, so the live fill always draws over the damage trail.
+            bossGhost = Panel("BossGhost", track, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(BossBarWidth, BossBarHeight), new Color(.5f,.14f,.12f,.8f));
+            bossFill = Panel("BossFill", track, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(BossBarWidth, BossBarHeight), BossAccentColor);
+            bossFillImage = bossFill.GetComponent<Image>();
+            bossFlashImage = Panel("BossFlash", track, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(BossBarWidth, BossBarHeight), new Color(1f,.55f,.45f,0f)).GetComponent<Image>();
+            for (int i = 1; i <= 7; i++)
+                Panel("BossTick" + i, track, Vector2.zero, Vector2.zero,
+                    new Vector2(BossBarWidth * i / 8f, 0), new Vector2(1, BossBarHeight), new Color(0f,0f,0f,.45f));
+
+            bossPanel.SetActive(false);
+        }
+
         private void BuildDeathOverlay(RectTransform root)
         {
             RectTransform overlay = Panel("DeathOverlay", root, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, new Color(.025f,.018f,.03f,.88f));
@@ -311,6 +386,9 @@ namespace JuegoTI.UI
             if (waveManager != null) { waveManager.StateChanged -= RefreshWave; waveManager.StateChanged += RefreshWave; }
             if (portal != null) { portal.StateChanged -= RefreshPortal; portal.StateChanged += RefreshPortal; }
             if (weapon != null) { weapon.AmmoChanged -= RefreshAmmo; weapon.AmmoChanged += RefreshAmmo; }
+            // Event-driven, so a boss spawning or dying updates the bar on the same frame instead of on a poll.
+            EnemyBoss.RegistryChanged -= RefreshBoss;
+            EnemyBoss.RegistryChanged += RefreshBoss;
         }
 
         private void Start()
@@ -322,6 +400,7 @@ namespace JuegoTI.UI
             RefreshClock();
             RefreshWave();
             RefreshPortal();
+            RefreshBoss();
         }
 
         private void Update()
@@ -329,11 +408,13 @@ namespace JuegoTI.UI
             AnimateHealthBar();
             AnimateAmmo();
             AnimateCountdown();
+            AnimateBossBar();
             if (Time.unscaledTime >= nextRefresh)
             {
                 RefreshClock();
                 RefreshWave();
                 RefreshPortal();
+                RefreshBoss();
                 nextRefresh = Time.unscaledTime + .1f;
             }
         }
@@ -584,6 +665,145 @@ namespace JuegoTI.UI
             if (barGhost != null) barGhost.sizeDelta = new Vector2(HealthBarWidth * barGhostFraction, barGhost.sizeDelta.y);
         }
 
+        // ==================================== boss bar ====================================
+
+        /// <summary>
+        /// Resolves which boss the bar presents. A regular enemy can never reach this path: only
+        /// <see cref="EnemyBoss"/> instances register, and a boss unregisters itself the instant it dies, so the
+        /// worst case here is an empty bar rather than a stale one. There is one panel, bound to one boss, and
+        /// rebinding always releases the previous health subscription first.
+        /// </summary>
+        public void RefreshBoss()
+        {
+            if (bossPanel == null) return;
+
+            EnemyBoss candidate = EnemyBoss.Current;
+            if (candidate != null && candidate.gameObject.scene != gameObject.scene) candidate = null;
+
+            if (candidate != null)
+            {
+                if (!ReferenceEquals(candidate, boundBoss)) BindBoss(candidate);
+                else SyncBossFraction();
+                return;
+            }
+
+            if (boundBoss == null) return;
+
+            // The boss is gone (dead, destroyed, or its scene unloaded). Keep the bar up long enough for the
+            // fill to drain to zero, then release the binding so the panel can fade out.
+            if (bossDismissAt <= 0f) bossDismissAt = Time.unscaledTime + BossDismissDelay;
+            if (Time.unscaledTime >= bossDismissAt) DetachBoss();
+        }
+
+        private void BindBoss(EnemyBoss boss)
+        {
+            DetachBoss();
+            boundBoss = boss;
+            boundBossHealth = boss != null ? boss.Health : null;
+            bossFlash = 0f;
+            bossGhostHold = 0f;
+
+            if (boundBossHealth != null)
+            {
+                boundBossHealth.HealthChanged -= RefreshBossHealth;
+                boundBossHealth.HealthChanged += RefreshBossHealth;
+            }
+
+            bossNameText.text = boss != null ? boss.DisplayName : "BOSS";
+            bossMax = boundBossHealth != null ? Mathf.Max(1f, boundBossHealth.MaxHealth) : 1f;
+            float current = boundBossHealth != null ? boundBossHealth.CurrentHealth : bossMax;
+            bossTargetFraction = Mathf.Clamp01(current / bossMax);
+            // No sweep on appear: the bar starts exactly where the boss's health is.
+            bossFillFraction = bossTargetFraction;
+            bossGhostFraction = bossTargetFraction;
+            bossPercentShown = -1;
+
+            bossAlpha = 0f;
+            if (bossGroup != null) bossGroup.alpha = 0f;
+            bossPanel.SetActive(true);
+            ApplyBossWidths();
+            RefreshBossPercent();
+        }
+
+        private void DetachBoss()
+        {
+            if (boundBossHealth != null) boundBossHealth.HealthChanged -= RefreshBossHealth;
+            boundBoss = null;
+            boundBossHealth = null;
+            bossDismissAt = 0f;
+        }
+
+        private void SyncBossFraction()
+        {
+            if (boundBossHealth == null) return;
+            bossMax = Mathf.Max(1f, boundBossHealth.MaxHealth);
+            bossTargetFraction = Mathf.Clamp01(boundBossHealth.CurrentHealth / bossMax);
+        }
+
+        // Authoritative boss health only: EnemyHealth raises this on every hit that changes it.
+        private void RefreshBossHealth(float current, float maximum)
+        {
+            bossMax = Mathf.Max(1f, maximum);
+            bossTargetFraction = Mathf.Clamp01(current / bossMax);
+            bossFlash = 1f;
+            bossGhostHold = BossGhostHoldSeconds;
+            if (bossGhostFraction < bossTargetFraction) bossGhostFraction = bossTargetFraction;
+            RefreshBossPercent();
+        }
+
+        private void RefreshBossPercent()
+        {
+            if (bossPercentText == null) return;
+            int percent = Mathf.Clamp(Mathf.CeilToInt(bossTargetFraction * 100f), 0, 100);
+            if (percent == bossPercentShown) return;
+            bossPercentShown = percent;
+            bossPercentText.text = percent + "%";
+        }
+
+        private void AnimateBossBar()
+        {
+            if (bossPanel == null) return;
+            float dt = Time.unscaledDeltaTime;
+
+            // Re-read every frame while alive so the fill can never lag behind the health component.
+            if (boundBoss != null && boundBoss.IsAlive) SyncBossFraction();
+            // The percentage label is re-derived from the same authoritative fraction, so it can never drift
+            // from the bar even if the target changed without a HealthChanged event.
+            RefreshBossPercent();
+
+            bossFillFraction = Mathf.MoveTowards(bossFillFraction, bossTargetFraction, dt / BossFillSeconds);
+
+            if (bossGhostFraction > bossTargetFraction + .0001f)
+            {
+                if (bossGhostHold > 0f) bossGhostHold -= dt;
+                else bossGhostFraction = Mathf.MoveTowards(bossGhostFraction, bossTargetFraction, dt / BossGhostSeconds);
+            }
+            else bossGhostFraction = Mathf.Max(bossGhostFraction, bossFillFraction);
+
+            if (bossFillFraction > bossTargetFraction) bossGhostFraction = Mathf.Max(bossGhostFraction, bossFillFraction);
+            ApplyBossWidths();
+
+            bossFlash = Mathf.MoveTowards(bossFlash, 0f, dt / DamageFlashSeconds);
+            Color tier = bossTargetFraction > CriticalFraction ? BossAccentColor : BossLowColor;
+            if (bossFillImage != null) bossFillImage.color = tier;
+            if (bossAccentImage != null) bossAccentImage.color = new Color(tier.r, tier.g, tier.b, .96f);
+            if (bossPercentText != null) bossPercentText.color = tier;
+            if (bossFlashImage != null) bossFlashImage.color = new Color(1f, .55f, .45f, bossFlash * .4f);
+
+            // Stays up while a boss is bound or while a killed boss's fill is still draining.
+            bool shouldShow = boundBoss != null || bossFillFraction > .002f;
+            bossAlpha = Mathf.MoveTowards(bossAlpha, shouldShow ? 1f : 0f, dt / BossFadeSeconds);
+            if (bossGroup != null) bossGroup.alpha = bossAlpha;
+            bool visible = bossAlpha > .002f;
+            if (bossPanel.activeSelf != visible) bossPanel.SetActive(visible);
+        }
+
+        private void ApplyBossWidths()
+        {
+            if (bossFill != null) bossFill.sizeDelta = new Vector2(BossBarWidth * bossFillFraction, BossBarHeight);
+            if (bossGhost != null) bossGhost.sizeDelta = new Vector2(BossBarWidth * bossGhostFraction, BossBarHeight);
+        }
+
         // Returns true while the authoritative schedule is inside the countdown window.
         private bool ResolveCountdown(out int seconds)
         {
@@ -648,6 +868,8 @@ namespace JuegoTI.UI
             if (weapon != null) weapon.AmmoChanged -= RefreshAmmo;
             if (waveManager != null) waveManager.StateChanged -= RefreshWave;
             if (portal != null) portal.StateChanged -= RefreshPortal;
+            EnemyBoss.RegistryChanged -= RefreshBoss;
+            DetachBoss();
         }
 
         private RectTransform Panel(string name, RectTransform parent, Vector2 anchor, Vector2 pivot, Vector2 position, Vector2 size, Color color)

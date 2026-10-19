@@ -16218,11 +16218,13 @@ MonoBehaviour:
   - {fileID: 162577488}
   - {fileID: 1771399280}
   - {fileID: 2081457897}
-  enemiesPerWave: 030000000400000005000000i
+  enemiesPerWave: 050000000600000007000000i
   spawnDelay: 1.5
   interWaveDelay: 6
-  maxSimultaneousAlive: 5
+  maxSimultaneousAlive: 7
   spawnedEnemiesParent: {fileID: 0}
+  bossPrefab: {fileID: 7773266735913055304, guid: aca37b5096520074cb184f6321a989a0, type: 3}
+  bossWaveIndex: 3
 --- !u!1 &1105747550
 GameObject:
   m_ObjectHideFlags: 0

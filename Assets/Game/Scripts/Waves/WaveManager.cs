@@ -20,6 +20,15 @@ namespace JuegoTI.Waves
         [SerializeField, Min(1)] private int maxSimultaneousAlive = 5;
         [SerializeField] private Transform spawnedEnemiesParent;
 
+        // ---- Boss encounter ---------------------------------------------------------------------
+        // Additive: when a boss prefab is assigned it joins the boss wave exactly once and is then counted
+        // with the rest of that wave's living enemies, so "all waves cleared" can never fire while it stands.
+        [Header("Boss Encounter")]
+        [Tooltip("Optional. The level's unique boss. Spawned once, at the start of the boss wave.")]
+        [SerializeField] private GameObject bossPrefab;
+        [Tooltip("1-based wave the boss joins. 0 or less means the final wave.")]
+        [SerializeField, Min(0)] private int bossWaveIndex;
+
         private readonly List<EnemyHealth> aliveEnemies = new List<EnemyHealth>();
         private readonly List<EnemyHealth> allSpawnedInSession = new List<EnemyHealth>();
         private readonly List<double> spawnTimestamps = new List<double>();
@@ -38,6 +47,8 @@ namespace JuegoTI.Waves
         private bool allWavesCompleted;
         private bool startupFailed;
         private int nextSpawnPointCursor;
+        private bool bossSpawned;
+        private EnemyHealth bossHealth;
 
         public int CurrentWaveIndex => currentWaveIndex;
         public int CurrentWaveNumber => currentWaveIndex >= 0 ? currentWaveIndex + 1 : 0;
@@ -66,6 +77,11 @@ namespace JuegoTI.Waves
         public bool IsWaitingBetweenWaves => waitingBetweenWaves;
         public bool AllWavesCompleted => allWavesCompleted;
         public bool StartupFailed => startupFailed;
+        public GameObject BossPrefab => bossPrefab;
+        public bool HasBossConfigured => bossPrefab != null;
+        public bool BossSpawned => bossSpawned;
+        public EnemyHealth Boss => bossHealth;
+        public int BossWaveNumber => ResolveBossWaveIndex() + 1;
         public double NextSpawnTime => nextSpawnAt;
         public double NextWaveStartTime => nextWaveAt;
 
@@ -75,6 +91,7 @@ namespace JuegoTI.Waves
         public event Action<EnemyController, int, int> OnEnemySpawned;
         public event Action<EnemyHealth, int, int> OnEnemyDefeated;
         public event Action OnAllWavesCompleted;
+        public event Action<EnemyHealth> OnBossSpawned;
 
         private void Awake()
         {
@@ -193,6 +210,21 @@ namespace JuegoTI.Waves
                 return false;
             }
 
+            // A broken boss prefab must never brick the whole wave director: the encounter is dropped and the
+            // regular waves run exactly as before, while the error stays loud in the console.
+            if (bossPrefab != null)
+            {
+                var bossController = bossPrefab.GetComponent<EnemyController>();
+                var bossHealthComponent = bossPrefab.GetComponent<EnemyHealth>();
+                var bossAgent = bossPrefab.GetComponent<NavMeshAgent>();
+                if (bossController == null || bossHealthComponent == null || bossAgent == null)
+                {
+                    Debug.LogError("[Wave] bossPrefab must have a NavMeshAgent, EnemyHealth and EnemyController; " +
+                                   "the boss encounter is disabled for this scene.", this);
+                    bossPrefab = null;
+                }
+            }
+
             return true;
         }
 
@@ -262,6 +294,12 @@ namespace JuegoTI.Waves
             Debug.Log($"[Wave] Wave {CurrentWaveNumber}/{TotalWaveCount} started ({currentWaveTargetCount} enemies).", this);
             OnWaveStarted?.Invoke(CurrentWaveNumber, TotalWaveCount);
             StateChanged?.Invoke();
+
+            // The boss joins its wave exactly once. ResolveBossWaveIndex plus the bossSpawned latch are the only
+            // gates, so repeated state changes, a second spawn check in Update or any extra BeginWave call can
+            // never produce a duplicate boss. It is added to aliveEnemies without touching the regular spawn
+            // counters, which is exactly what makes the wave - and therefore the portal - wait for it.
+            if (!bossSpawned && bossPrefab != null && waveIndex == ResolveBossWaveIndex()) SpawnBoss(now);
 
             // Spawn the first enemy of the wave immediately upon wave start.
             if (!SpawnNextEnemy(now))
@@ -340,6 +378,73 @@ namespace JuegoTI.Waves
             OnEnemySpawned?.Invoke(controller, currentWaveSpawnedCount, currentWaveTargetCount);
             StateChanged?.Invoke();
             return true;
+        }
+
+        private int ResolveBossWaveIndex()
+        {
+            if (enemiesPerWave == null || enemiesPerWave.Length == 0) return -1;
+            if (bossWaveIndex <= 0) return enemiesPerWave.Length - 1;
+            return Mathf.Clamp(bossWaveIndex - 1, 0, enemiesPerWave.Length - 1);
+        }
+
+        // Mirrors SpawnNextEnemy: same marker choice, same NavMesh sampling, same separation and the same
+        // death hook, so the boss is a first-class member of the wave rather than a special case bolted on.
+        private void SpawnBoss(double now)
+        {
+            bossSpawned = true;   // one attempt per encounter, whatever the outcome
+
+            Transform marker = SelectSpawnMarker();
+            if (!NavMesh.SamplePosition(marker.position, out NavMeshHit hit, 0.5f, NavMesh.AllAreas))
+            {
+                Debug.LogError($"[Wave] Failed to sample NavMesh within 0.5 m of the boss spawn point '{marker.name}' ({marker.position}).", this);
+                return;
+            }
+
+            Vector3 spawnPos = ApplyLocalSeparationIfOccupied(hit.position);
+            ResolvePlayerSpawnReference();
+            Vector3 lookTarget = playerSpawnTransform != null ? playerSpawnTransform.position : Vector3.zero;
+            Vector3 facing = lookTarget - spawnPos;
+            facing.y = 0f;
+            Quaternion spawnRot = facing.sqrMagnitude > 0.0001f
+                ? Quaternion.LookRotation(facing.normalized, Vector3.up)
+                : marker.rotation;
+
+            GameObject instance = Instantiate(bossPrefab, spawnPos, spawnRot, spawnedEnemiesParent);
+            EnemyBoss bossMarker = instance.GetComponent<EnemyBoss>();
+            instance.name = bossMarker != null
+                ? $"Boss_{bossMarker.DisplayName.Replace(' ', '_')}"
+                : $"Boss_{gameObject.scene.name}";
+
+            var agent = instance.GetComponent<NavMeshAgent>();
+            if (agent != null && agent.enabled) agent.Warp(spawnPos);
+
+            var health = instance.GetComponent<EnemyHealth>();
+            var controller = instance.GetComponent<EnemyController>();
+            if (health == null || controller == null || agent == null || !agent.enabled)
+            {
+                Debug.LogError($"[Wave] Spawned boss '{instance.name}' is missing required components at {spawnPos}.", this);
+                return;
+            }
+
+            bossHealth = health;
+            spawnTimestamps.Add(now);
+            aliveEnemies.Add(health);
+            allSpawnedInSession.Add(health);
+            if (aliveEnemies.Count > PeakSimultaneousAlive) PeakSimultaneousAlive = aliveEnemies.Count;
+
+            Action deathHandler = null;
+            deathHandler = () =>
+            {
+                health.Died -= deathHandler;
+                HandleEnemyDied(health);
+            };
+            health.Died += deathHandler;
+
+            Debug.Log($"[Wave] Boss '{instance.name}' joined wave {CurrentWaveNumber}/{TotalWaveCount} at {marker.name} " +
+                      $"({spawnPos:F2}); alive={aliveEnemies.Count}. The wave cannot clear until it dies.", this);
+            OnBossSpawned?.Invoke(health);
+            OnEnemySpawned?.Invoke(controller, currentWaveSpawnedCount, currentWaveTargetCount);
+            StateChanged?.Invoke();
         }
 
         private Transform SelectSpawnMarker()
@@ -434,9 +539,14 @@ namespace JuegoTI.Waves
             if (enemy == null) return;
             if (!aliveEnemies.Remove(enemy)) return;
 
-            currentWaveDefeatedCount++;
+            // The boss is counted as a living enemy so the wave cannot clear without it, but it must not
+            // inflate the regular wave tally: "defeated 8/7" would be a lie and every phase harness that
+            // reads CurrentWaveDefeatedCount would see a count above the wave's own target.
+            bool isBoss = bossHealth != null && ReferenceEquals(enemy, bossHealth);
+            if (!isBoss) currentWaveDefeatedCount++;
             TotalDefeatedCount++;
-            Debug.Log($"[Wave] Enemy defeated ({enemy.name}); wave {CurrentWaveNumber}/{TotalWaveCount}, alive={aliveEnemies.Count}, defeated={currentWaveDefeatedCount}/{currentWaveTargetCount}.", this);
+            Debug.Log($"[Wave] {(isBoss ? "Boss" : "Enemy")} defeated ({enemy.name}); wave {CurrentWaveNumber}/{TotalWaveCount}, " +
+                      $"alive={aliveEnemies.Count}, defeated={currentWaveDefeatedCount}/{currentWaveTargetCount}.", this);
             OnEnemyDefeated?.Invoke(enemy, currentWaveDefeatedCount, currentWaveTargetCount);
 
             if (waveActive && currentWaveSpawnedCount >= currentWaveTargetCount && aliveEnemies.Count == 0)
