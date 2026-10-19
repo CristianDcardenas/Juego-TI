@@ -1,0 +1,22 @@
+IMMERSIVE SPATIAL AUDIO - INSTALL
+unity 6000.6.3f1
+created Assets/Game/Config/GameAudioLibrary.asset with 13 cues, playable=13
+  gains master=0,85 weapons=0,80 enemies=0,75 player=0,85 interactions=0,70 ambience=0,45
+player prefab: AudioRig at 'AudioRig' director+weaponAudio+playerFeedback+ambience+portal weapon=True health=True muzzle=CameraRoot/MainCamera/WeaponRoot/RiflePlaceholder/MuzzleFlash
+BasicEnemy.prefab: EnemyAudio controller=True health=True
+BasicEnemy_Level01.prefab: EnemyAudio controller=True health=True
+AmmoPickup.prefab: PickupAudio pickup=True
+
+VERIFY
+  library present = True  cues = 13  playable = 13
+  player AudioRig = AudioRig
+  player WeaponAudio = True
+  player PlayerFeedbackAudio = True
+  player AmbienceAudio = True
+  player PortalAudio = True
+  player AudioListener count (must be 1, already on the camera) = 1
+  BasicEnemy.prefab EnemyAudio = True
+  BasicEnemy_Level01.prefab EnemyAudio = True
+  AmmoPickup.prefab PickupAudio = True
+
+RESULT: install complete

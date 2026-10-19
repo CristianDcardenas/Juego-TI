@@ -1,0 +1,28 @@
+reloading scene Level01_CursedForest
+--- after reload ---
+scene=Level01_CursedForest timeScale=1
+WeaponRoot localPosition=(0.220, -0.175, 0.450) worldPosition=(0.220, 1.515, -12.550)
+  Receiver active=True tris=660 visible=True shadow=Off mats=Wpn_Gunmetal
+  Handguard active=True tris=480 visible=True shadow=Off mats=Wpn_Graphite
+  TopRail active=True tris=1320 visible=True shadow=Off mats=Wpn_Gunmetal
+  Barrel active=True tris=360 visible=True shadow=Off mats=Wpn_Steel
+  Optic active=True tris=408 visible=True shadow=Off mats=Wpn_Gunmetal
+  OpticLens active=True tris=48 visible=True shadow=Off mats=Wpn_OpticGlass
+  FrontSight active=True tris=240 visible=True shadow=Off mats=Wpn_Gunmetal
+  Stock active=True tris=396 visible=True shadow=Off mats=Wpn_Polymer
+  Grip active=True tris=300 visible=True shadow=Off mats=Wpn_Polymer
+  Magazine active=True tris=240 visible=True shadow=Off mats=Wpn_Graphite
+  RubberFurniture active=True tris=180 visible=True shadow=Off mats=Wpn_Rubber
+  SteelDetails active=True tris=360 visible=True shadow=Off mats=Wpn_Steel
+  MuzzleFlash active=False tris=768 visible=False shadow=Off mats=Graybox_FpsFeedback
+renderers=13 triangles=5760
+muzzleFlash = RiflePlaceholder/MuzzleFlash active=False localPos=(0.000, 0.018, 0.468)
+
+capture -> C:\Users\aleja\Juego-TI\.Aura\Automation\WeaponVisual\PlayMode_Gameplay.png
+capture -> C:\Users\aleja\Juego-TI\.Aura\Automation\WeaponVisual\PlayMode_MuzzleFlash_74.png
+muzzleFlash active = True
+capture -> C:\Users\aleja\Juego-TI\.Aura\Automation\WeaponVisual\PlayMode_MuzzleFlash_80.png
+muzzleFlash active = True
+capture -> C:\Users\aleja\Juego-TI\.Aura\Automation\WeaponVisual\PlayMode_MuzzleFlash_86.png
+muzzleFlash active = True
+capture sequence finished

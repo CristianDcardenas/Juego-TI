@@ -1,0 +1,166 @@
+AMMO FEATURE PLAY MODE RUN
+runInBackground forced to True for frame-accurate firing tests
+scene at start = Level01_CursedForest
+WEAPON: magazine=30 reserve=90 magazineSize=30 maxReserve=120 reload=1,15 damage=25 fireInterval=0,25
+HUD: displayedAmmo="30 / 90" panelVisible=True state=""
+INPUT: canControl=True cursorCaptured=True
+PLAYER: health=100/100 dead=False
+  PASS ammunition panel exists and is active
+  PASS HUD text matches the weapon (30 / 90)
+  PASS HUD is bound to the player's HitscanWeapon
+  PASS weapon damage (25) and fire interval (.25) are unchanged
+  input after forcing the gate open: canControl=True
+  PASS player input control is available for the firing tests
+  PASS ammunition panel has a RectTransform
+  PASS panel is anchored to the bottom-right corner
+  screen=(1366.00, 768.00) ammoRect=(x:1077.93, y:32.01, width:256.06, height:115.23)
+  PASS panel sits in the right half of the screen
+  PASS panel is anchored near the bottom edge (yMin=32px)
+  PASS panel is anchored near the right edge (xMax=1334px)
+  HealthPanel: (x:32.01, y:32.01, width:352.09, height:115.23) overlapsAmmo=False
+  PASS ammunition panel does not overlap HealthPanel
+  ClockPanel: (x:1105.67, y:654.91, width:234.72, height:87.49) overlapsAmmo=False
+  PASS ammunition panel does not overlap ClockPanel
+  TimeHint: (x:485.62, y:23.47, width:394.76, height:40.54) overlapsAmmo=False
+  PASS ammunition panel does not overlap TimeHint
+  WavePanel: (x:25.61, y:661.31, width:245.39, height:81.09) overlapsAmmo=False
+  PASS ammunition panel does not overlap WavePanel
+  PortalPanel: (x:25.61, y:595.16, width:245.39, height:57.61) overlapsAmmo=False
+  PASS ammunition panel does not overlap PortalPanel
+  WaveCountdown inactive, skipped
+  CompletionBanner inactive, skipped
+  PASS ammunition panel does not cover the crosshair area
+-- step 1 @ 0,25s (frame 1)
+  reserve forced to 110 for the clamp test (weapon.Reserve=110)
+  PASS spawner placed a pickup
+  pickup A at (-14.82, 0.30, 6.05) active=1
+-- step 2 @ 0,75s (frame 36)
+  PASS pickup A exists
+  pickup A position = (-14.823, 0.300, 6.051)
+  ground ray hit y=0,000 normal.y=1,00
+  PASS pickup rests on the ground (pickup y 0,30)
+  PASS pickup rests on a walkable, non-vertical surface
+  PASS pickup is inside the playable field (|x| and |z| within 17,5 m)
+  PASS pickup is not on top of the player (24,14 m)
+  PASS pickup is on the baked NavMesh (reachable)
+-- step 3 @ 1,16s (frame 73)
+  player teleported onto pickup A at (-14.82, 0.04, 6.05)
+-- step 4 @ 1,66s (frame 118)
+  PASS pickup A was collected by walking into it
+  PASS the accepted amount was clamped to the free reserve space (10 of 30), got 10
+  PASS reserve reached its configured limit and not one round more (120)
+  PASS HUD updated immediately after collection (30 / 120)
+  HUD state text after collection = "+30"
+  spawner: spawned=1 collected=1 active=0
+-- step 5 @ 2,06s (frame 170)
+  PASS a second pickup spawned for the full-reserve test
+-- step 6 @ 2,37s (frame 200)
+  PASS pickup B exists
+  TryCollect twice while the reserve is full: first=False second=False reserve=120 rejections=2
+  PASS a full reserve refuses the pickup instead of consuming it
+  PASS a repeated trigger cannot award ammunition twice
+  PASS the refused pickup did not change the reserve
+  PASS the refused pickup stays in the world
+  TryCollect twice with room: once=True twice=False reserve=90
+  PASS a single collection is accepted when the reserve has room
+  PASS the same pickup cannot be collected a second time
+  PASS exactly one payload was awarded (reserve 60 -> 90)
+  PASS the collected pickup is consumed
+-- step 7 @ 2,87s (frame 254)
+  PASS shot 1 decremented the magazine (30 -> 29)
+  PASS HUD tracked shot 1 immediately (29 / 90)
+  PASS shot 2 decremented the magazine (29 -> 28)
+  PASS HUD tracked shot 2 immediately (28 / 90)
+  PASS shot 3 decremented the magazine (28 -> 27)
+  PASS HUD tracked shot 3 immediately (27 / 90)
+  PASS shot 4 decremented the magazine (27 -> 26)
+  PASS HUD tracked shot 4 immediately (26 / 90)
+  PASS shot 5 decremented the magazine (26 -> 25)
+  PASS HUD tracked shot 5 immediately (25 / 90)
+  PASS shot 6 decremented the magazine (25 -> 24)
+  PASS HUD tracked shot 6 immediately (24 / 90)
+  PASS shot 7 decremented the magazine (24 -> 23)
+  PASS HUD tracked shot 7 immediately (23 / 90)
+  PASS shot 8 decremented the magazine (23 -> 22)
+  PASS HUD tracked shot 8 immediately (22 / 90)
+  PASS shot 9 decremented the magazine (22 -> 21)
+  PASS HUD tracked shot 9 immediately (21 / 90)
+  PASS shot 10 decremented the magazine (21 -> 20)
+  PASS HUD tracked shot 10 immediately (20 / 90)
+  PASS shot 11 decremented the magazine (20 -> 19)
+  PASS HUD tracked shot 11 immediately (19 / 90)
+  PASS shot 12 decremented the magazine (19 -> 18)
+  PASS HUD tracked shot 12 immediately (18 / 90)
+  PASS shot 13 decremented the magazine (18 -> 17)
+  PASS HUD tracked shot 13 immediately (17 / 90)
+  PASS shot 14 decremented the magazine (17 -> 16)
+  PASS HUD tracked shot 14 immediately (16 / 90)
+  PASS shot 15 decremented the magazine (16 -> 15)
+  PASS HUD tracked shot 15 immediately (15 / 90)
+  PASS shot 16 decremented the magazine (15 -> 14)
+  PASS HUD tracked shot 16 immediately (14 / 90)
+  PASS shot 17 decremented the magazine (14 -> 13)
+  PASS HUD tracked shot 17 immediately (13 / 90)
+  PASS shot 18 decremented the magazine (13 -> 12)
+  PASS HUD tracked shot 18 immediately (12 / 90)
+  PASS shot 19 decremented the magazine (12 -> 11)
+  PASS HUD tracked shot 19 immediately (11 / 90)
+  PASS shot 20 decremented the magazine (11 -> 10)
+  PASS HUD tracked shot 20 immediately (10 / 90)
+  PASS shot 21 decremented the magazine (10 -> 9)
+  PASS HUD tracked shot 21 immediately (9 / 90)
+  PASS shot 22 decremented the magazine (9 -> 8)
+  PASS HUD tracked shot 22 immediately (8 / 90)
+  PASS shot 23 decremented the magazine (8 -> 7)
+  PASS HUD tracked shot 23 immediately (7 / 90)
+  PASS shot 24 decremented the magazine (7 -> 6)
+  PASS HUD tracked shot 24 immediately (6 / 90)
+  PASS shot 25 decremented the magazine (6 -> 5)
+  PASS HUD tracked shot 25 immediately (5 / 90)
+  PASS shot 26 decremented the magazine (5 -> 4)
+  PASS HUD tracked shot 26 immediately (4 / 90)
+  PASS shot 27 decremented the magazine (4 -> 3)
+  PASS HUD tracked shot 27 immediately (3 / 90)
+  PASS shot 28 decremented the magazine (3 -> 2)
+  PASS HUD tracked shot 28 immediately (2 / 90)
+  PASS shot 29 decremented the magazine (2 -> 1)
+  PASS HUD tracked shot 29 immediately (1 / 90)
+  PASS shot 30 decremented the magazine (1 -> 0)
+  PASS HUD tracked shot 30 immediately (0 / 90)
+  reload started after 30 shots; progress=0,01
+  PASS the HUD reports the reload state (got "RECARGANDO")
+-- step 8 @ 10,25s (frame 1173)
+  PASS the automatic reload finished
+  PASS the magazine refilled to full (30)
+  PASS the reserve paid for the reload (60 expected after the top-up test, got 60)
+  PASS HUD shows the reloaded values (30 / 60)
+  PASS the reload state clears once the magazine is full ("")
+  shots fired to empty the magazine = 30
+-- step 9 @ 12,06s (frame 1392)
+  low-ammo shots=5 magazine=25 fraction=0,83
+  low-ammo shots=10 magazine=20 fraction=0,67
+  low-ammo shots=15 magazine=15 fraction=0,50
+  low-ammo shots=20 magazine=10 fraction=0,33
+  magazine=7 fraction=0,23 lowWarning=True fillColor=RGBA(0.950, 0.720, 0.220, 0.861)
+  PASS the low-ammunition warning is active at or below 25% of the magazine
+  PASS the low-ammunition fill switched to the caution colour
+-- step 10 @ 17,68s (frame 2101)
+  RefillReserve(999) accepted 60; reserve=120
+  PASS a large refill is clamped to maxReserveAmmo (120)
+  player dead=True; nextSpawnAt forced due; spawner active=False
+  PASS the player is dead for the suspension test
+  PASS the spawner reports gameplay as inactive while the player is dead
+-- step 11 @ 19,19s (frame 2264)
+  PASS no pickup spawned while dead (3 now, 3 before)
+  PASS the death overlay is showing
+  retry requested; waiting for a fresh player instance
+-- step 12 @ 19,20s (frame 2265)
+  after retry: spawners=1 pickups=0 magazine=30 reserve=90 hud="30 / 90"
+  PASS exactly one spawner exists after the retry (no duplicates)
+  PASS no stale pickups survived the retry (0 live)
+  PASS the ammo state reset with the level (30 / 90)
+  PASS the HUD reads the fresh weapon state (30 / 90)
+  PASS the ammunition panel is present after the retry
+
+RESULT: completed all steps
+ALL CHECKS PASSED

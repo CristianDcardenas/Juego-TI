@@ -1,0 +1,163 @@
+IMMERSIVE SPATIAL AUDIO - PLAY MODE RUN
+unity 6000.6.3f1  runInBackground=True
+scene at start = Level01_CursedForest
+
+-- step 1 @ 5,12s (frame 1)
+  PASS exactly one AudioListener exists in the level (1)
+  PASS the single AudioListener is enabled
+  PASS the AudioListener sits on the camera ('MainCamera')
+  PASS a GameAudioDirector is present
+  PASS the director owns 12 voices (12)
+  PASS every voice source was created (12)
+  PASS the director lives on the player's AudioRig child
+  PASS the director has a cue library assigned
+  PASS the library holds 13 cues (13)
+  PASS every cue is playable (13)
+  PASS the master and group gains are applied
+  PASS the AudioRig carries WeaponAudio, PlayerFeedbackAudio, AmbienceAudio and PortalAudio
+  PASS the weapon cue is positioned at the muzzle (MuzzleFlash)
+  PASS weapon damage is still 25 (25)
+  PASS fire interval is still .25 (0,25)
+  PASS the ammunition model is untouched (30 / 90, size 30, max reserve 120)
+  PASS player health is untouched (100 / 100)
+
+-- step 2 @ 5,13s (frame 2)
+  .... 'weapon.shot' -> 3 clip(s) 'synth.gunshot.v0' 1ch 44100Hz 0,30s blend=0,80 near/far=4/60 vol=0,90 loop=False
+  .... 'weapon.reload.start' -> 2 clip(s) 'synth.reloadstart.v0' 1ch 44100Hz 0,24s blend=0,55 near/far=3/25 vol=0,60 loop=False
+  .... 'weapon.reload.complete' -> 2 clip(s) 'synth.reloadcomplete.v0' 1ch 44100Hz 0,34s blend=0,55 near/far=3/25 vol=0,62 loop=False
+  .... 'enemy.attack' -> 3 clip(s) 'synth.enemyattack.v0' 1ch 44100Hz 0,46s blend=1,00 near/far=3/45 vol=0,85 loop=False
+  .... 'enemy.footstep' -> 3 clip(s) 'synth.enemyfootstep.v0' 1ch 44100Hz 0,17s blend=1,00 near/far=2/28 vol=0,50 loop=False
+  .... 'enemy.hurt' -> 2 clip(s) 'synth.enemyhurt.v0' 1ch 44100Hz 0,23s blend=1,00 near/far=3/40 vol=0,80 loop=False
+  .... 'enemy.death' -> 2 clip(s) 'synth.enemydeath.v0' 1ch 44100Hz 0,78s blend=1,00 near/far=4/55 vol=0,90 loop=False
+  .... 'player.hurt' -> 2 clip(s) 'synth.playerhurt.v0' 1ch 44100Hz 0,32s blend=0,25 near/far=2/12 vol=0,80 loop=False
+  .... 'player.death' -> 1 clip(s) 'synth.playerdeath.v0' 1ch 44100Hz 1,15s blend=0,30 near/far=2/15 vol=0,90 loop=False
+  .... 'pickup.ammo' -> 2 clip(s) 'synth.ammopickup.v0' 1ch 44100Hz 0,24s blend=0,90 near/far=3/30 vol=0,80 loop=False
+  .... 'portal.unlock' -> 1 clip(s) 'synth.portalunlock.v0' 1ch 44100Hz 1,45s blend=1,00 near/far=6/70 vol=0,85 loop=False
+  .... 'ambience.day' -> 1 clip(s) 'synth.ambienceday.v0' 2ch 44100Hz 6,00s blend=0,00 near/far=1/500 vol=0,55 loop=True
+  .... 'ambience.night' -> 1 clip(s) 'synth.ambiencenight.v0' 2ch 44100Hz 6,00s blend=0,00 near/far=1/500 vol=0,55 loop=True
+  PASS all 13 cue ids exist in the library
+  PASS every cue resolves to at least one clip
+  PASS every effect clip is mono and both ambience beds are stereo
+  PASS every clip is generated at 44100 Hz
+  PASS every pitch range is well ordered
+  PASS every effect cue is spatially blended
+  PASS both ambience beds are authored flat (spatialBlend 0)
+  PASS both ambience beds are authored as loops
+  PASS variants reduce repetition (25 clips for 13 cues)
+
+-- step 3 @ 5,14s (frame 3)
+  PASS firing plays weapon.shot (last cue 'weapon.shot')
+  PASS the shot is mixed in the Weapons group
+  PASS the shot clip is mono so Unity can pan it (1ch)
+  PASS the shot voice is spatial (blend 0,80)
+  PASS the shot voice has no doppler, so movement cannot bend its pitch
+  PASS the shot uses the cue's 60 m range
+  PASS the shot has an audible volume (0,612)
+  PASS the shot is positioned at the muzzle
+  PASS one shot cue per round fired (0 -> 1)
+  PASS the ammunition model still advances exactly one round (30 -> 29)
+
+-- step 4 @ 5,45s (frame 26)
+  PASS starting a reload plays weapon.reload.start (last cue 'weapon.reload.start')
+  PASS exactly one reload-start cue per reload
+  PASS the weapon is reloading, so the cue tracked a real reload
+
+-- step 7 @ 5,66s (frame 45)
+  PASS completing the reload plays weapon.reload.complete (1)
+  PASS the reload finished on the weapon's own timer (30/30)
+  PASS no playback request was rejected (0)
+
+-- step 8 @ 7,16s (frame 191)
+  PASS every spawned enemy carries EnemyAudio (3 live of 3 audited)
+  PASS EnemyAudio is wired to the enemy's controller and health
+  PASS an enemy swing plays enemy.attack (last cue 'enemy.attack')
+  PASS one attack cue per swing
+  PASS the attack is mixed in the Enemies group
+  PASS the attack is positioned on that enemy, not on the listener
+
+-- step 9 @ 7,18s (frame 192)
+  PASS losing health plays enemy.hurt (last cue 'enemy.hurt')
+  PASS one hurt cue per hit
+  PASS EnemyAudio counted the hurt cue (1)
+  PASS the enemy died through the existing damage path
+  PASS dying plays enemy.death once
+  PASS the death cue was the last thing played (last cue 'enemy.death')
+  PASS EnemyAudio counted the death cue (1)
+  PASS the killing blow does not also fire a hurt cue
+
+-- step 10 @ 7,26s (frame 193)
+  .... footsteps so far = 19 across 3 enemy/enemies, stride 2,40 m
+  PASS walking enemies produce footsteps (19 so far)
+  PASS the stride is a real distance, so cadence follows speed (2,40 m)
+  PASS every footstep accumulator stays inside one stride (0 outside)
+
+-- step 11 @ 7,87s (frame 251)
+  PASS the pickup was collected through its normal trigger path
+  PASS collecting ammunition plays pickup.ammo (last cue 'pickup.ammo')
+  PASS exactly one chime per collection
+  PASS the chime is mixed in the Interactions group
+  PASS the chime has an audible volume (0,476)
+
+-- step 12 @ 7,88s (frame 252)
+  PASS PortalAudio bound itself to the level's portal without a scene reference
+  PASS the portal unlocked (existing gate, unchanged)
+  PASS unlocking plays portal.unlock (last cue 'portal.unlock')
+  PASS the fanfare fires exactly once
+  PASS PortalAudio counted one fanfare (1)
+  PASS the fanfare is positioned at the portal
+  PASS a second unlock request makes no second sound
+
+-- step 13 @ 7,90s (frame 253)
+  PASS both ambience beds are built
+  PASS both beds are running simultaneously
+  PASS both beds loop
+  PASS both beds are stereo (2ch / 2ch)
+  .... beds: 'synth.ambienceday.v0' and 'synth.ambiencenight.v0'
+  .... clock 574 local minutes, nightFactor 0,000 -> 0,000  day vol 0,210 night vol 0,000
+  PASS the target follows the clock's local time of day
+  PASS the audible crossfade converges on the target
+  PASS at least one bed is audible
+  PASS the louder bed is the one the clock asks for
+  PASS 00:00 is night (1.00)
+  PASS 04:00 is still night (1.00)
+  PASS 06:15 is halfway through dawn (0.50)
+  PASS 07:30 is full day (0.00)
+  PASS 17:00 is still full day (0.00)
+  PASS 18:30 is halfway through dusk (0.50)
+  PASS 20:00 is full night (1.00)
+
+-- step 14 @ 7,92s (frame 254)
+  PASS taking damage plays player.hurt (last cue 'player.hurt')
+  PASS one hurt cue per hit
+  PASS PlayerFeedbackAudio counted the hurt cue (1)
+  PASS the hurt cue scales with damage (0,77)
+  PASS health still changed by exactly the damage taken
+
+-- step 15 @ 7,93s (frame 255)
+  PASS the player died through the existing damage path
+  PASS dying plays player.death once
+  PASS the death cue was the last thing played (last cue 'player.death')
+  PASS PlayerFeedbackAudio counted the death cue
+  PASS the death overlay is showing over the new sound
+
+-- step 16 @ 7,95s (frame 256)
+  PASS the death state holds while the cue finishes
+  PASS the death overlay is still up
+  PASS ambience keeps running under the death overlay
+  PASS no playback was rejected during the run (0)
+
+-- step 17 @ 8,35s (frame 294)
+  .... retry requested; waiting for a fresh player + AudioRig
+
+-- step 18 @ 8,36s (frame 295)
+  PASS exactly one director after the retry (1)
+  PASS still exactly one enabled AudioListener after the retry (1)
+  PASS the retry rebuilt the AudioRig on the new player
+  PASS the ambience beds restarted with the level
+  PASS the weapon reset with the level (30 / 90)
+  PASS the new director starts with a clean cue history
+  PASS the new director has rejected nothing
+  director totals: plays=2 rejected=0 lastReject=""
+
+RESULT: completed all steps
+ALL CHECKS PASSED

@@ -1,0 +1,10 @@
+Enemy redesign install
+materials: Assets/Game/Materials/EnemySoldier (7 authored URP Lit) reusing the existing body/accent/leaf palette for the uniform
+prefab Assets/Game/Prefabs/Enemies/BasicEnemy.prefab: 53 renderers, 65 nodes, 0 colliders, rig wired, root components untouched.
+prefab Assets/Game/Prefabs/Enemies/BasicEnemy_Level01.prefab: 53 renderers, 65 nodes, 0 colliders, rig wired, root components untouched.
+audit:
+  PASS Assets/Game/Prefabs/Enemies/BasicEnemy.prefab: 53 mesh parts, 13 pivots, 0 colliders, root components and sight mask intact.
+  PASS Assets/Game/Prefabs/Enemies/BasicEnemy_Level01.prefab: 53 mesh parts, 13 pivots, 0 colliders, root components and sight mask intact.
+  PASS protected enemy materials still present (night readability classifier inputs).
+  PASS EnemyConfig_BasicEnemy unchanged (75 HP, 3 m/s, 60 m, 1.6 m, 10 dmg, 1 s).
+

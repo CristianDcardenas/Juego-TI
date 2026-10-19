@@ -1,0 +1,13 @@
+# camera (0.000, 1.690, -13.000) 1366x768
+Receiver 940 605
+Handguard 847 498
+TopRail 889 477
+Barrel 813 477
+Optic 953 463
+OpticLens 978 463
+FrontSight 827 438
+Stock 1169 804
+Grip 979 741
+Magazine 931 739
+RubberFurniture 1053 832
+SteelDetails 867 561
