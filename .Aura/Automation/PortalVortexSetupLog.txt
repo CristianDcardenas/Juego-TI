@@ -1,0 +1,6 @@
+Portal vortex install
+Level01: VortexRig built under LevelRoot/Portal (frame shutters + 4 interior layers).
+Materials: Assets/Game/Materials/Portal/Portal_Vortex_{Background,Spiral,Foreground,Core}.mat
+Arena signature: 1007 portal-excluded records byte-identical before and after the install.
+Portal, wave manager, HUD, arena geometry, lighting and post-processing untouched.
+Phase 5 baseline note: 1001 record(s) differ — pre-existing Phase 7 art drift, not caused by this install (see the before/after equality above).

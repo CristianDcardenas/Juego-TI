@@ -1,0 +1,57 @@
+PASS
+PASS: Exactly one PortalVortexRig is authored (found 1).
+PASS: The rig is LevelRoot/Portal/VortexRig and does not introduce a second portal.
+PASS: The rig observes the existing LevelPortal.
+PASS: PortalFrame and PortalInterior are separate siblings under the rig.
+PASS: The interior is a sibling of the frame, not a child of it.
+PASS: Four layered interior quads are authored (found 4).
+PASS: The frame holds exactly the two shutters and nothing else.
+PASS: Every interior renderer is one of the four vortex layers.
+PASS: The authored frame rotation is identity (the opening is not a spin).
+PASS: Shutter_Left is authored unrotated.
+PASS: Shutter_Right is authored unrotated.
+PASS: The shutters are authored closed and meet at the opening centre (gap 0,000 m).
+PASS: The shutters cover the full 2.90 x 3.05 authored opening.
+PASS: Interior layer 0 (EnergyLayer_Background) uses JuegoTI/PortalVortex.
+PASS: EnergyLayer_Background is collider-free.
+PASS: EnergyLayer_Background is on the raycast-ignored layer so it cannot intercept a shot.
+PASS: EnergyLayer_Background is authored unrotated: its motion comes from the shader, not the Transform.
+PASS: EnergyLayer_Background is authored dormant (_Reveal = 0).
+PASS: Interior layer 1 (EnergyLayer_Spiral) uses JuegoTI/PortalVortex.
+PASS: EnergyLayer_Spiral is collider-free.
+PASS: EnergyLayer_Spiral is on the raycast-ignored layer so it cannot intercept a shot.
+PASS: EnergyLayer_Spiral is authored unrotated: its motion comes from the shader, not the Transform.
+PASS: EnergyLayer_Spiral is authored dormant (_Reveal = 0).
+PASS: Interior layer 2 (EnergyLayer_Foreground) uses JuegoTI/PortalVortex.
+PASS: EnergyLayer_Foreground is collider-free.
+PASS: EnergyLayer_Foreground is on the raycast-ignored layer so it cannot intercept a shot.
+PASS: EnergyLayer_Foreground is authored unrotated: its motion comes from the shader, not the Transform.
+PASS: EnergyLayer_Foreground is authored dormant (_Reveal = 0).
+PASS: Interior layer 3 (EnergyLayer_Core) uses JuegoTI/PortalVortex.
+PASS: EnergyLayer_Core is collider-free.
+PASS: EnergyLayer_Core is on the raycast-ignored layer so it cannot intercept a shot.
+PASS: EnergyLayer_Core is authored unrotated: its motion comes from the shader, not the Transform.
+PASS: EnergyLayer_Core is authored dormant (_Reveal = 0).
+PASS: Each interior layer has its own palette (4 distinct).
+PASS: All four layers spin at different speeds: 0,16, 0,42, -1,05, 0,95
+PASS: The stack contains both rotation directions (0,16, 0,42, -1,05, 0,95).
+PASS: The authored dormant barrier is still visible.
+PASS: The authored energy surface is still hidden while locked.
+PASS: The entry trigger is still disabled while locked.
+PASS: The rig ramps the portal's own existing energy light instead of adding a second one.
+PASS: The shutters reuse the portal's own dormant material, so the locked look is unchanged.
+PASS: Boot: portal locked, rig Dormant with play count 0, both shutters closed over the full 2.90 m opening, all 4 interior layers hidden and the energy light at 0.
+PASS: Frame snapshot taken: 10 portal/frame/interior Transforms recorded for rigidity checks.
+PASS: After 1.2 s of play with no completion the rig is still Dormant, play count is still 0 and every interior layer is still hidden: the sequence cannot start on its own.
+PASS: Evidence .Aura/Automation/PortalVortex/Screenshots/01_Portal_Dormant.png (dormant, before the wave completion unlock).
+PASS: The portal unlock started the opening sequence exactly once (stage Opening, play count 1).
+PASS: Evidence .Aura/Automation/PortalVortex/Screenshots/02_Portal_Opening.png (mid-sequence: shutters retracting, interior appearing (1/4 layers visible)).
+PASS: Mid-sequence: shutters part-way retracted (1,024 of 1.45 m) without rotating, 1 of 4 interior layers revealed, energy light ramping (1,80).
+PASS: Three further Unlock() calls were refused: unlock count stayed 1 and the sequence did not restart.
+PASS: Evidence .Aura/Automation/PortalVortex/Screenshots/03_Portal_Open.png (fully open).
+PASS: The sequence finished in one play: shutters fully retracted, all 4 layers at reveal 1, energy light at its authored intensity from 0.
+PASS: In the steady state the portal, the frame, both shutter rotations and all 4 interior Transforms are bit-identical to boot: nothing is being rotated or scaled to animate the vortex.
+PASS: Interior motion confirmed by rendering the portal twice: mean pixel change 0,0172 inside the opening against 0,0006 in the static ruins band beside it (28,1x, required 4x).
+PASS: Progression preserved: portal unlocked, entry trigger enabled, no entry consumed, no refusal, destination Assets/Scenes/Level02_CorruptedRuins.unity at 540 local minutes, HUD 'PORTAL OPEN'.
+PASS: No runtime errors or exceptions. Time.timeScale stayed 1; no scene, prefab, material, wave manager or lighting asset was modified.
+Warnings observed: none.
