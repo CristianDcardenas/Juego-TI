@@ -32,6 +32,14 @@ namespace JuegoTI.Enemies
         // Only world geometry blocks a melee attack: never the target, never another enemy.
         [SerializeField] private LayerMask sightMask;
 
+        // ---- attack pattern ----------------------------------------------------------------------
+        // The two levels share one prefab and one EnemyConfig asset, so the attack cannot be selected by a
+        // prefab field or a config value: it is resolved once, here, from the level being played.
+        [Header("Attack Pattern")]
+        [Tooltip("Off: the pattern follows the level being played (see EnemyAttackPatterns). On: pins one pattern, for tests only.")]
+        [SerializeField] private bool pinAttackPattern;
+        [SerializeField] private EnemyAttackPattern pinnedAttackPattern = EnemyAttackPattern.Headbutt;
+
         // ---- combat movement --------------------------------------------------------------------
         // Every value below is additive. The authored EnemyConfig, the agent settings copied from it and
         // the melee gate itself are untouched; these only decide *which* point inside the chase the enemy
@@ -95,6 +103,8 @@ namespace JuegoTI.Enemies
         public bool VisualActive => visual != null && visual.gameObject.activeSelf;
         public EnemyConfig Configuration => config;
         public EnemyAttackPhase AttackPhase { get; private set; } = EnemyAttackPhase.None;
+        // Which melee pattern this enemy resolved to from the level; the visual rig poses it.
+        public EnemyAttackPattern AttackPattern { get; private set; } = EnemyAttackPatterns.Fallback;
         // 0..1 through the current Attack sub-phase; the visual rig uses it to pose the telegraph.
         public float AttackPhaseProgress { get; private set; }
         // Signed lateral bias currently applied to the chase destination, in metres.
@@ -126,6 +136,13 @@ namespace JuegoTI.Enemies
             agent.autoBraking = true;
             agent.autoRepath = true;
             agent.updateRotation = true;
+
+            // Resolved before any Start runs, so the first telegraph a spawned enemy plays is already the
+            // right one. GameSession is a plain managed lookup: no scene search, no allocation.
+            JuegoTI.Game.GameSession session = JuegoTI.Game.GameSession.Instance;
+            AttackPattern = pinAttackPattern
+                ? pinnedAttackPattern
+                : EnemyAttackPatterns.Resolve(gameObject.scene, session != null ? session.CurrentLevel : null);
 
             // Golden-angle spread plus an alternating weave sign: two enemies spawned together in the same
             // wave approach from different arcs without any randomness at runtime.
@@ -277,7 +294,23 @@ namespace JuegoTI.Enemies
             if (targetTransform == null) return;
 
             Vector3 desired = ComputeChaseDestination();
-            if (agent.hasPath && agent.pathStatus == NavMeshPathStatus.PathComplete &&
+
+            // A destination written while still approaching can leave the agent parked a few centimetres outside its own
+            // attack gate - the stop distance is MeleeRange, so the agent halts that far from the *destination* - and
+            // the hysteresis below then refuses to rewrite it because the planned point barely moved. Measured at
+            // 1.62 m with speed 0 and a live path after a peer crowded the enemy back out of Attack: inside release
+            // range, outside MeleeRange, never swinging again. When the agent has arrived but is still short of the
+            // gate, the destination is aimed a step through the target so that last half metre is actually walked.
+            bool arrived = !agent.pathPending && agent.hasPath && agent.remainingDistance <= agent.stoppingDistance + .05f;
+            bool stranded = TargetAcquired && DistanceToTarget > config.MeleeRange && arrived;
+            if (stranded)
+            {
+                Vector3 through = desired - transform.position;
+                through.y = 0f;
+                if (through.sqrMagnitude > .0001f) desired -= through.normalized * .35f;
+            }
+
+            if (!stranded && agent.hasPath && agent.pathStatus == NavMeshPathStatus.PathComplete &&
                 (agent.destination - desired).sqrMagnitude < repathDistance * repathDistance) return;
 
             if (NavMesh.SamplePosition(desired, out NavMeshHit hit, 1.2f, NavMesh.AllAreas)) agent.SetDestination(hit.position);

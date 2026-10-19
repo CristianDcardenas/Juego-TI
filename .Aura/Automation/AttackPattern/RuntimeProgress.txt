@@ -1,0 +1,21 @@
+PASS
+PASS: LevelId Level01_CursedForest resolves to Headbutt.
+PASS: LevelId Level02_CorruptedRuins resolves to OverheadSmash.
+PASS: An unknown level id falls back to Headbutt rather than to no attack.
+PASS: A null level id falls back to Headbutt instead of throwing.
+PASS: The audit scene is Assets/Scenes/Level01_CursedForest.unity (found Assets/Scenes/Level01_CursedForest.unity).
+PASS: Scene Level01 plus session Level01 resolves to Headbutt.
+PASS: Scene Level02 plus session Level02 resolves to OverheadSmash.
+PASS: A stale Level 01 session cannot force the headbutt into Level 02 (the scene wins).
+PASS: A stale Level 02 session cannot force the smash into Level 01 (the scene wins).
+PASS: An enemy in no scene still resolves from the session's level id.
+PASS: In Assets/Scenes/Level01_CursedForest.unity the project's level system reports LevelId 'Level01_CursedForest' before any enemy resolves a pattern.
+PASS: Level01_CursedForest resolved Headbutt and landed 5 strikes 1,002 .. 1,006 s apart, each dealing exactly 10 damage once per cycle (no strike ever double-fired).
+PASS: Level 01 headbutt telegraph measured over 113 windup frames: the striking elbow rose 0,039 m from its authored rest height and travelled 0,046 m, peaking -0,296 m relative to the head, with a peak torso lean of 26,0 deg.
+PASS: In Assets/Scenes/Level02_CorruptedRuins.unity the project's level system reports LevelId 'Level02_CorruptedRuins' before any enemy resolves a pattern.
+PASS: Level02_CorruptedRuins resolved OverheadSmash and landed 5 strikes 1,000 .. 1,010 s apart, each dealing exactly 10 damage once per cycle (no strike ever double-fired).
+PASS: Level 02 overhead smash telegraph measured over 176 windup frames: the striking elbow rose 0,451 m from its authored rest height and travelled 0,464 m, peaking +0,052 m relative to the head, with a peak torso lean of 12,0 deg.
+PASS: A wave-spawned Level 02 enemy (BasicEnemy_W1_1) resolved OverheadSmash through the real WaveManager spawn path, not just a harness instantiation.
+PASS: Visibly different attacks from one prefab: Level 01 (headbutt) peak arm lift 0,039 m with a 26,0 deg torso fold; Level 02 (overhead smash) peak arm lift 0,451 m, 0,464 m of arm travel and a 12,0 deg torso lean.
+PASS: Both levels ran the same prefab, the same EnemyConfig and the same Strike() code path; only the resolved pattern differed, and no scene, prefab, config or material was changed.
+Warnings observed: none.

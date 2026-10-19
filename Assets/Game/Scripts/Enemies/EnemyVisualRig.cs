@@ -48,6 +48,24 @@ namespace JuegoTI.Enemies
         [SerializeField, Min(0f)] private float flinchDegrees = 12f;
         [SerializeField, Min(.02f)] private float flinchSeconds = .18f;
 
+        // Level 02's attack. Same skeleton, deliberately different silhouette: the torso stays upright while
+        // the right arm is cocked overhead and driven down through the strike.
+        [Header("Overhead Smash (Level 02)")]
+        [Tooltip("Degrees the right arm is cocked back from hanging straight down at the top of the windup.")]
+        [SerializeField, Min(0f)] private float smashRaiseDegrees = 125f;
+        [Tooltip("Degrees from hanging straight down the right arm reaches at the strike itself.")]
+        [SerializeField, Min(0f)] private float smashImpactDegrees = 35f;
+        [Tooltip("Elbow fold, in degrees, while the arm is cocked.")]
+        [SerializeField, Min(0f)] private float smashElbowFoldDegrees = 65f;
+        [Tooltip("Backward torso lean, in degrees, while the arm is cocked.")]
+        [SerializeField, Min(0f)] private float smashWindupLeanDegrees = 8f;
+        [Tooltip("Forward torso lean, in degrees, at the strike and through the follow-through.")]
+        [SerializeField, Min(0f)] private float smashStrikeLeanDegrees = 20f;
+        [Tooltip("Torso twist, in degrees, opening the striking shoulder on the windup and closing it on the strike.")]
+        [SerializeField, Min(0f)] private float smashTwistDegrees = 10f;
+        [Tooltip("Metres the hips drop and the body pushes forward at the strike.")]
+        [SerializeField, Min(0f)] private float smashLungeDistance = .12f;
+
         [Header("Death")]
         [SerializeField, Min(.05f)] private float deathFallSeconds = .55f;
         [SerializeField, Min(0f)] private float deathFallDegrees = 78f;
@@ -79,6 +97,11 @@ namespace JuegoTI.Enemies
         public float Gait => gait;
         public bool IsFalling => deathProgress >= 0f;
         public Transform Rig => rig;
+        // Read-only limb accessors (the rig itself only ever poses them); used to measure a pose from outside.
+        public Transform Spine => spine;
+        public Transform Head => head;
+        public Transform ArmRight => armRight;
+        public Transform ForearmRight => forearmRight;
 
         private void Awake()
         {
@@ -181,6 +204,14 @@ namespace JuegoTI.Enemies
 
             float recoil = flinch * flinchDegrees;
 
+            // The level's pattern decides the silhouette. Level 01 falls through to the original headbutt below,
+            // untouched; Level 02 poses the same skeleton upright around an overhead right-arm smash.
+            if (controller != null && controller.AttackPattern == EnemyAttackPattern.OverheadSmash)
+            {
+                PoseOverheadSmash(swing, counter, gait, coil, lunge, recoil);
+                return;
+            }
+
             // Hips, torso and head: bob on the double step, lean into travel, sway with the weave.
             float bob = Mathf.Sin(walkPhase * 2f) * bobHeight * gait;
             float underDamped = Mathf.Sin(walkPhase * 2f + Mathf.PI * .5f) * 1.4f * gait;
@@ -208,6 +239,61 @@ namespace JuegoTI.Enemies
             Set(armRight, armRightBase, new Vector3((swing * armSwingDegrees * gait) + armDrive, 0f, 0f));
             Set(forearmLeft, forearmLeftBase, new Vector3((-18f * gait) - (coil * 22f) + (lunge * 12f), 0f, 0f));
             Set(forearmRight, forearmRightBase, new Vector3((-18f * gait) - (coil * 22f) + (lunge * 12f), 0f, 0f));
+        }
+
+        // Level 02's attack, driven by the same two controller signals as the headbutt, so it can never desync
+        // from the strike either. The arm climbs through the first 55% of the telegraph and is already coming
+        // down through the last 45%, which puts the fast part of the swing immediately before the strike
+        // instead of leaving a one-frame 90-degree pop at the impact moment.
+        private void PoseOverheadSmash(float swing, float counter, float gait, float coil, float lunge, float recoil)
+        {
+            float breath = Mathf.Sin(Time.unscaledTime * 1.7f) * .008f * (1f - gait);
+            float bob = Mathf.Sin(walkPhase * 2f) * bobHeight * gait;
+            float underDamped = Mathf.Sin(walkPhase * 2f + Mathf.PI * .5f) * 1.4f * gait;
+
+            float raise = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(coil / .55f));
+            float drop = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((coil - .55f) / .45f));
+            // 0 at rest, 1 fully cocked, and back down to the impact angle as the telegraph ends.
+            float cocked = raise - drop * (1f - smashImpactDegrees / Mathf.Max(1f, smashRaiseDegrees));
+            float followThrough = drop + lunge;
+            // Torso pitch deliberately lags the arm: the body stays upright right through the telegraph and only
+            // pitches onto the strike afterwards. That is what keeps the Level 02 silhouette distinct from the
+            // Level 01 fold, where the torso itself is the attack.
+            float settle = (drop * .35f) + lunge;
+
+            // The torso stays upright and opens to the right, then closes and drops onto the strike.
+            rig.localPosition = rigBasePosition + new Vector3(0f,
+                bob + breath - smashLungeDistance * .45f * followThrough,
+                smashLungeDistance * followThrough);
+            rig.localRotation = rigBase * Quaternion.Euler(
+                (forwardLeanDegrees * gait * Mathf.Abs(forwardSign)) -
+                (smashWindupLeanDegrees * raise) + (smashStrikeLeanDegrees * settle) - recoil * .6f,
+                (underDamped * 2.2f) + (smashTwistDegrees * raise) - (smashTwistDegrees * 1.6f * followThrough),
+                -sideOffset * strafeLeanDegrees);
+
+            Set(spine, spineBase, new Vector3(
+                (-smashWindupLeanDegrees * .5f * raise) + (smashStrikeLeanDegrees * .7f * settle),
+                (smashTwistDegrees * .6f * raise) - (smashTwistDegrees * 1.1f * followThrough),
+                0f));
+            // The head keeps looking at the target instead of following the chest around.
+            Set(head, headBase, new Vector3(
+                (-recoil) - (smashWindupLeanDegrees * .7f * raise) + (10f * settle),
+                (-underDamped * 1.2f) - (smashTwistDegrees * .5f * raise) + (smashTwistDegrees * 1.2f * followThrough),
+                0f));
+
+            // Legs and knees are the shared gait, plus a little give as the weight drops onto the strike.
+            float give = followThrough * .5f * kneeBendDegrees * .35f;
+            Set(legLeft, legLeftBase, new Vector3(swing * legSwingDegrees * gait, 0f, 0f));
+            Set(legRight, legRightBase, new Vector3(counter * legSwingDegrees * gait, 0f, 0f));
+            Set(shinLeft, shinLeftBase, new Vector3((Mathf.Max(0f, -swing) * kneeBendDegrees * gait) + give, 0f, 0f));
+            Set(shinRight, shinRightBase, new Vector3((Mathf.Max(0f, -counter) * kneeBendDegrees * gait) + give, 0f, 0f));
+
+            // Right arm carries the smash; the left opens the chest on the windup and drives with the strike.
+            Set(armRight, armRightBase, new Vector3((swing * armSwingDegrees * gait) - (smashRaiseDegrees * cocked) - (smashImpactDegrees * lunge), 0f, 0f));
+            Set(armLeft, armLeftBase, new Vector3(
+                (counter * armSwingDegrees * gait) + (smashTwistDegrees * 1.4f * raise) - (smashTwistDegrees * .8f * followThrough), 0f, 0f));
+            Set(forearmRight, forearmRightBase, new Vector3((-18f * gait) - (smashElbowFoldDegrees * cocked), 0f, 0f));
+            Set(forearmLeft, forearmLeftBase, new Vector3((-18f * gait) - (smashElbowFoldDegrees * .45f * raise), 0f, 0f));
         }
 
         // Topples away from where the killing shot came from, then settles. The controller hides the whole
