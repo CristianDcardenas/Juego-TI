@@ -7,18 +7,18 @@ PASS: Live soldier: 53 mesh parts, 0 colliders, all on the Enemy layer, 1,791 m 
 PASS: Hit capsule 1.8 x 0.4 centred at y 0.9 on the Enemy layer, and EnemyController.visual still drives the same Visual root.
 PASS: EnemyVisualRig is present on Visual with 11/11 limb references and drives Rig, Hips, Spine, Head, both arms, both forearms, both legs and both shins.
 PASS: Level 01 palette intact: EnemyLeaf01_Bark uniform, EnemyLeaf01_Corruption accent and EnemyLeaf01_Eyes visor are all still on the prefab, so the night-readability classifier inputs were not renamed or replaced.
-PASS: The approach actually curves: the walked path reached 1,047 m off the straight line while ChaseLateralBias swept -2,890 .. 2,925 m, so the two soldiers weave instead of marching in.
-PASS: Re-path hysteresis holds: 35 destination rewrites across 10561 chasing frames (one every 301 frames), largest single rewrite 0,654 m, so the enemy tracks its moving lane without re-pathing every frame.
-PASS: Crowd separation holds with two live attackers: closest body separation 0,902 m, chase destinations up to 3,172 m apart on the same target.
+PASS: The approach actually curves: the walked path reached 1,030 m off the straight line while ChaseLateralBias swept -2,836 .. 2,925 m, so the two soldiers weave instead of marching in.
+PASS: Re-path hysteresis holds: 52 destination rewrites across 509 chasing frames (one every 9 frames), largest single rewrite 0,473 m, so the enemy tracks its moving lane without re-pathing every frame.
+PASS: Crowd separation holds with two live attackers: closest body separation 0,914 m, chase destinations up to 3,032 m apart on the same target.
 PASS: The procedural gait is driven by real travel: leg swing spanned 68,0 degrees at a peak gait weight of 1,000.
-PASS: Attack telegraph reads: 8 windups and 264 recovery frames across 8 strikes, progress sweeping 0,01 -> 0,96 and the spine reaching -11,7 degrees of coil (a 25,2 degree travel from the 13,5 degree peak measured outside the telegraph) before the hit lands.
-PASS: Strike cadence is unchanged by the telegraph: 7 intervals spanning 1,001 .. 1,011 s, LastAttackInterval 1,001 s, AttackCount 9 against the authored 1.0 s cooldown.
-PASS: The weave fades on the final approach: peak lateral bias inside 2.5 m was 0,510 m, so the melee gate and the 1.6 m stop distance behave exactly as authored.
+PASS: Attack telegraph reads: 8 windups and 256 recovery frames across 8 strikes, progress sweeping 0,03 -> 0,98 and the spine reaching -11,7 degrees of coil (a 25,2 degree travel from the 13,5 degree peak measured outside the telegraph) before the hit lands.
+PASS: Strike cadence is unchanged by the telegraph: 7 intervals spanning 1,001 .. 1,022 s, LastAttackInterval 1,004 s, AttackCount 9 against the authored 1.0 s cooldown.
+PASS: The weave fades on the final approach: peak lateral bias inside 2.5 m was 0,492 m, so the melee gate and the 1.6 m stop distance behave exactly as authored.
 PASS: Gait follows real travel: while standing in melee the gait weight decayed to 0,000, so the legs stop when the soldier stops.
 PASS: Death contract: navigation and hit volume drop out at once while the visual stays alive for its authored 0.75 s.
 PASS: Death fall animates: the body had already toppled -78,0 degrees about X and dropped when the 0.75 s visual lifetime expired.
 PASS: A dead soldier is fully retired: !NavigationEnabled, !HitVolumeEnabled and !VisualActive, exactly the shape Phase 5 asserts on.
 PASS: Level 02 staged in its real night presentation for the readability re-measure: 1260 game minutes (21:00), visual state 'Night', clock suspended so the lighting cannot drift mid-sample.
-PASS: Level 02 night readability re-measured on the redesigned soldier standing 6,5 m from the camera: masked body mean 0,216 / max 0,258 / min 0,013 from 1884 px; accent mean 0,046 / max 0,059 from 36 px (excluded from the body mean); other enemy px 1807; isolated background mean 0,163 / max 0,329 / min 0,059 from 10468 px outside a 8 px margin and inside a 20 px band (beside/between 0,166 from 6493 px, below the feet 0,186 from 1960 px, above the head 0,134 from 2015 px); body - background 0,053 (frame mean 0,157 / max 0,539) (floor 0,020).
+PASS: Level 02 night readability re-measured on the redesigned soldier standing 6,5 m from the camera: masked body mean 0,217 / max 0,258 / min 0,013 from 1890 px; accent mean 0,046 / max 0,059 from 36 px (excluded from the body mean); other enemy px 1802; isolated background mean 0,163 / max 0,329 / min 0,059 from 10468 px outside a 8 px margin and inside a 20 px band (beside/between 0,166 from 6493 px, below the feet 0,186 from 1960 px, above the head 0,134 from 2015 px); body - background 0,053 (frame mean 0,157 / max 0,539) (floor 0,020).
 PASS: Temporary fixtures destroyed; the run produced no gameplay, wave, portal, config, material or prefab change.
 Warnings observed: Account API did not become accessible within 30 seconds. This may be due to network issues or editor focus.
