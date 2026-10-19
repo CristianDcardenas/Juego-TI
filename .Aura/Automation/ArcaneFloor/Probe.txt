@@ -1,0 +1,19 @@
+scene=Assets/Scenes/Level01_CursedForest.unity
+ground upFacing=9600 yMin=0 yMax=0 yMean=0
+ground above0.05=0 above0.10=0 above0.20=0
+ground yHistogram(0.05 steps)=[0:9600]
+ground localMeshBounds centre=(0.00, 0.00, 0.00) size=(1.00, 1.00, 1.00) verts=9630
+ground worldPos=(0.00, -0.30, 0.00) lossyScale=(40.00, 0.60, 40.00)
+ground hasCollider=True renderersUnderRoot=1
+ground sampledTopHeight min=0 max=0
+carpet renderers=122 yMin=0.0097 yMax=0.1179
+carpet materials=P7_ForestPathx85 P7_RuinsGroundx28 P7_RuinsDarkx9 
+carpetCoverage=1265/1600 (79.0625%)
+mainCamera pos=(0.00, 1.70, -13.00) fov=76 near=0,04 far=160
+player pos=(0.00, 0.05, -13.00)
+shader 'Universal Render Pipeline/Particles/Unlit' = Universal Render Pipeline/Particles/Unlit
+shader 'Universal Render Pipeline/Particles/Lit' = Universal Render Pipeline/Particles/Lit
+shader 'Particles/Standard Unlit' = Particles/Standard Unlit
+shader 'JuegoTI/PortalVortex' = JuegoTI/PortalVortex
+shader 'Universal Render Pipeline/Lit' = Universal Render Pipeline/Lit
+RESULT OK

@@ -1,0 +1,7 @@
+playMode=True
+before state=Day local=571.9
+advanced=True state=Night local=1260.0 clock=21:00
+night all-on   (0.157,0.18,0.256) luma=0.181
+night all-off  (0.123,0.146,0.223) luma=0.147
+captures: C:\Users\aleja\AppData\Local\AuraForUnity\CapturedImages
+RESULT OK

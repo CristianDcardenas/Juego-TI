@@ -1,0 +1,72 @@
+--- children ---
+  Engraving
+  Rune_Centre
+  Rune_Ring_Outer
+  Rune_Ring_Inner
+  Rune_Sigil_NE
+  Rune_Sigil_NW
+  Rune_Sigil_SE
+  Rune_Sigil_SW
+  Flow_Lane_0
+  Flow_Lane_1
+  Flow_Lane_2
+  Flow_Lane_3
+  Flow_Lane_4
+  Flow_Lane_5
+  Flow_Lane_6
+  Flow_Lane_7
+  Pulse_Ring_A
+  Pulse_Ring_B
+  Hover_Rune_0
+  Hover_Rune_1
+  Hover_Rune_2
+  Hover_Rune_3
+  Hover_Rune_4
+  Hover_Rune_5
+  Hover_Stone_0
+  Hover_Stone_1
+  Hover_Stone_2
+  Motes_Ground
+  Motes_Atmosphere
+--- per-layer floor average (r,g,b,luma) ---
+all enabled      (0.187,0.199,0.22) luma=0.198
+all disabled     (0.188,0.2,0.221) luma=0.199
+only-off Engraving          (0.188,0.2,0.221) luma=0.199
+only-off Rune_Centre        (0.187,0.199,0.22) luma=0.198
+only-off Rune_Ring_Outer    (0.187,0.199,0.22) luma=0.198
+only-off Rune_Ring_Inner    (0.187,0.199,0.22) luma=0.198
+only-off Rune_Sigil_NE      (0.187,0.199,0.22) luma=0.198
+only-off Rune_Sigil_NW      (0.187,0.199,0.22) luma=0.198
+only-off Rune_Sigil_SE      (0.187,0.199,0.22) luma=0.198
+only-off Rune_Sigil_SW      (0.187,0.199,0.22) luma=0.198
+only-off Flow_Lane_0        (0.187,0.199,0.22) luma=0.198
+only-off Flow_Lane_1        (0.187,0.199,0.22) luma=0.198
+only-off Flow_Lane_2        (0.187,0.199,0.22) luma=0.198
+only-off Flow_Lane_3        (0.187,0.199,0.22) luma=0.198
+only-off Flow_Lane_4        (0.187,0.199,0.22) luma=0.198
+only-off Flow_Lane_5        (0.187,0.199,0.22) luma=0.198
+only-off Flow_Lane_6        (0.187,0.199,0.22) luma=0.198
+only-off Flow_Lane_7        (0.187,0.199,0.22) luma=0.198
+only-off Pulse_Ring_A       (0.187,0.199,0.22) luma=0.198
+only-off Pulse_Ring_B       (0.187,0.199,0.22) luma=0.198
+only-off Hover_Rune_0       (0.187,0.199,0.22) luma=0.198
+only-off Hover_Rune_1       (0.187,0.199,0.22) luma=0.198
+only-off Hover_Rune_2       (0.187,0.199,0.22) luma=0.198
+only-off Hover_Rune_3       (0.187,0.199,0.22) luma=0.198
+only-off Hover_Rune_4       (0.187,0.199,0.22) luma=0.198
+only-off Hover_Rune_5       (0.187,0.199,0.22) luma=0.198
+only-off Hover_Stone_0      (0.187,0.199,0.22) luma=0.198
+only-off Hover_Stone_1      (0.187,0.199,0.22) luma=0.198
+only-off Hover_Stone_2      (0.187,0.199,0.22) luma=0.198
+only-off Motes_Ground       (0.187,0.199,0.22) luma=0.198
+only-off Motes_Atmosphere   (0.187,0.199,0.22) luma=0.198
+only-on  Engraving          (0.187,0.199,0.22) luma=0.198
+captures: C:\Users\aleja\AppData\Local\AuraForUnity\CapturedImages
+--- material readback ---
+RuneGreat shader=JuegoTI/ArcaneRune fade=0.96 ringSharp=0.045 intensity=0.6 opacity=0.5 mode=n/a strength=n/a ringCount=6 cutInner=0
+RuneRingOuter shader=JuegoTI/ArcaneRune fade=0.99 ringSharp=0.05 intensity=0.5 opacity=0.45 mode=n/a strength=n/a ringCount=3 cutInner=0.86
+RuneHover shader=JuegoTI/ArcaneRune fade=0.62 ringSharp=0.09 intensity=1.1 opacity=0.6 mode=n/a strength=n/a ringCount=3 cutInner=0.12
+FlowLane shader=JuegoTI/GroundEnergyFlow fade=n/a ringSharp=n/a intensity=0.85 opacity=0.8 mode=0 strength=n/a ringCount=n/a cutInner=n/a
+PulseRingA shader=JuegoTI/GroundEnergyFlow fade=n/a ringSharp=n/a intensity=0.9 opacity=0.7 mode=1 strength=n/a ringCount=n/a cutInner=n/a
+Engraving shader=JuegoTI/GroundEngraving fade=n/a ringSharp=n/a intensity=n/a opacity=n/a mode=n/a strength=0.8 ringCount=n/a cutInner=n/a
+RESULT OK

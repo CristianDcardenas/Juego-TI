@@ -1,0 +1,12 @@
+=== Arcane floor setup ===
+shaders: ArcaneRune, GroundEnergyFlow, GroundEngraving, ArcaneMote resolved.
+meshes: ArcaneQuad (4 verts), ArcaneDisc (98 verts); mote texture 64x64.
+Level01 palette: rune (0.66,0.34,1) glow (0.62,0.9,1) flow (0.48,0.26,1) mote (0.72,0.55,1)
+Level01 materials: 11 authored from 4 shaders.
+Level02 palette: rune (0.32,0.8,1) glow (0.86,0.96,1) flow (0.24,0.62,1) mote (0.58,0.86,1)
+Level02 materials: 11 authored from 4 shaders.
+Level01_CursedForest.unity: Environment world position (0,0,0).
+Level01_CursedForest.unity: added 29 renderers under LevelRoot/Environment/ArcaneFloor; 9 floating runes animated.
+Level02_CorruptedRuins.unity: Environment world position (0,0,0).
+Level02_CorruptedRuins.unity: added 26 renderers under LevelRoot/Environment/ArcaneFloor; 6 floating runes animated.
+RESULT OK

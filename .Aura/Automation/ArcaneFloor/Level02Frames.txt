@@ -1,0 +1,8 @@
+scene=Level02_CorruptedRuins
+cam=(0, 1.7, -13) fov=76
+children=26
+all enabled      (0.045,0.03,0.09) luma=0.038
+all disabled     (0.047,0.032,0.092) luma=0.039
+only-on  Engraving          (0.045,0.03,0.09) luma=0.038
+captures: C:\Users\aleja\AppData\Local\AuraForUnity\CapturedImages
+RESULT OK
