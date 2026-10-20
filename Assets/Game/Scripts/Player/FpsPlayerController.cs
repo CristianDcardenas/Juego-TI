@@ -12,6 +12,8 @@ namespace JuegoTI.Player
         [SerializeField, Min(0)] private float jumpHeight = 1f;
         [SerializeField] private float gravity = -19.62f;
         [SerializeField, Min(.001f)] private float mouseSensitivity = .1f;
+        [Tooltip("Right-stick look rate in degrees per second at full deflection.")]
+        [SerializeField, Min(0)] private float stickSensitivity = 190f;
         [SerializeField, Range(1, 89)] private float pitchLimit = 85f;
         private CharacterController controller;
         private FpsInput input;
@@ -33,7 +35,11 @@ namespace JuegoTI.Player
         private void Update()
         {
             if (health.IsDead) { verticalSpeed = 0; input.ConsumeLook(); input.ConsumeJump(); return; }
+            // Pointer: a per-frame pixel delta scaled by the mouse factor, which is frame-rate independent by
+            // construction. Stick: a held deflection treated as an angular rate - scaled by degrees per second
+            // and deltaTime - so the turn rate is identical at any frame rate and never inherits the pixel factor.
             Vector2 look = input.ConsumeLook() * mouseSensitivity;
+            look += input.ConsumeStickLook() * (stickSensitivity * Time.deltaTime);
             transform.Rotate(0, look.x, 0, Space.Self);
             pitch = Mathf.Clamp(pitch - look.y, -pitchLimit, pitchLimit);
             cameraRoot.localRotation = Quaternion.Euler(pitch, 0, 0);

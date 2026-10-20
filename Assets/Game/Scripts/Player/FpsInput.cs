@@ -12,38 +12,67 @@ namespace JuegoTI.Player
     {
         [SerializeField] private InputActionAsset inputActions;
         [SerializeField] private DayNightCycle clock;
+        [Tooltip("Processed left-stick magnitude (after the binding's stickDeadzone) a gamepad sprint latch needs to engage.")]
+        [SerializeField, Min(0)] private float gamepadSprintPressThreshold = .2f;
+        [Tooltip("Processed left-stick magnitude at or below which the gamepad sprint latch clears again.")]
+        [SerializeField, Min(0)] private float gamepadSprintResetThreshold = .1f;
         private readonly List<InputAction> owned = new List<InputAction>();
-        private InputAction move, look, attack, sprint, jump, accelerate, restart, cancel;
+        private InputAction move, moveStick, lookMouse, lookStick, attack, sprint, sprintStick, jump, accelerate, restart, cancel;
         private PlayerHealth health;
         private Vector2 lookDelta;
         private bool jumpQueued, restartQueued, cancelQueued, attackQueued;
         private bool captured, hasFocus = true, requireBoostRelease = true, requireAttackRelease = true;
+        // Movement-latched gamepad sprint: one L3 press covers the current continuous movement sequence only.
+        private bool gamepadSprintLatched, gamepadSprintLatchRequested;
         public bool CanControl => captured && hasFocus && health != null && !health.IsDead;
         public bool CursorCaptured => captured;
         public DayNightCycle Clock => clock;
         public int OwnedActionCount => owned.Count;
         public Vector2 Move => CanControl && move != null ? Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1) : Vector2.zero;
-        public bool SprintHeld => CanControl && sprint != null && sprint.IsPressed();
+        public bool GamepadSprintLatched => gamepadSprintLatched;
+        public float GamepadMoveMagnitude => moveStick != null && moveStick.enabled ? Vector2.ClampMagnitude(moveStick.ReadValue<Vector2>(), 1).magnitude : 0f;
+        public float GamepadSprintPressThreshold => gamepadSprintPressThreshold;
+        public float GamepadSprintResetThreshold => gamepadSprintResetThreshold;
+        // Keyboard Shift stays hold-to-sprint; the gamepad only contributes while its latch is set. Both feed the
+        // same single speed choice in FpsPlayerController, so no movement value changes.
+        public bool SprintHeld => CanControl && ((sprint != null && sprint.IsPressed()) || gamepadSprintLatched);
         public bool AttackHeld => CanControl && !requireAttackRelease && attack != null && attack.IsPressed();
 
         private void Awake() { health = GetComponent<PlayerHealth>(); }
         private void OnEnable()
         {
             if (inputActions == null) { Debug.LogError("[Input] Assign the project input action asset.", this); enabled = false; return; }
-            move = Clone("Player/Move"); look = Clone("Player/Look"); attack = Clone("Player/Attack");
+            // Gameplay actions are cloned without a binding mask, so the keyboard/mouse bindings and every generic
+            // <Gamepad> binding stay live on the same action at the same time. That gives simultaneous input and
+            // hot-plugging for free: there is no control-scheme switch and no device is ever locked out.
+            move = Clone("Player/Move"); attack = Clone("Player/Attack");
             sprint = Clone("Player/Sprint"); jump = Clone("Player/Jump"); accelerate = Clone("Player/AccelerateTime");
-            restart = Clone("Player/Restart"); cancel = Clone("UI/Cancel");
-            look.performed += OnLook; jump.performed += OnJump; restart.performed += OnRestart;
-            cancel.performed += OnCancel; attack.performed += OnAttack;
+            restart = Clone("Player/Restart");
+            // L3 is a one-press-per-movement-sequence sprint, so it needs gamepad-only views of Sprint and Move:
+            // the latch is driven by the stick click alone and is released by the stick itself returning to
+            // neutral. Masking keeps keyboard Shift out of the latch and the latch out of keyboard Shift.
+            sprintStick = Clone("Player/Sprint", "Gamepad");
+            moveStick = Clone("Player/Move", "Gamepad");
+            // Look is the one action needing per-device handling: the pointer reports a per-frame delta while a
+            // stick reports a held deflection, so it is cloned per group and converted differently downstream.
+            lookMouse = Clone("Player/Look", "Keyboard&Mouse");
+            lookStick = Clone("Player/Look", "Gamepad");
+            // Cancel stays pointer/keyboard-only: the gamepad east button is the retry button and must never
+            // drop the cursor while the player is alive.
+            cancel = Clone("UI/Cancel", "Keyboard&Mouse");
+            lookMouse.performed += OnMouseLook; jump.performed += OnJump; restart.performed += OnRestart;
+            cancel.performed += OnCancel; attack.performed += OnAttack; sprintStick.performed += OnGamepadSprint;
             health.Died += OnDeath;
             foreach (InputAction action in owned) action.Enable();
             requireBoostRelease = requireAttackRelease = true;
+            gamepadSprintLatched = gamepadSprintLatchRequested = false;
             if (clock != null) clock.UseExternalAccelerationInput(true);
         }
-        private InputAction Clone(string path)
+        private InputAction Clone(string path) { return Clone(path, null); }
+        private InputAction Clone(string path, string group)
         {
             InputAction action = inputActions.FindAction(path, true).Clone();
-            action.bindingMask = InputBinding.MaskByGroup("Keyboard&Mouse");
+            action.bindingMask = string.IsNullOrEmpty(group) ? (InputBinding?)null : InputBinding.MaskByGroup(group);
             if (action.type == InputActionType.Button) action.wantsInitialStateCheck = false;
             owned.Add(action);
             return action;
@@ -66,15 +95,42 @@ namespace JuegoTI.Player
             if (cancelQueued) { cancelQueued = false; SetCursorCaptured(false); }
             if (attackQueued) { attackQueued = false; if (!captured && !health.IsDead && hasFocus) SetCursorCaptured(true); }
             if (restartQueued) { restartQueued = false; if (health.IsDead) health.RetryCurrentLevel(); }
+            UpdateGamepadSprintLatch();
             if (clock != null) clock.SetAccelerationHeld(CanControl && !requireBoostRelease && accelerate.IsPressed());
         }
+        // The latch belongs to one continuous movement sequence. It engages on an L3 press only while the stick
+        // is genuinely displaced, and it drops as soon as the stick is back in its neutral region - so death,
+        // a controller disconnect, a retry or losing gameplay input can never leave a sprint stuck on.
+        private void UpdateGamepadSprintLatch()
+        {
+            if (!CanControl || sprintStick == null)
+            {
+                gamepadSprintLatched = gamepadSprintLatchRequested = false;
+                return;
+            }
+            float magnitude = GamepadMoveMagnitude;
+            if (magnitude <= gamepadSprintResetThreshold) gamepadSprintLatched = false;
+            else if (gamepadSprintLatchRequested && magnitude >= gamepadSprintPressThreshold) gamepadSprintLatched = true;
+            if (gamepadSprintLatchRequested && !gamepadSprintLatched)
+                Debug.Log($"[Input] Gamepad sprint press ignored: stick magnitude {magnitude:0.00} is not displaced.", this);
+            gamepadSprintLatchRequested = false;
+        }
+        // Pointer delta in pixels for this frame; the controller scales it by its mouse sensitivity (unchanged).
         public Vector2 ConsumeLook()
         { Vector2 value = CanControl ? lookDelta : Vector2.zero; lookDelta = Vector2.zero; return value; }
+        // Held right-stick deflection in [-1,1]. This is an angular *rate*, so the caller multiplies it by
+        // Time.deltaTime and a degrees-per-second sensitivity - never by the pointer's per-delta pixel factor.
+        public Vector2 ConsumeStickLook()
+        {
+            if (!CanControl || lookStick == null || !lookStick.enabled) return Vector2.zero;
+            return Vector2.ClampMagnitude(lookStick.ReadValue<Vector2>(), 1f);
+        }
         public bool ConsumeJump()
         { bool value = CanControl && jumpQueued; jumpQueued = false; return value; }
-        private void OnLook(InputAction.CallbackContext context)
+        private void OnMouseLook(InputAction.CallbackContext context)
         { Vector2 value = context.ReadValue<Vector2>(); if (CanControl && value.sqrMagnitude > 0) lookDelta = value; }
         private void OnJump(InputAction.CallbackContext context) { if (CanControl) jumpQueued = true; }
+        private void OnGamepadSprint(InputAction.CallbackContext context) { if (CanControl) gamepadSprintLatchRequested = true; }
         private void OnRestart(InputAction.CallbackContext context) { if (health.IsDead) restartQueued = true; }
         private void OnCancel(InputAction.CallbackContext context) { cancelQueued = true; }
         private void OnAttack(InputAction.CallbackContext context) { attackQueued = true; }
@@ -86,6 +142,7 @@ namespace JuegoTI.Player
             Cursor.visible = !captured;
             lookDelta = Vector2.zero; jumpQueued = false;
             requireBoostRelease = requireAttackRelease = true;
+            gamepadSprintLatched = gamepadSprintLatchRequested = false;
             if (clock != null) clock.SetAccelerationHeld(false);
         }
         private void OnDeath()
@@ -100,14 +157,16 @@ namespace JuegoTI.Player
         {
             if (health != null) health.Died -= OnDeath;
             if (clock != null) { clock.SetAccelerationHeld(false); clock.UseExternalAccelerationInput(false); }
-            if (look != null) look.performed -= OnLook;
+            if (lookMouse != null) lookMouse.performed -= OnMouseLook;
             if (jump != null) jump.performed -= OnJump;
             if (restart != null) restart.performed -= OnRestart;
             if (cancel != null) cancel.performed -= OnCancel;
             if (attack != null) attack.performed -= OnAttack;
+            if (sprintStick != null) sprintStick.performed -= OnGamepadSprint;
             foreach (InputAction action in owned) { action.Disable(); action.Dispose(); }
             owned.Clear();
             lookDelta = Vector2.zero; jumpQueued = restartQueued = cancelQueued = attackQueued = false;
+            gamepadSprintLatched = gamepadSprintLatchRequested = false;
             captured = false; Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
         }
     }
