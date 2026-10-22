@@ -154,17 +154,27 @@ namespace JuegoTI.Audio
         /// </summary>
         public bool PlayCue(AudioCue cue, AudioGroup group, Vector3 position, float volumeScale = 1f)
         {
+            return PlayCue(cue, group, position, volumeScale, null);
+        }
+
+        /// <summary>
+        /// The same playback path, but with one specific clip instead of the cue's own clip list. The weapon
+        /// uses it to play the single report it cuts out of its authored burst recording; every other caller
+        /// passes no override and gets exactly the behaviour it had before.
+        /// </summary>
+        public bool PlayCue(AudioCue cue, AudioGroup group, Vector3 position, float volumeScale, AudioClip clipOverride)
+        {
             if (cue == null) { Reject("the cue is null"); return false; }
             EnsurePool();
             if (voices == null || voices.Length == 0) { Reject("no voices were created"); return false; }
 
-            AudioClip[] clips = ResolveClips(cue);
-            if (clips == null || clips.Length == 0) { Reject("cue '" + cue.Id + "' has no clip and no synthesiser"); return false; }
+            AudioClip[] clips = clipOverride == null ? ResolveClips(cue) : null;
+            if (clipOverride == null && (clips == null || clips.Length == 0)) { Reject("cue '" + cue.Id + "' has no clip and no synthesiser"); return false; }
 
             AudioSource voice = TakeVoice();
             if (voice == null) { Reject("the voice pool is empty"); return false; }
 
-            AudioClip clip = clips[Random.Range(0, clips.Length)];
+            AudioClip clip = clipOverride != null ? clipOverride : clips[Random.Range(0, clips.Length)];
             float pitch = cue.NextPitch();
             float volume = Mathf.Clamp01(cue.Volume * GainFor(group) * Mathf.Max(0f, volumeScale));
 
@@ -250,6 +260,19 @@ namespace JuegoTI.Audio
 
         /// <summary>Records who asked for audio; the consumer components set this so the log names the source.</summary>
         public void SetCaller(string caller) { LastPlayedBy = caller; }
+
+        /// <summary>
+        /// Records a cue that played on a source the director does not schedule itself — the portal teleport
+        /// voice, which is parented to the persistent music owner so it can outlive the level that started it.
+        /// Counting it here keeps the per-cue telemetry (and the validation harness) honest without asking for
+        /// a second playback through the pool, which would double the sound and die with the scene.
+        /// </summary>
+        public void RecordExternalPlayback(AudioCue cue, AudioGroup group, Vector3 position, float volume,
+            float pitch, AudioClip clip, AudioSource voice)
+        {
+            if (cue == null || clip == null || voice == null) return;
+            RecordPlayback(cue, group, position, volume, pitch, clip, voice);
+        }
 
         private void Reject(string reason)
         {

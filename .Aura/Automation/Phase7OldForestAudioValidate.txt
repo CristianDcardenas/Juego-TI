@@ -1,0 +1,109 @@
+PHASE 7 - OLD LEVEL01 FOREST AUDIO REMOVAL - PLAY MODE RUN
+unity 6000.6.3f1   scene at start = Level01_CursedForest
+
+-- step 1 @ 7,79s (frame 1)
+  PASS the run starts in Level01 (Level01_CursedForest)
+  PASS exactly one AudioListener in Level01 (1)
+  PASS exactly one GameAudioDirector in Level01 (1)
+  PASS exactly one persistent MusicAudio owner in Level01 (1)
+  PASS NO old ambience/forest AudioSource exists in Level01 (0 found)
+  .... AmbienceAudio components present in Level01 = 1
+  PASS the Level01 AmbienceAudio component is disabled (enabled = False)
+  PASS a persistent music owner exists
+  PASS MAINSOUNDTRACK IS PLAYING
+  PASS the bed loops
+  PASS the bed is 2D (spatialBlend 0)
+  PASS the bed pitch is 1 (1)
+  PASS the bed volume is 0.35 (0,350)
+  PASS the bed plays 'MainSoundtrack' ('MainSoundtrack')
+  .... music position at boot = 5,93 s, source id 1099511716463
+  PASS exactly one continuous looping source is sounding in Level01 (1: MusicSource(MainSoundtrack vol 0,350))
+  PASS that one continuous source is MainSoundtrack
+  PASS Time.timeScale is 1 (1)
+  PASS weapon damage is still 25
+  PASS fire interval is still 0.25
+
+-- step 2 @ 7,80s (frame 2)
+  PASS the bed is still playing 2 s later
+  PASS the bed advanced with real time (5,93 -> 7,96 s)
+  PASS the same AudioSource is still playing (no restart)
+  PASS still no ambience source 2 s in
+
+-- step 3 @ 9,82s (frame 116)
+  PASS the weapon fired through its own TryFire path
+  PASS exactly ONE weapon.shot playback for one round (0 -> 1)
+  PASS the shot plays Gun_shot_SingleReport ('Gun_shot_SingleReport')
+  PASS the shot voice is 2D (blend 0,00)
+  PASS one report per shot, not the 8.52 s burst (0,92 s)
+  PASS one round was consumed (30 -> 29)
+  PASS damage 25 / interval 0.25 unchanged
+  PASS Time.timeScale is 1 after firing
+
+-- step 4 @ 9,84s (frame 117)
+  PASS the player died through the existing damage path
+  .... retrying Level01 from music position 8,02 s, source id 1099511716463, rejected so far 0
+
+-- step 5 @ 9,89s (frame 118)
+  PASS the retry reloaded Level01 (Level01_CursedForest)
+  PASS THE OLD FOREST SOUND DID NOT COME BACK (0 ambience sources)
+  PASS the reloaded Level01 AmbienceAudio is still disabled (enabled = False)
+  PASS still exactly one AudioListener after the retry
+  PASS still exactly one GameAudioDirector after the retry
+  PASS still exactly one MusicAudio after the retry
+  PASS the bed was never re-owned (accepted 1)
+  PASS the reload's copy rejected itself (rejected 0 -> 1)
+  PASS the soundtrack is still playing after the retry
+  PASS the retry did not replace the AudioSource (1099511716463 -> 1099511716463)
+  PASS it resumed from its position, not from the start (8,02 -> 9,51 s)
+  PASS no restart happened during the reload (9,51 s)
+  PASS the volume is unchanged (0,350)
+  PASS still exactly one continuous bed sounding after the retry
+  PASS the weapon reset with the retried level (30 / 90)
+  PASS Gun_shot still works after the Level01 retry (0 -> 1)
+  PASS damage 25 / interval 0.25 after the retry
+  PASS Time.timeScale is 1 after the retry
+
+-- step 6 @ 11,40s (frame 188)
+  .... before the portal: music 9,54 s, source id 1099511716463, scene Level01_CursedForest
+  PASS a LevelPortal exists in Level01
+  PASS the portal's own transition service accepted the load request
+
+-- step 7 @ 11,42s (frame 189)
+  PASS exactly one AudioListener in Level02
+  PASS exactly one GameAudioDirector in Level02
+  PASS exactly one MusicAudio survives the level change
+  PASS the bed was never re-owned (accepted 1)
+  PASS Level02's copy rejected itself instead of starting a second bed (rejected 1 -> 2)
+  PASS the soundtrack is still playing in Level02
+  PASS it is the very same AudioSource (1099511716463 -> 1099511716463)
+  PASS it continued instead of restarting (9,54 -> 11,07 s)
+  PASS the position is nowhere near zero (11,07 s)
+  PASS Level02's ambience component is still enabled, as before (True)
+  PASS Level02 still builds its ambience beds (unchanged behaviour)
+  PASS the weapon reset with the new level (30 / 90)
+  PASS Gun_shot still plays exactly once per round in Level02 (0 -> 1)
+  PASS Level02 plays the same single-report slice ('Gun_shot_SingleReport')
+  PASS damage 25 / interval 0.25 in Level02
+  PASS Time.timeScale is 1 in Level02
+
+-- step 8 @ 12,93s (frame 246)
+  PASS the player died in Level02
+  .... retrying Level02 from music position 11,09 s, source id 1099511716463
+
+-- step 9 @ 12,95s (frame 247)
+  PASS exactly one AudioListener after the Level02 retry
+  PASS exactly one MusicAudio after the Level02 retry
+  PASS the bed was never re-owned after the retry (accepted 1)
+  PASS the reload's copy rejected itself too (rejected 2 -> 3)
+  PASS the soundtrack is still playing after the Level02 retry
+  PASS the retry did not replace the AudioSource (1099511716463 -> 1099511716463)
+  PASS it resumed from its position (11,09 -> 12,59 s)
+  PASS no restart happened during the reload (12,59 s)
+  PASS the weapon reset with the retried level
+  PASS weapon audio still works after the Level02 retry (0 -> 1)
+  PASS damage 25 / interval 0.25 after the retry
+  PASS Time.timeScale is 1 after the retry
+  PASS the persistent session still owns the clock and the level ('Level02_CorruptedRuins', 1983,57 min)
+
+RESULT: completed all steps
+ALL CHECKS PASSED

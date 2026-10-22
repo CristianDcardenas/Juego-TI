@@ -79,8 +79,10 @@ namespace JuegoTI.Audio
             if (current <= 0f) return;      // the death cue owns that moment
 
             LastDamageAmount = lost;
-            // A heavier hit is louder, but the cue never exceeds its authored ceiling.
-            LastVolumeScale = Mathf.Lerp(.55f, 1f, Mathf.Clamp01(lost / 25f));
+            // A heavier hit is louder, but the cue never exceeds its authored ceiling. The knee sits on one
+            // standard enemy melee hit (10 damage), so every real hit plays the authored hurt clip at full strength
+            // and only lighter chip damage is trimmed.
+            LastVolumeScale = Mathf.Lerp(.55f, 1f, Mathf.Clamp01(lost / 10f));
             HurtSoundCount++;
             Play(GameAudioLibrary.PlayerHurt, LastVolumeScale);
         }

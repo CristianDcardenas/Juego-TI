@@ -24,6 +24,7 @@ namespace JuegoTI.Audio
         public const string PlayerDeath = "player.death";
         public const string PickupAmmo = "pickup.ammo";
         public const string PortalUnlock = "portal.unlock";
+        public const string PortalTeleport = "portal.teleport";
         public const string AmbienceDay = "ambience.day";
         public const string AmbienceNight = "ambience.night";
 

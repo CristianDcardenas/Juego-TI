@@ -35,7 +35,7 @@ namespace JuegoTI.EditorTools
             GameAudioLibrary.WeaponShot, GameAudioLibrary.WeaponReloadStart, GameAudioLibrary.WeaponReloadComplete,
             GameAudioLibrary.EnemyAttack, GameAudioLibrary.EnemyFootstep, GameAudioLibrary.EnemyHurt,
             GameAudioLibrary.EnemyDeath, GameAudioLibrary.PlayerHurt, GameAudioLibrary.PlayerDeath,
-            GameAudioLibrary.PickupAmmo, GameAudioLibrary.PortalUnlock,
+            GameAudioLibrary.PickupAmmo, GameAudioLibrary.PortalUnlock, GameAudioLibrary.PortalTeleport,
             GameAudioLibrary.AmbienceDay, GameAudioLibrary.AmbienceNight
         };
 

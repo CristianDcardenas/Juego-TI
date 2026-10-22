@@ -20,15 +20,16 @@ MonoBehaviour:
   ambienceGain: 0.45
   cues:
   - id: weapon.shot
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: 7ea6186e9b2554d4c9ee043ad2fc1019, type: 3}
     synth: 1
     synthVariants: 3
-    volume: 0.9
+    volume: 0.8
     pitchRange: {x: 0.95, y: 1.05}
     minDistance: 4
     maxDistance: 60
     rolloff: 0
-    spatialBlend: 0.8
+    spatialBlend: 0
     loop: 0
   - id: weapon.reload.start
     clips: []
@@ -97,15 +98,16 @@ MonoBehaviour:
     spatialBlend: 1
     loop: 0
   - id: player.hurt
-    clips: []
-    synth: 8
-    synthVariants: 2
-    volume: 0.8
+    clips:
+    - {fileID: 8300000, guid: 5378bfed140661a4e863e0828d05170e, type: 3}
+    synth: 0
+    synthVariants: 1
+    volume: 1
     pitchRange: {x: 0.95, y: 1.05}
-    minDistance: 2
+    minDistance: 1
     maxDistance: 12
     rolloff: 1
-    spatialBlend: 0.25
+    spatialBlend: 0
     loop: 0
   - id: player.death
     clips: []
@@ -162,3 +164,15 @@ MonoBehaviour:
     rolloff: 1
     spatialBlend: 0
     loop: 1
+  - id: portal.teleport
+    clips:
+    - {fileID: 8300000, guid: 051ff00bef94d4342bd96af9621864d9, type: 3}
+    synth: 0
+    synthVariants: 1
+    volume: 1
+    pitchRange: {x: 1, y: 1}
+    minDistance: 1
+    maxDistance: 12
+    rolloff: 1
+    spatialBlend: 0
+    loop: 0

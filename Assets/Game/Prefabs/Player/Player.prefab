@@ -90,6 +90,52 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &119288840904149052
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4784777636835811449}
+  - component: {fileID: 6028202477284006679}
+  m_Layer: 0
+  m_Name: Music
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4784777636835811449
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 119288840904149052}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3188941014653329383}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6028202477284006679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 119288840904149052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a11dc71d6290e746bbc34106e32077e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JuegoTI.Audio.MusicAudio
+  soundtrack: {fileID: 8300000, guid: bee643e0a8b6ac849a4cb0596da43374, type: 3}
+  volume: 0.35
 --- !u!1 &244475587773005938
 GameObject:
   m_ObjectHideFlags: 0
@@ -567,6 +613,7 @@ Transform:
   - {fileID: 8506486885249273985}
   - {fileID: 8432719327365459308}
   - {fileID: 3464632294114826835}
+  - {fileID: 4784777636835811449}
   m_Father: {fileID: 5283824815583387105}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1466775013066385826
@@ -2320,6 +2367,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JuegoTI.Player.FpsInput
   inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   clock: {fileID: 0}
+  gamepadSprintPressThreshold: 0.2
+  gamepadSprintResetThreshold: 0.1
 --- !u!143 &1063111730143845524
 CharacterController:
   m_ObjectHideFlags: 0
@@ -2363,6 +2412,7 @@ MonoBehaviour:
   jumpHeight: 1
   gravity: -19.62
   mouseSensitivity: 0.1
+  stickSensitivity: 190
   pitchLimit: 85
 --- !u!114 &328068664508700239
 MonoBehaviour:

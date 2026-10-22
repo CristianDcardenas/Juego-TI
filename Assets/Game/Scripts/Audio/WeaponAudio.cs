@@ -27,6 +27,11 @@ namespace JuegoTI.Audio
         public Transform MuzzleAnchor => muzzleAnchor;
         public Vector3 LastSoundPosition { get; private set; }
 
+        /// <summary>Length of the single report cut out of the authored clip, for diagnostics.</summary>
+        public float SingleShotLength => SingleShotClip.CachedSliceLength;
+
+        public string SingleShotSourceName => SingleShotClip.CachedSourceName;
+
         private void Awake() { Resolve(); }
         private void OnEnable() { Resolve(); Subscribe(); }
         private void OnDisable() { Unsubscribe(); }
@@ -111,6 +116,18 @@ namespace JuegoTI.Audio
                 if (director == null) return;
             }
             director.SetCaller(nameof(WeaponAudio));
+
+            // The authored clip is a burst recording (eight reports with silence between them), so one
+            // report is cut out of it once, in memory, and reused by every shot. That keeps one audible
+            // report per round. With no authored clip the normal cue path — synth fallback included — runs.
+            AudioCue cue = director.FindCue(GameAudioLibrary.WeaponShot);
+            AudioClip singleReport = SingleShotClip.Resolve(cue);
+            if (singleReport != null)
+            {
+                director.PlayCue(cue, AudioGroup.Weapons, LastSoundPosition, 1f, singleReport);
+                return;
+            }
+
             director.PlayCue(GameAudioLibrary.WeaponShot, AudioGroup.Weapons, LastSoundPosition);
         }
     }

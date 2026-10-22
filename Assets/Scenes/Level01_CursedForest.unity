@@ -8606,6 +8606,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 870352783}
     m_Modifications:
+    - target: {fileID: 626810280366775382, guid: 58ef0a7950ba4984b86e454900fa6b5a, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5283824815583387105, guid: 58ef0a7950ba4984b86e454900fa6b5a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -17301,6 +17305,7 @@ GameObject:
   m_Component:
   - component: {fileID: 376140518}
   - component: {fileID: 376140519}
+  - component: {fileID: 376140520}
   m_Layer: 0
   m_Name: WaveManager
   m_TagString: Untagged
@@ -17348,6 +17353,20 @@ MonoBehaviour:
   spawnedEnemiesParent: {fileID: 0}
   bossPrefab: {fileID: 7637635959614832723, guid: 7570ae4b6040d63449192319bacb635d, type: 3}
   bossWaveIndex: 3
+--- !u!114 &376140520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376140517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce3a80422b6b2974aa70927cdd6f3ec7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JuegoTI.Audio.LevelExitMusicAudio
+  waves: {fileID: 376140519}
+  fadeSeconds: 2.5
 --- !u!1 &376305708
 GameObject:
   m_ObjectHideFlags: 0

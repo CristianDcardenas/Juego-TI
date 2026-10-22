@@ -1,0 +1,120 @@
+PHASE 7 AUDIO PROTOTYPE - PLAY MODE RUN
+unity 6000.6.3f1   scene at start = Level01_CursedForest
+runInBackground = True
+
+-- step 1 @ 12,51s (frame 1)
+  PASS exactly one AudioListener exists in Level01 (1)
+  PASS the single AudioListener is enabled
+  PASS the AudioListener sits on the gameplay camera ('MainCamera')
+  PASS exactly one GameAudioDirector exists in Level01 (1)
+  PASS exactly one MusicAudio owner exists in Level01 (1)
+  PASS the first music owner was accepted and nothing was rejected yet (accepted 1 / rejected 0)
+  PASS a persistent music owner exists
+  PASS it reports itself as the owner
+  PASS it built an AudioSource
+  PASS MAINSOUNDTRACK IS PLAYING
+  PASS the bed loops
+  PASS the bed is 2D (spatialBlend 0)
+  PASS the bed pitch is pinned to 1 (1)
+  PASS the bed has no doppler, so movement cannot bend it
+  PASS the bed volume is the authored 0.35 (0,350)
+  PASS the bed plays 'MainSoundtrack' (clip 'MainSoundtrack')
+  .... soundtrack length = 412,81 s
+  PASS AudioSource.loop is true
+  PASS the source is driven by code, not playOnAwake
+  PASS the weapon.shot cue has an authored clip
+  PASS the cue's authored clip is Gun_shot (Gun_shot)
+  PASS the cue volume is 0.80 (0,80)
+  PASS the cue is 2D (spatialBlend 0,00)
+  PASS the cue does not loop
+  PASS weapon damage is still 25 (25)
+  PASS fire interval is still 0.25 (0,25)
+  PASS Time.timeScale is 1 (1)
+  PASS the persistent GameSession exists
+  .... music position at boot = 10,77 s, source id 1099511699870
+
+-- step 2 @ 12,56s (frame 2)
+  PASS the bed is still playing 2 s later
+  PASS the bed advanced with real time (10,77 -> 12,78 s)
+  PASS the same AudioSource is still playing (no restart)
+
+-- step 3 @ 14,57s (frame 93)
+  PASS the weapon fired through its own TryFire path
+  PASS exactly ONE weapon.shot playback for one round (0 -> 1)
+  PASS WeaponAudio counted exactly one shot sound (0 -> 1)
+  PASS the last cue was weapon.shot ('weapon.shot')
+  PASS the shot is mixed in the Weapons group
+  PASS the shot voice is 2D (blend 0,00)
+  PASS the shot plays the single-report slice cut from Gun_shot ('Gun_shot_SingleReport')
+  PASS one report per shot, not the whole 8.52 s burst (0,92 s)
+  PASS the slice keeps the source's stereo (2ch)
+  .... gun effective volume = 0,544 (cue 0.80 x weapons 0.80 x master 0.85)
+  PASS the shot is louder than the bed (gun 0,544 vs music 0,350, 3,8 dB above it)
+  PASS one round was consumed (30 -> 29)
+  PASS damage unchanged at 25
+  PASS fire interval unchanged at 0.25
+  PASS Time.timeScale is still 1 after firing
+
+-- step 4 @ 14,60s (frame 94)
+  PASS five rounds were fired (5)
+  PASS exactly one playback per round across rapid fire (1 -> 6, delta 5)
+  PASS WeaponAudio counted exactly five shot sounds (5)
+  .... shot gaps: min 0,258 s, max 0,285 s
+  PASS audio never drove the cadence: the 0.25 s interval held (min gap 0,258 s)
+  PASS shot tails overlap on the voice pool (6 voices sounding)
+
+-- step 5 @ 15,97s (frame 158)
+  .... acceleration held; clock 608,31 min, music 14,29 s
+  PASS the clock really was accelerating (IsAccelerating observed = True)
+  .... clock state while held: externalInput=True externalHeld=True requireRelease=False suspended=False hasFocus=True, rate 4,25 min/s at 8x
+  PASS acceleration advanced the global clock only, at the accelerated rate (608,31 -> 676,89 min, delta 68,57 min vs 8,57 min unaccelerated, in 2,02 s)
+  PASS the soundtrack pitch did not change (1)
+  PASS the soundtrack advanced with real time, not with the accelerated clock (2,01 s of audio for 2,02 s of real time)
+  PASS Time.timeScale stayed 1 during acceleration (1)
+  PASS a shot under acceleration still plays exactly one report (6 -> 7)
+  PASS the fire interval is untouched by acceleration
+
+-- step 6 @ 18,09s (frame 259)
+  .... before the portal: music 16,36 s, source id 1099511699870, scene Level01_CursedForest
+  PASS a LevelPortal exists in Level01
+  PASS the portal's own transition service accepted the load request
+
+-- step 7 @ 18,14s (frame 260)
+  PASS still exactly one AudioListener in Level02 (1)
+  PASS exactly one GameAudioDirector in Level02 (1)
+  PASS exactly one MusicAudio survives the level change (1)
+  PASS the bed was never re-owned (accepted 1)
+  PASS Level02's own copy rejected itself instead of starting a second bed (rejected 1)
+  PASS the soundtrack is still playing in Level02
+  PASS it is the very same AudioSource (1099511699870 -> 1099511699870)
+  PASS it continued from where it was instead of restarting (16,36 -> 17,83 s)
+  PASS the position is nowhere near zero, so nothing restarted it (17,83 s)
+  PASS the volume is unchanged (0,350)
+  PASS still 2D at pitch 1
+  PASS the weapon reset with the new level (30 / 90)
+  PASS Gun_shot still plays exactly once per round in Level02 (0 -> 1)
+  PASS Level02 plays the same single-report slice ('Gun_shot_SingleReport')
+  PASS damage 25 / interval 0.25 in Level02
+  PASS Time.timeScale is 1 in Level02
+
+-- step 8 @ 19,64s (frame 319)
+  PASS the player died through the existing damage path
+  .... retrying from music position 17,86 s, source id 1099511699870
+
+-- step 9 @ 19,66s (frame 320)
+  PASS still exactly one AudioListener after the retry (1)
+  PASS exactly one MusicAudio after the retry (1)
+  PASS the bed was never re-owned after the retry (accepted 1)
+  PASS the reload's copy rejected itself too (rejected 2)
+  PASS the soundtrack is still playing after the retry
+  PASS the retry did not replace the AudioSource (1099511699870 -> 1099511699870)
+  PASS it resumed from its current position, not from the start (17,86 -> 19,37 s)
+  PASS no restart happened during the reload (19,37 s)
+  PASS the weapon reset with the retried level (30 / 90)
+  PASS weapon audio still works after the retry (0 -> 1)
+  PASS damage 25 / interval 0.25 after the retry
+  PASS Time.timeScale is 1 after the retry (1)
+  PASS the persistent session still owns the clock and the level ('Level02_CorruptedRuins', 1983,47 min)
+
+RESULT: completed all steps
+ALL CHECKS PASSED
