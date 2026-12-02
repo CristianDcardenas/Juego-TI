@@ -1,14 +1,32 @@
 using System;
+using JuegoTI.Enemies;
+using JuegoTI.Game;
 using JuegoTI.Player;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 namespace JuegoTI.Combat
 {
+    public struct ShotResolution
+    {
+        public Vector3 Origin;
+        public Vector3 EndPoint;
+        public Vector3 HitNormal;
+        public bool DidHit;
+        public bool HitEnemy;
+        public bool IsHeadshot;
+        public bool KilledEnemy;
+        public bool IsBoss;
+        public float DamageDealt;
+        public int PointsAwarded;
+    }
+
     [DefaultExecutionOrder(10)]
     [DisallowMultipleComponent]
     public sealed class HitscanWeapon : MonoBehaviour
     {
+        public const float HeadshotDamageMultiplier = 1.6f;
+
         [SerializeField] private Camera gameplayCamera;
         [SerializeField] private FpsInput input;
         [SerializeField] private PlayerHealth health;
@@ -32,6 +50,7 @@ namespace JuegoTI.Combat
 
         private double nextShot, flashUntil, impactUntil;
         private GameObject impact;
+        private FpsPlayerController playerController;
         private int magazine, reserve;
         private bool reloading;
         private double reloadStartedAt, reloadEndsAt;
@@ -43,7 +62,9 @@ namespace JuegoTI.Combat
         public Collider LastHitCollider { get; private set; }
         public bool MuzzleVisible => muzzleFlash != null && muzzleFlash.activeSelf;
         public bool ImpactVisible => impact != null && impact.activeSelf;
+        public Transform MuzzleTransform => muzzleFlash != null ? muzzleFlash.transform : null;
         public event Action<double> ShotFired;
+        public event Action<ShotResolution> ShotResolved;
 
         // ---- Ammunition surface (HUD + pickups) -------------------------------------
         public int Magazine => magazine;
@@ -71,6 +92,7 @@ namespace JuegoTI.Combat
         {
             magazine = Mathf.Clamp(startingMagazine, 0, magazineSize);
             reserve = Mathf.Clamp(startingReserveAmmo, 0, maxReserveAmmo);
+            playerController = GetComponent<FpsPlayerController>();
             if (gameplayCamera == null || input == null || health == null || muzzleFlash == null || impactMaterial == null)
             { Debug.LogError("[Weapon] Missing camera/input/health/feedback reference.", this); enabled = false; return; }
             impact = GameObject.CreatePrimitive(PrimitiveType.Sphere);
@@ -84,10 +106,12 @@ namespace JuegoTI.Combat
         }
         private void Update()
         {
+            if (GamePauseState.IsPaused) return;
             double now = Time.timeAsDouble;
             if (reloading && now + .000001 >= reloadEndsAt) CompleteReload();
             if (muzzleFlash.activeSelf && now >= flashUntil) muzzleFlash.SetActive(false);
             if (impact != null && impact.activeSelf && now >= impactUntil) impact.SetActive(false);
+            if (input.ConsumeReload()) TryReload();
             if (input.AttackHeld) TryFire();
         }
         public bool TryFire()
@@ -105,16 +129,68 @@ namespace JuegoTI.Combat
             magazine--;
             LastShotTime = now; ShotsFired++; LastHitCollider = null;
             muzzleFlash.SetActive(true); flashUntil = now + .04;
+
+            if (playerController != null)
+                playerController.AddCameraShake(playerController.IsAiming ? 0.08f : 0.14f);
+
             Ray ray = new Ray(gameplayCamera.transform.position, gameplayCamera.transform.forward);
+            Vector3 tracerOrigin = muzzleFlash != null ? muzzleFlash.transform.position : ray.origin + ray.direction * 0.45f;
+            var resolution = new ShotResolution
+            {
+                Origin = tracerOrigin,
+                EndPoint = ray.origin + ray.direction * range,
+                HitNormal = -ray.direction
+            };
+
             if (Physics.Raycast(ray, out RaycastHit hit, range, hitMask, QueryTriggerInteraction.Ignore))
             {
                 LastHitCollider = hit.collider;
+                resolution.DidHit = true;
+                resolution.EndPoint = hit.point;
+                resolution.HitNormal = hit.normal;
+
                 if (!hit.collider.transform.IsChildOf(input.transform))
-                    hit.collider.GetComponentInParent<IDamageable>()?.TakeDamage(damage);
+                {
+                    IDamageable damageable = hit.collider.GetComponentInParent<IDamageable>();
+                    if (damageable != null)
+                    {
+                        EnemyHealth enemyHealth = hit.collider.GetComponentInParent<EnemyHealth>();
+                        bool wasAlive = enemyHealth != null && !enemyHealth.IsDead;
+                        bool isHeadshot = false;
+                        float finalDamage = damage;
+
+                        if (enemyHealth != null)
+                        {
+                            resolution.HitEnemy = true;
+                            Bounds b = hit.collider.bounds;
+                            // Top 28% of the enemy hit capsule counts as a precision critical headshot.
+                            if (b.size.y > 0.25f && hit.point.y >= b.max.y - b.size.y * 0.28f)
+                            {
+                                isHeadshot = true;
+                                finalDamage = damage * HeadshotDamageMultiplier;
+                            }
+                        }
+
+                        damageable.TakeDamage(finalDamage);
+                        resolution.IsHeadshot = isHeadshot;
+                        resolution.DamageDealt = finalDamage;
+
+                        if (wasAlive && enemyHealth.IsDead)
+                        {
+                            resolution.KilledEnemy = true;
+                            resolution.IsBoss = enemyHealth.GetComponent<EnemyBoss>() != null;
+                            if (GameSession.Instance != null)
+                                resolution.PointsAwarded = GameSession.Instance.RegisterKill(isHeadshot, resolution.IsBoss);
+                        }
+                    }
+                }
                 impact.transform.position = hit.point + hit.normal * .012f;
                 impact.SetActive(true); impactUntil = now + .12;
             }
+
+            if (GameSession.Instance != null) GameSession.Instance.RegisterShot(resolution.HitEnemy);
             ShotFired?.Invoke(now);
+            ShotResolved?.Invoke(resolution);
             AmmoChanged?.Invoke(magazine, reserve);
             if (magazine <= 0 && autoReloadWhenEmpty) BeginReload();
             return true;

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0815f6f692a91fc4cb72f5cf7eeae484, type: 3}
+  m_Name: PresentationAssetManifest
+  m_EditorClassIdentifier: Assembly-CSharp::JuegoTI.Game.PresentationAssetManifest
+  mainSoundtrack: {fileID: 8300000, guid: bee643e0a8b6ac849a4cb0596da43374, type: 3}
+  menuTheme: {fileID: 8300000, guid: 605d0c237232bcc43a403b1722c2f428, type: 3}
+  combatTheme: {fileID: 8300000, guid: b8df70d2f2dda5741b16f73eb7a86118, type: 3}
+  bossTheme: {fileID: 8300000, guid: 69689559cbb5f6a4d8a532e1979bb559, type: 3}
+  dayNightSettings: {fileID: 11400000, guid: 29fdacfbcc2b08d47aafa696b0e0dcad, type: 2}
+  skyboxTemplate: {fileID: 2100000, guid: 8940d6e458edb554ea570a393ec085d8, type: 2}
+  ruinsStone: {fileID: 2100000, guid: 8fcfa33ca7e54154bb909d7105fa0576, type: 2}
+  ruinsGround: {fileID: 2100000, guid: e8883bfd638953c4084f3cbcb173ebc5, type: 2}
+  portalRune: {fileID: 2100000, guid: 567a29e0f2448374badd9ff00377b15f, type: 2}
+  corruptionCyan: {fileID: 2100000, guid: e9167cad6ae123b4baa2f4a58e47a7f5, type: 2}
+  portalVortexBackground: {fileID: 2100000, guid: 2775b263cf2e85d439efe29a1f7b127d, type: 2}
+  portalVortexSpiral: {fileID: 2100000, guid: 2c22752db431a5e489886e90d9c60b45, type: 2}
+  portalVortexCore: {fileID: 2100000, guid: 99f1e80ee73e62042b819d70a7ae3f74, type: 2}
+  bark: {fileID: 2100000, guid: ecf2e59a49d882541a37d64a09de453f, type: 2}

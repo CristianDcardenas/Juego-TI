@@ -117,6 +117,38 @@ namespace JuegoTI.Game
         }
 
         /// <summary>
+        /// Transitions back to a non-gameplay scene (such as MainMenu) without advancing the game clock.
+        /// </summary>
+        public bool BeginMenuTransition(string destinationScenePath, string requestedBy)
+        {
+            if (transitioning)
+            {
+                RejectedCount++;
+                Debug.LogWarning($"[Scene] Refused overlapping menu transition request from '{requestedBy}' to " +
+                    $"'{destinationScenePath}'; '{LastDestination}' is already loading.", this);
+                return false;
+            }
+
+            if (!IsLoadableScenePath(destinationScenePath))
+            {
+                RejectedCount++;
+                Debug.LogError($"[Scene] Invalid menu destination scene '{destinationScenePath}' requested by '{requestedBy}'.", this);
+                return false;
+            }
+
+            LastDestination = destinationScenePath;
+            LastRequestedBy = requestedBy;
+            LastHandoffLocalMinutes = -1d;
+            LastStartedAt = Time.unscaledTimeAsDouble;
+            LastTimeScaleAtStart = Time.timeScale;
+            StartedCount++;
+            transitioning = true;
+            GamePauseState.Reset();
+            StartCoroutine(Run(destinationScenePath, -1d, requestedBy, advanceClock: false));
+            return true;
+        }
+
+        /// <summary>
         /// Starts one transition. Returns false without side effects when a transition is already in flight or
         /// the destination is not a registered loadable scene, so a caller can keep offering entry.
         /// </summary>
@@ -153,11 +185,12 @@ namespace JuegoTI.Game
             LastTimeScaleAtStart = Time.timeScale;
             StartedCount++;
             transitioning = true;
-            StartCoroutine(Run(destinationScenePath, handoffTargetLocalMinutes, requestedBy));
+            GamePauseState.Reset();
+            StartCoroutine(Run(destinationScenePath, handoffTargetLocalMinutes, requestedBy, advanceClock: true));
             return true;
         }
 
-        private IEnumerator Run(string destination, double handoffTargetLocalMinutes, string requestedBy)
+        private IEnumerator Run(string destination, double handoffTargetLocalMinutes, string requestedBy, bool advanceClock)
         {
             string source = SceneManager.GetActiveScene().name;
             GameSession session = GameSession.GetOrCreate();
@@ -171,18 +204,29 @@ namespace JuegoTI.Game
             if (input != null) input.SetCursorCaptured(false);
             if (cycle != null) cycle.SetClockSuspended(true);
 
-            Debug.Log($"[Scene] Transition '{source}' -> '{destination}' requested by '{requestedBy}' at " +
-                $"{LastStartedAt:F3}s unscaled; clock {session.CurrentTime:F3} -> next occurrence of " +
-                $"{GameSession.FormatClock(handoffTargetLocalMinutes)} local.", this);
+            if (advanceClock)
+            {
+                Debug.Log($"[Scene] Transition '{source}' -> '{destination}' requested by '{requestedBy}' at " +
+                    $"{LastStartedAt:F3}s unscaled; clock {session.CurrentTime:F3} -> next occurrence of " +
+                    $"{GameSession.FormatClock(handoffTargetLocalMinutes)} local.", this);
+            }
+            else
+            {
+                Debug.Log($"[Scene] Menu transition '{source}' -> '{destination}' requested by '{requestedBy}' at " +
+                    $"{LastStartedAt:F3}s unscaled.", this);
+            }
 
             SetCoverage(0f);
             double fadeOutStart = Time.unscaledTimeAsDouble;
             yield return Fade(0f, 1f, fadeOutSeconds);
             LastFadeOutSeconds = (float)(Time.unscaledTimeAsDouble - fadeOutStart);
 
-            // Forward-only handoff through the existing GameSession API: the absolute clock advances to the
-            // next occurrence of the requested local time of day and can never move backwards.
-            session.AdvanceToNextOccurrenceOfTimeOfDay(handoffTargetLocalMinutes);
+            if (advanceClock)
+            {
+                // Forward-only handoff through the existing GameSession API: the absolute clock advances to the
+                // next occurrence of the requested local time of day and can never move backwards.
+                session.AdvanceToNextOccurrenceOfTimeOfDay(handoffTargetLocalMinutes);
+            }
             LastClockAtStart = session.CurrentTime;
             if (holdSeconds > 0f) yield return WaitUnscaled(holdSeconds);
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using JuegoTI.Game;
 using JuegoTI.World;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -20,11 +21,11 @@ namespace JuegoTI.Player
         private InputAction move, moveStick, lookMouse, lookStick, attack, sprint, sprintStick, jump, accelerate, restart, cancel;
         private PlayerHealth health;
         private Vector2 lookDelta;
-        private bool jumpQueued, restartQueued, cancelQueued, attackQueued;
+        private bool jumpQueued, restartQueued, cancelQueued, attackQueued, reloadQueued, dashQueued, pauseToggleQueued;
         private bool captured, hasFocus = true, requireBoostRelease = true, requireAttackRelease = true;
         // Movement-latched gamepad sprint: one L3 press covers the current continuous movement sequence only.
         private bool gamepadSprintLatched, gamepadSprintLatchRequested;
-        public bool CanControl => captured && hasFocus && health != null && !health.IsDead;
+        public bool CanControl => captured && hasFocus && health != null && !health.IsDead && !GamePauseState.BlocksGameplayInput;
         public bool CursorCaptured => captured;
         public DayNightCycle Clock => clock;
         public int OwnedActionCount => owned.Count;
@@ -37,6 +38,10 @@ namespace JuegoTI.Player
         // same single speed choice in FpsPlayerController, so no movement value changes.
         public bool SprintHeld => CanControl && ((sprint != null && sprint.IsPressed()) || gamepadSprintLatched);
         public bool AttackHeld => CanControl && !requireAttackRelease && attack != null && attack.IsPressed();
+        public bool AimHeld => CanControl && (
+            (Mouse.current != null && Mouse.current.rightButton.isPressed) ||
+            (Gamepad.current != null && Gamepad.current.leftTrigger.ReadValue() > 0.35f));
+        public bool ExternalPauseHandlerAttached { get; set; }
 
         private void Awake() { health = GetComponent<PlayerHealth>(); }
         private void OnEnable()
@@ -92,8 +97,42 @@ namespace JuegoTI.Player
         {
             if (!attack.IsPressed()) requireAttackRelease = false;
             if (!accelerate.IsPressed()) requireBoostRelease = false;
-            if (cancelQueued) { cancelQueued = false; SetCursorCaptured(false); }
-            if (attackQueued) { attackQueued = false; if (!captured && !health.IsDead && hasFocus) SetCursorCaptured(true); }
+
+            Keyboard kb = Keyboard.current;
+            Gamepad pad = Gamepad.current;
+
+            if ((kb != null && kb.escapeKey.wasPressedThisFrame) ||
+                (pad != null && pad.startButton.wasPressedThisFrame))
+            {
+                pauseToggleQueued = true;
+            }
+
+            if (CanControl)
+            {
+                if ((kb != null && kb.rKey.wasPressedThisFrame) ||
+                    (pad != null && pad.buttonWest.wasPressedThisFrame))
+                {
+                    reloadQueued = true;
+                }
+
+                if ((kb != null && (kb.qKey.wasPressedThisFrame || kb.leftCtrlKey.wasPressedThisFrame)) ||
+                    (pad != null && pad.leftShoulder.wasPressedThisFrame))
+                {
+                    dashQueued = true;
+                }
+            }
+
+            if (cancelQueued)
+            {
+                cancelQueued = false;
+                if (!ExternalPauseHandlerAttached) SetCursorCaptured(false);
+            }
+            if (attackQueued)
+            {
+                attackQueued = false;
+                if (!captured && !health.IsDead && hasFocus && !GamePauseState.BlocksGameplayInput)
+                    SetCursorCaptured(true);
+            }
             if (restartQueued) { restartQueued = false; if (health.IsDead) health.RetryCurrentLevel(); }
             UpdateGamepadSprintLatch();
             if (clock != null) clock.SetAccelerationHeld(CanControl && !requireBoostRelease && accelerate.IsPressed());
@@ -127,6 +166,12 @@ namespace JuegoTI.Player
         }
         public bool ConsumeJump()
         { bool value = CanControl && jumpQueued; jumpQueued = false; return value; }
+        public bool ConsumeReload()
+        { bool value = CanControl && reloadQueued; reloadQueued = false; return value; }
+        public bool ConsumeDash()
+        { bool value = CanControl && dashQueued; dashQueued = false; return value; }
+        public bool ConsumePauseToggle()
+        { bool value = pauseToggleQueued; pauseToggleQueued = false; return value; }
         private void OnMouseLook(InputAction.CallbackContext context)
         { Vector2 value = context.ReadValue<Vector2>(); if (CanControl && value.sqrMagnitude > 0) lookDelta = value; }
         private void OnJump(InputAction.CallbackContext context) { if (CanControl) jumpQueued = true; }
@@ -137,10 +182,10 @@ namespace JuegoTI.Player
 
         public void SetCursorCaptured(bool value)
         {
-            captured = value && health != null && !health.IsDead && hasFocus;
+            captured = value && health != null && !health.IsDead && hasFocus && !GamePauseState.BlocksGameplayInput;
             Cursor.lockState = captured ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !captured;
-            lookDelta = Vector2.zero; jumpQueued = false;
+            lookDelta = Vector2.zero; jumpQueued = false; reloadQueued = false; dashQueued = false;
             requireBoostRelease = requireAttackRelease = true;
             gamepadSprintLatched = gamepadSprintLatchRequested = false;
             if (clock != null) clock.SetAccelerationHeld(false);

@@ -22,9 +22,42 @@ namespace JuegoTI.Game
         private double currentTime = NewRunTime;
         private string currentLevel = string.Empty;
 
+        // ---- Run progression & combat telemetry ------------------------------------------------
+        public const float ComboWindowSeconds = 5.5f;
+        public const int MaxComboMultiplier = 5;
+
+        private int score;
+        private int comboCount;
+        private float comboTimer;
+        private int maxCombo;
+        private int totalKills;
+        private int headshotKills;
+        private int bossesDefeated;
+        private int shotsFired;
+        private int shotsHit;
+        private double runElapsedSeconds;
+        private bool isNewHighScore;
+
         public static GameSession Instance => instance;
         public double CurrentTime => currentTime;
         public string CurrentLevel => currentLevel;
+
+        public int Score => score;
+        public int ComboCount => comboCount;
+        public int ComboMultiplier => comboCount <= 1 ? 1 : Mathf.Clamp(1 + (comboCount - 1) / 2, 1, MaxComboMultiplier);
+        public float ComboRemainingFraction => comboCount > 0 ? Mathf.Clamp01(comboTimer / ComboWindowSeconds) : 0f;
+        public int MaxCombo => maxCombo;
+        public int TotalKills => totalKills;
+        public int HeadshotKills => headshotKills;
+        public int BossesDefeated => bossesDefeated;
+        public int ShotsFired => shotsFired;
+        public int ShotsHit => shotsHit;
+        public float AccuracyPercent => shotsFired > 0 ? Mathf.Clamp01((float)shotsHit / shotsFired) * 100f : 0f;
+        public double RunElapsedSeconds => runElapsedSeconds;
+        public bool IsNewHighScore => isNewHighScore;
+
+        public event Action ScoreChanged;
+        public event Action<int, bool, bool> KillRegistered; // (pointsAwarded, isHeadshot, isBoss)
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -162,6 +195,91 @@ namespace JuegoTI.Game
                 throw new ArgumentOutOfRangeException(parameterName,
                     "Game minutes must be finite and non-negative.");
             }
+        }
+
+        private void Update()
+        {
+            if (GamePauseState.IsPaused || SceneTransitionService.IsTransitioning) return;
+
+            bool inPlayableLevel = !string.IsNullOrEmpty(currentLevel) &&
+                                   !string.Equals(currentLevel, "MainMenu", StringComparison.Ordinal);
+            if (inPlayableLevel)
+            {
+                runElapsedSeconds += Time.deltaTime;
+            }
+
+            if (comboCount > 0)
+            {
+                comboTimer -= Time.deltaTime;
+                if (comboTimer <= 0f)
+                {
+                    comboCount = 0;
+                    comboTimer = 0f;
+                    ScoreChanged?.Invoke();
+                }
+            }
+        }
+
+        public void ResetForNewRun(double startTime = NewRunTime)
+        {
+            ValidateMinutes(startTime, nameof(startTime));
+            currentTime = startTime;
+            currentLevel = string.Empty;
+            score = 0;
+            comboCount = 0;
+            comboTimer = 0f;
+            maxCombo = 0;
+            totalKills = 0;
+            headshotKills = 0;
+            bossesDefeated = 0;
+            shotsFired = 0;
+            shotsHit = 0;
+            runElapsedSeconds = 0d;
+            isNewHighScore = false;
+            ScoreChanged?.Invoke();
+            Debug.Log($"[Session] Reset for new run at {currentTime:F2} absolute game minutes.", this);
+        }
+
+        public void RegisterShot(bool hitEnemy)
+        {
+            shotsFired++;
+            if (hitEnemy) shotsHit++;
+        }
+
+        public int RegisterKill(bool isHeadshot, bool isBoss)
+        {
+            totalKills++;
+            if (isHeadshot) headshotKills++;
+            if (isBoss) bossesDefeated++;
+
+            comboCount++;
+            comboTimer = ComboWindowSeconds;
+            if (comboCount > maxCombo) maxCombo = comboCount;
+
+            int basePoints = isBoss ? 500 : 100;
+            if (isHeadshot) basePoints += isBoss ? 150 : 50;
+            int awarded = Mathf.RoundToInt(basePoints * ComboMultiplier * GameSettings.ScoreMultiplier);
+            score += awarded;
+
+            if (GameSettings.TryRecordHighScore(score)) isNewHighScore = true;
+
+            ScoreChanged?.Invoke();
+            KillRegistered?.Invoke(awarded, isHeadshot, isBoss);
+            return awarded;
+        }
+
+        public void AddBonusScore(int points)
+        {
+            if (points <= 0) return;
+            score += Mathf.RoundToInt(points * GameSettings.ScoreMultiplier);
+            if (GameSettings.TryRecordHighScore(score)) isNewHighScore = true;
+            ScoreChanged?.Invoke();
+        }
+
+        public static string FormatElapsed(double seconds)
+        {
+            int total = Mathf.Max(0, Mathf.FloorToInt((float)seconds));
+            return $"{total / 60:00}:{total % 60:00}";
         }
 
         private void OnDestroy()

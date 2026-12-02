@@ -19,13 +19,21 @@ namespace JuegoTI.Player
         public event Action<float, float> HealthChanged;
         public event Action Died;
 
-        private void Awake() { CurrentHealth = maxHealth; }
+        private FpsPlayerController playerController;
+
+        private void Awake()
+        {
+            CurrentHealth = maxHealth;
+            playerController = GetComponent<FpsPlayerController>();
+        }
 
         public void TakeDamage(float damage)
         {
             if (IsDead || damage <= 0 || float.IsNaN(damage) || float.IsInfinity(damage)) return;
+            if (playerController != null && playerController.IsDashInvulnerable) return;
             CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
             if (CurrentHealth <= 0) { IsDead = true; DeathCount++; }
+            if (playerController != null) playerController.AddCameraShake(Mathf.Lerp(0.24f, 0.55f, Mathf.Clamp01(damage / 25f)));
             HealthChanged?.Invoke(CurrentHealth, maxHealth);
             if (!IsDead) return;
             Debug.Log("[Player] HAS MUERTO; press R to retry the current level.", this);
@@ -56,6 +64,7 @@ namespace JuegoTI.Player
                 return;
             }
             RetryInProgress = true;
+            GamePauseState.Reset();
             // GameSession is not reset or replaced. The old player/clock are scene-local.
             Debug.Log($"[Player] Retrying {path}; preserving {GameSession.Instance.CurrentTime:F3} absolute minutes.", this);
             try

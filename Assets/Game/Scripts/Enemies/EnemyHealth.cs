@@ -1,5 +1,6 @@
 using System;
 using JuegoTI.Combat;
+using JuegoTI.Game;
 using UnityEngine;
 
 namespace JuegoTI.Enemies
@@ -32,13 +33,14 @@ namespace JuegoTI.Enemies
         {
             config = value;
             if (config == null) return;
-            maxHealth = Mathf.Max(1f, config.MaxHealth);
+            maxHealth = Mathf.Max(1f, Mathf.Round(config.MaxHealth * GameSettings.EnemyHealthMultiplier));
             if (!IsDead) CurrentHealth = maxHealth;
         }
 
         private void Awake()
         {
-            maxHealth = config != null ? Mathf.Max(1f, config.MaxHealth) : maxHealth;
+            float baseHp = config != null ? config.MaxHealth : maxHealth;
+            maxHealth = Mathf.Max(1f, Mathf.Round(baseHp * GameSettings.EnemyHealthMultiplier));
             CurrentHealth = maxHealth;
         }
 

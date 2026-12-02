@@ -69,6 +69,7 @@ namespace JuegoTI.Enemies
 
         // Registered in OnEnable so crowding stays O(active enemies); never a scene-wide search.
         private static readonly List<EnemyController> ActiveEnemies = new List<EnemyController>();
+        public static IReadOnlyList<EnemyController> Active => ActiveEnemies;
         private static int behaviorCounter;
 
         private NavMeshAgent agent;
@@ -129,7 +130,7 @@ namespace JuegoTI.Enemies
             }
             health.Configure(config);
             health.Died += OnDied;
-            agent.speed = config.MoveSpeed;
+            agent.speed = config.MoveSpeed * JuegoTI.Game.GameSettings.EnemySpeedMultiplier;
             agent.acceleration = config.Acceleration;
             agent.angularSpeed = config.AngularSpeed;
             agent.stoppingDistance = config.MeleeRange;
@@ -401,7 +402,7 @@ namespace JuegoTI.Enemies
             AttackCount++;
             nextStrike = now + config.AttackCooldown;
             recoveryUntil = now + Mathf.Min(attackRecovery, Mathf.Max(0f, config.AttackCooldown - attackWindup));
-            if (target != null && !target.IsDead) target.TakeDamage(config.Damage);
+            if (target != null && !target.IsDead) target.TakeDamage(config.Damage * JuegoTI.Game.GameSettings.EnemyDamageMultiplier);
             Attacked?.Invoke(now);
         }
 

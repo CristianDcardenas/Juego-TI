@@ -99,7 +99,8 @@ namespace JuegoTI.Audio
 
         public float GainFor(AudioGroup group)
         {
-            return library != null ? library.GainFor(group) : 1f;
+            float baseGain = library != null ? library.GainFor(group) : 1f;
+            return Mathf.Clamp01(baseGain * JuegoTI.Game.GameSettings.SfxVolume);
         }
 
         public AudioCue FindCue(string cueId)

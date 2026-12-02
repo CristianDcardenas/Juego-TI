@@ -1,38 +1,35 @@
+using JuegoTI.Enemies;
+using JuegoTI.Game;
+using JuegoTI.Player;
+using JuegoTI.Waves;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace JuegoTI.Audio
 {
+    public enum MusicMood
+    {
+        Menu = 0,
+        Combat = 1,
+        Boss = 2
+    }
+
     /// <summary>
-    /// The one and only owner of the background soundtrack, and the reason it survives a level change.
+    /// Persistent adaptive dual-deck soundtrack owner.
     ///
-    /// The component sits on a child of the player's AudioRig, so every gameplay level brings one. On the
-    /// first level it promotes itself to the root, becomes <see cref="Instance"/> and calls
-    /// <see cref="Object.DontDestroyOnLoad"/>, plus it builds one looping, fully 2D <see cref="AudioSource"/>.
-    /// When the next level loads — through the portal or through a death/retry reload — the fresh copy
-    /// arrives, sees the instance it must not duplicate, and destroys only its own small GameObject before
-    /// touching an AudioSource. The bed therefore keeps playing, untouched and from its current position.
-    ///
-    /// Two separate numbers drive its loudness, and they are never allowed to collapse into one:
-    /// <c>volume</c> is the *user's* music level (what a future Pause/Audio Settings slider will edit) and
-    /// <c>transitionGain</c> is a temporary multiplier the level transitions move. The source is written as
-    /// <c>userVolume × transitionGain</c>, so fading to silence after Level01's last wave and fading back in
-    /// on Level02 can never overwrite — or "restore" — the wrong value. A user setting of 40% therefore fades
-    /// 40% → 0% and back to 40%, never to some hardcoded level.
-    ///
-    /// It owns nothing else: it never reads the clock, never reads or writes GameSession, never moves, and
-    /// never touches Time.timeScale. A clock accelerated with T or the gamepad changes which ambience bed is
-    /// audible, never the soundtrack's pitch or position, because pitch is pinned to 1 and doppler is off.
+    /// Automatically crossfades between bespoke Menu, Combat and Boss themes while keeping
+    /// the original level-exit fade, portal transition restore, user volume slider and
+    /// telemetry API intact. Applies warm low-pass muffling and subtle ducking when paused,
+    /// dead, or resting between waves so the soundtrack always supports gameplay without fatigue.
     /// </summary>
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-950)]
     public sealed class MusicAudio : MonoBehaviour
     {
-        [Tooltip("The one soundtrack clip. Loops for the whole session.")]
+        [Tooltip("Fallback soundtrack clip if the adaptive manifest clips are not assigned.")]
         [SerializeField] private AudioClip soundtrack;
 
-        [Tooltip("The user's music level. The transition multiplier below is applied on top of it; this value " +
-            "is never modified by a fade, so it is the correct thing for a future Audio Settings slider to own.")]
+        [Tooltip("The user's music level. Transition fades and context ducking multiply on top of this.")]
         [SerializeField, Range(0f, 1f)] private float volume = .35f;
 
         [Tooltip("Seconds the level-exit fade takes to reach silence after the final wave of a level clears.")]
@@ -46,11 +43,31 @@ namespace JuegoTI.Audio
 
         private static MusicAudio instance;
 
-        private AudioSource source;
+        // Dual decks for click-free equal-power crossfades between Menu / Combat / Boss themes
+        private AudioSource deckA;
+        private AudioSource deckB;
+        private AudioLowPassFilter filterA;
+        private AudioLowPassFilter filterB;
+        private bool deckAIsPrimary = true;
+        private float crossfade = 1f; // 1 = primary fully audible, 0 = secondary fully audible
+        private float crossfadeDuration = 1.6f;
+
+        private AudioClip menuClip;
+        private AudioClip combatClip;
+        private AudioClip bossClip;
+        private MusicMood activeMood = MusicMood.Menu;
+        private bool moodInitialized;
+
+        // Dynamic context shaping (pause / inter-wave breather / death)
+        private float contextGain = 1f;
+        private float currentCutoff = 20000f;
+        private WaveManager cachedWaveManager;
+        private PlayerHealth cachedPlayerHealth;
+        private float nextSceneProbeAt;
+
         private bool rejected;
 
-        // The transition multiplier. 1 in normal play, 1 -> 0 after a level is cleared, 0 -> 1 in the level
-        // the portal leads to. Held in unscaled seconds so a paused game still fades at the authored rate.
+        // Transition multiplier (1 in normal play, 1 -> 0 on level exit, 0 -> 1 on portal arrival)
         private float transitionGain = 1f;
         private bool fading;
         private float fadeFrom = 1f;
@@ -60,52 +77,36 @@ namespace JuegoTI.Audio
         private float fadeDelayRemaining;
         private bool portalTransitionPending;
 
-        /// <summary>The single live owner, or null before the first level has started.</summary>
         public static MusicAudio Instance => instance;
-
-        /// <summary>How many MusicAudio components went on to actually own the bed.</summary>
         public static int AcceptedCount { get; private set; }
-
-        /// <summary>How many copies destroyed themselves because the bed was already owned.</summary>
         public static int RejectedCount { get; private set; }
 
-        public bool IsOwner => ReferenceEquals(instance, this) && !rejected;
-        public AudioClip Soundtrack => soundtrack;
+        private AudioSource PrimarySource => deckAIsPrimary ? deckA : deckB;
 
-        /// <summary>The user's music level alone. A transition fade never changes it.</summary>
+        public bool IsOwner => ReferenceEquals(instance, this) && !rejected;
+        public AudioClip Soundtrack => PrimarySource != null && PrimarySource.clip != null ? PrimarySource.clip : soundtrack;
         public float Volume => volume;
         public float UserVolume => volume;
-
-        /// <summary>The temporary multiplier. 1 = normal play, 0 = silent for the transition.</summary>
         public float TransitionGain => transitionGain;
+        public MusicMood ActiveMood => activeMood;
 
-        public AudioSource Source => source;
-        public bool IsPlaying => source != null && source.isPlaying;
-        public bool IsLooping => source != null && source.loop;
-        public float SpatialBlend => source != null ? source.spatialBlend : -1f;
-        public float Pitch => source != null ? source.pitch : -1f;
-        public float PlaybackPosition => source != null && source.clip != null ? source.time : -1f;
-        public string ClipName => source != null && source.clip != null ? source.clip.name : string.Empty;
-        public float ClipLength => source != null && source.clip != null ? source.clip.length : 0f;
-
-        /// <summary>What the AudioSource is actually at: <c>userVolume × transitionGain</c>.</summary>
-        public float EffectiveVolume => source != null ? source.volume : 0f;
+        public AudioSource Source => PrimarySource;
+        public bool IsPlaying => (deckA != null && deckA.isPlaying) || (deckB != null && deckB.isPlaying);
+        public bool IsLooping => PrimarySource != null && PrimarySource.loop;
+        public float SpatialBlend => PrimarySource != null ? PrimarySource.spatialBlend : -1f;
+        public float Pitch => PrimarySource != null ? PrimarySource.pitch : -1f;
+        public float PlaybackPosition => PrimarySource != null && PrimarySource.clip != null ? PrimarySource.time : -1f;
+        public string ClipName => PrimarySource != null && PrimarySource.clip != null ? PrimarySource.clip.name : string.Empty;
+        public float ClipLength => PrimarySource != null && PrimarySource.clip != null ? PrimarySource.clip.length : 0f;
+        public float EffectiveVolume => PrimarySource != null ? PrimarySource.volume : 0f;
 
         public bool FadeActive => fading;
         public float LevelExitFadeSeconds => levelExitFadeSeconds;
         public float PortalRestoreFadeSeconds => portalRestoreFadeSeconds;
         public float PortalRestoreGraceSeconds => portalRestoreGraceSeconds;
-
-        /// <summary>How many times a level completion started the fade down. Must stay at 1 per completion.</summary>
         public int LevelExitFadeCount { get; private set; }
-
-        /// <summary>How many times the bed faded back up after a portal transition reached its destination.</summary>
         public int PortalRestoreCount { get; private set; }
-
-        /// <summary>How many times a non-portal scene load forced the multiplier back to 1 (retry, cold start).</summary>
         public int SceneResetCount { get; private set; }
-
-        /// <summary>True between an accepted portal entry and the destination level finishing its load.</summary>
         public bool PortalTransitionPending => portalTransitionPending;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -120,9 +121,6 @@ namespace JuegoTI.Audio
         {
             if (instance != null && !ReferenceEquals(instance, this))
             {
-                // A reload of the same level, or the level the portal just entered. The bed is already
-                // playing and must not be restarted, so this copy removes itself before it can build a
-                // second source. Only this small child goes; the persistent owner and its source stay.
                 rejected = true;
                 RejectedCount++;
                 Destroy(gameObject);
@@ -133,44 +131,249 @@ namespace JuegoTI.Audio
             AcceptedCount++;
             transform.SetParent(null, true);
             DontDestroyOnLoad(gameObject);
+            volume = GameSettings.MusicVolume;
+            GameSettings.SettingsChanged += HandleSettingsChanged;
             SceneManager.sceneLoaded += HandleSceneLoaded;
+            EnemyBoss.RegistryChanged += HandleBossChanged;
         }
 
         private void Start()
         {
+            LoadAdaptiveClips();
             Build();
+            RefreshSceneRefs(SceneManager.GetActiveScene());
+            EvaluateMood(immediate: true);
+        }
+
+        private void HandleSettingsChanged()
+        {
+            SetUserVolume(GameSettings.MusicVolume);
+        }
+
+        private void HandleBossChanged()
+        {
+            EvaluateMood(immediate: false);
         }
 
         private void OnDestroy()
         {
+            GameSettings.SettingsChanged -= HandleSettingsChanged;
             SceneManager.sceneLoaded -= HandleSceneLoaded;
+            EnemyBoss.RegistryChanged -= HandleBossChanged;
             if (ReferenceEquals(instance, this)) instance = null;
         }
 
         private void Update()
         {
-            if (!fading || source == null) return;
+            if (rejected || deckA == null) return;
 
-            // Unscaled, so a paused game still fades at the authored rate, but clamped so an editor hitch or a
-            // long stall (a two-second frame) cannot collapse the whole fade into a single step.
             float dt = Mathf.Min(Time.unscaledDeltaTime, .1f);
 
-            if (fadeDelayRemaining > 0f)
+            // 1. Update level-exit / portal transition envelope
+            if (fading)
             {
-                fadeDelayRemaining -= dt;
-                if (fadeDelayRemaining > 0f) return;
-                dt = -fadeDelayRemaining;   // keep the overshoot so the fade itself is frame-rate honest
+                float stepDt = dt;
+                if (fadeDelayRemaining > 0f)
+                {
+                    fadeDelayRemaining -= stepDt;
+                    if (fadeDelayRemaining <= 0f)
+                    {
+                        stepDt = -fadeDelayRemaining;
+                        fadeDelayRemaining = 0f;
+                    }
+                    else
+                    {
+                        stepDt = 0f;
+                    }
+                }
+
+                if (stepDt > 0f)
+                {
+                    fadeElapsed += stepDt;
+                    float t = fadeDuration <= 0f ? 1f : Mathf.Clamp01(fadeElapsed / fadeDuration);
+                    transitionGain = Mathf.SmoothStep(fadeFrom, fadeTo, t);
+                    if (t >= 1f)
+                    {
+                        transitionGain = fadeTo;
+                        fading = false;
+                    }
+                }
             }
 
-            fadeElapsed += dt;
-            float t = fadeDuration <= 0f ? 1f : Mathf.Clamp01(fadeElapsed / fadeDuration);
-            transitionGain = Mathf.SmoothStep(fadeFrom, fadeTo, t);
-            ApplyGain();
+            // 2. Periodically verify scene refs (covers late-spawning objects) & check mood changes
+            if (Time.unscaledTime >= nextSceneProbeAt)
+            {
+                nextSceneProbeAt = Time.unscaledTime + 0.35f;
+                Scene activeScene = SceneManager.GetActiveScene();
+                if (!IsMenuScene(activeScene) && (cachedWaveManager == null || cachedPlayerHealth == null))
+                    RefreshSceneRefs(activeScene);
+                EvaluateMood(immediate: false);
+            }
 
-            if (t < 1f) return;
-            transitionGain = fadeTo;
-            fading = false;
-            ApplyGain();
+            // 3. Advance equal-power deck crossfade
+            if (crossfade < 1f)
+            {
+                crossfade = Mathf.MoveTowards(crossfade, 1f, dt / Mathf.Max(0.15f, crossfadeDuration));
+                if (crossfade >= 1f)
+                {
+                    AudioSource secondary = deckAIsPrimary ? deckB : deckA;
+                    if (secondary != null && secondary.isPlaying) secondary.Stop();
+                }
+            }
+
+            // 4. Smooth context filter + ducking (Pause / Dead / Between Waves / Boss / Menu)
+            ComputeContextTargets(out float targetGain, out float targetCutoff);
+            float smooth = 1f - Mathf.Exp(-6.5f * dt);
+            contextGain = Mathf.Lerp(contextGain, targetGain, smooth);
+            currentCutoff = Mathf.Lerp(currentCutoff, targetCutoff, smooth);
+
+            ApplyGainAndFilters();
+        }
+
+        private void ComputeContextTargets(out float targetGain, out float targetCutoff)
+        {
+            if (GamePauseState.IsPaused)
+            {
+                targetGain = 0.48f;
+                targetCutoff = 650f;
+                return;
+            }
+
+            if (cachedPlayerHealth != null && cachedPlayerHealth.IsDead)
+            {
+                targetGain = 0.40f;
+                targetCutoff = 520f;
+                return;
+            }
+
+            if (activeMood == MusicMood.Menu)
+            {
+                targetGain = 0.90f;
+                targetCutoff = 16000f;
+                return;
+            }
+
+            if (activeMood == MusicMood.Boss)
+            {
+                targetGain = 1.05f;
+                targetCutoff = 20000f;
+                return;
+            }
+
+            if (cachedWaveManager != null && cachedWaveManager.IsWaitingBetweenWaves)
+            {
+                targetGain = 0.74f;
+                targetCutoff = 1650f;
+                return;
+            }
+
+            targetGain = 0.95f;
+            targetCutoff = 18500f;
+        }
+
+        private void EvaluateMood(bool immediate)
+        {
+            Scene scene = SceneManager.GetActiveScene();
+            MusicMood desired;
+            if (IsMenuScene(scene))
+            {
+                desired = MusicMood.Menu;
+            }
+            else if (scene.name.Contains("Level02") && cachedWaveManager != null && cachedWaveManager.AllWavesCompleted)
+            {
+                // Peaceful atmospheric resolution after defeating the final campaign wave
+                desired = MusicMood.Menu;
+            }
+            else if (EnemyBoss.Current != null && EnemyBoss.Current.IsAlive && EnemyBoss.Current.gameObject.scene == scene)
+            {
+                desired = MusicMood.Boss;
+            }
+            else
+            {
+                desired = MusicMood.Combat;
+            }
+
+            if (moodInitialized && desired == activeMood && PrimarySource != null && PrimarySource.isPlaying)
+                return;
+
+            moodInitialized = true;
+            activeMood = desired;
+
+            AudioClip targetClip = ResolveClipForMood(desired);
+            if (targetClip == null) return;
+
+            SwitchToClip(targetClip, immediate ? 0f : (desired == MusicMood.Boss ? 1.15f : 1.75f));
+        }
+
+        private AudioClip ResolveClipForMood(MusicMood mood)
+        {
+            LoadAdaptiveClips();
+            return mood switch
+            {
+                MusicMood.Menu => menuClip != null ? menuClip : (combatClip != null ? combatClip : soundtrack),
+                MusicMood.Boss => bossClip != null ? bossClip : (combatClip != null ? combatClip : soundtrack),
+                _ => combatClip != null ? combatClip : (menuClip != null ? menuClip : soundtrack)
+            };
+        }
+
+        private void SwitchToClip(AudioClip clip, float fadeSeconds)
+        {
+            if (deckA == null || deckB == null || clip == null) return;
+
+            AudioSource current = PrimarySource;
+            if (current.clip == clip && current.isPlaying) return;
+
+            if (fadeSeconds <= 0.01f || !current.isPlaying)
+            {
+                current.clip = clip;
+                current.time = 0f;
+                current.Play();
+                AudioSource other = deckAIsPrimary ? deckB : deckA;
+                if (other.isPlaying) other.Stop();
+                crossfade = 1f;
+                ApplyGainAndFilters();
+                return;
+            }
+
+            // Flip primary deck and crossfade smoothly into the new theme
+            deckAIsPrimary = !deckAIsPrimary;
+            AudioSource incoming = PrimarySource;
+            incoming.clip = clip;
+            incoming.time = 0f;
+            incoming.volume = 0f;
+            incoming.Play();
+            crossfade = 0f;
+            crossfadeDuration = fadeSeconds;
+            ApplyGainAndFilters();
+        }
+
+        private void LoadAdaptiveClips()
+        {
+            if (menuClip != null && combatClip != null && bossClip != null) return;
+            PresentationAssetManifest manifest = PresentationAssetManifest.Load();
+            if (manifest == null) return;
+            if (menuClip == null) menuClip = manifest.MenuTheme;
+            if (combatClip == null) combatClip = manifest.CombatTheme;
+            if (bossClip == null) bossClip = manifest.BossTheme;
+        }
+
+        private void RefreshSceneRefs(Scene scene)
+        {
+            cachedWaveManager = null;
+            cachedPlayerHealth = null;
+            if (!scene.IsValid() || !scene.isLoaded || IsMenuScene(scene)) return;
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                if (cachedWaveManager == null) cachedWaveManager = root.GetComponentInChildren<WaveManager>(true);
+                if (cachedPlayerHealth == null) cachedPlayerHealth = root.GetComponentInChildren<PlayerHealth>(true);
+                if (cachedWaveManager != null && cachedPlayerHealth != null) break;
+            }
+        }
+
+        private static bool IsMenuScene(Scene scene)
+        {
+            if (!scene.IsValid()) return true;
+            return scene.name == "MainMenu" || scene.name == "SampleScene";
         }
 
         /// <summary>Authoring entry point used by the installer and the harness.</summary>
@@ -178,20 +381,16 @@ namespace JuegoTI.Audio
         {
             soundtrack = clip;
             volume = Mathf.Clamp01(level);
-            ApplyGain();
+            ApplyGainAndFilters();
         }
 
-        /// <summary>The future Pause/Audio Settings slider writes here. Fades are untouched by it.</summary>
+        /// <summary>Live audio slider target. Transition fades are untouched by it.</summary>
         public void SetUserVolume(float level)
         {
             volume = Mathf.Clamp01(level);
-            ApplyGain();
+            ApplyGainAndFilters();
         }
 
-        /// <summary>
-        /// Starts the level-exit fade: current transition gain → silence, over the authored (or given)
-        /// duration. The clip keeps playing underneath; only the multiplier moves.
-        /// </summary>
         public bool FadeOutForLevelCompletion(float seconds)
         {
             LevelExitFadeCount++;
@@ -204,7 +403,6 @@ namespace JuegoTI.Audio
             return FadeOutForLevelCompletion(levelExitFadeSeconds);
         }
 
-        /// <summary>Moves the transition multiplier smoothly to <paramref name="target"/> from wherever it is.</summary>
         public void FadeTransitionTo(float target, float seconds, float delaySeconds = 0f)
         {
             fadeFrom = transitionGain;
@@ -216,90 +414,101 @@ namespace JuegoTI.Audio
 
             if (fading) return;
             transitionGain = fadeTo;
-            ApplyGain();
+            ApplyGainAndFilters();
         }
 
-        /// <summary>
-        /// Called once when the portal accepts the player. It does not touch the gain: if the exit fade is
-        /// still running it simply finishes. It only records that the next scene load is the portal's
-        /// destination, so that load restores the bed instead of being treated as a retry.
-        /// </summary>
         public void BeginPortalTransition()
         {
             portalTransitionPending = true;
         }
 
-        /// <summary>Drops the multiplier straight back to 1 — normal gameplay loudness, no fade.</summary>
         public void RestoreNormalGain()
         {
             fading = false;
             transitionGain = 1f;
-            ApplyGain();
+            ApplyGainAndFilters();
         }
 
         private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             if (rejected || !ReferenceEquals(instance, this)) return;
 
+            RefreshSceneRefs(scene);
+
             if (portalTransitionPending)
             {
                 portalTransitionPending = false;
                 PortalRestoreCount++;
 
-                // Hold the bed at silence across the load and bring it back slowly, so the portal cue keeps
-                // the foreground for its own duration instead of being buried under an instant soundtrack.
                 fading = false;
                 transitionGain = 0f;
-                ApplyGain();
+                ApplyGainAndFilters();
+                EvaluateMood(immediate: true);
                 FadeTransitionTo(1f, portalRestoreFadeSeconds, portalRestoreGraceSeconds);
-                Debug.Log($"[Audio] '{scene.name}' loaded through the portal; the soundtrack returns over " +
-                    $"{portalRestoreFadeSeconds:F1}s after a {portalRestoreGraceSeconds:F1}s grace, from position " +
-                    $"{PlaybackPosition:F3}s.", this);
+                Debug.Log($"[Audio] '{scene.name}' loaded through the portal; soundtrack '{ClipName}' returns over " +
+                    $"{portalRestoreFadeSeconds:F1}s after a {portalRestoreGraceSeconds:F1}s grace.", this);
                 return;
             }
 
+            EvaluateMood(immediate: false);
+
             if (!fading && Mathf.Approximately(transitionGain, 1f)) return;
 
-            // A retry, a death reload or a level started directly from the editor: the game is in normal
-            // play again, so the multiplier returns to 1 rather than staying wherever the last run left it.
             SceneResetCount++;
             RestoreNormalGain();
         }
 
-        private void ApplyGain()
+        private void ApplyGainAndFilters()
         {
-            if (source == null) return;
-            source.volume = Mathf.Clamp01(volume * Mathf.Clamp01(transitionGain));
+            if (deckA == null || deckB == null) return;
+            float baseVol = Mathf.Clamp01(volume * Mathf.Clamp01(transitionGain) * contextGain);
+
+            // Equal-power crossfade keeps perceived loudness rock-steady while morphing between tracks
+            float primaryWeight = Mathf.Sin(Mathf.Clamp01(crossfade) * Mathf.PI * 0.5f);
+            float secondaryWeight = Mathf.Cos(Mathf.Clamp01(crossfade) * Mathf.PI * 0.5f);
+
+            AudioSource primary = PrimarySource;
+            AudioSource secondary = deckAIsPrimary ? deckB : deckA;
+
+            primary.volume = baseVol * primaryWeight;
+            secondary.volume = baseVol * secondaryWeight;
+
+            if (filterA != null) filterA.cutoffFrequency = currentCutoff;
+            if (filterB != null) filterB.cutoffFrequency = currentCutoff;
         }
 
         private void Build()
         {
-            if (rejected || source != null) return;
+            if (rejected || deckA != null) return;
 
-            if (soundtrack == null)
-            {
-                Debug.LogError("[Audio] MusicAudio has no soundtrack clip assigned; the bed stays silent.", this);
-                return;
-            }
+            deckA = CreateDeck("MusicSource", out filterA);
+            deckB = CreateDeck("MusicSourceB", out filterB);
+        }
 
-            var host = new GameObject("MusicSource");
+        private AudioSource CreateDeck(string deckName, out AudioLowPassFilter filter)
+        {
+            var host = new GameObject(deckName);
             host.transform.SetParent(transform, false);
 
-            source = host.AddComponent<AudioSource>();
-            source.playOnAwake = false;
-            source.clip = soundtrack;
-            source.loop = true;
-            source.volume = Mathf.Clamp01(volume * Mathf.Clamp01(transitionGain));
-            source.spatialBlend = 0f;      // 2D: position and listener movement cannot change it
-            source.dopplerLevel = 0f;      // nothing can bend its pitch
-            source.spatialize = false;
-            source.pitch = 1f;
-            source.priority = 0;           // the bed is never the first voice Unity throws away
-            source.mute = false;
-            source.bypassEffects = true;
-            source.bypassListenerEffects = true;
-            source.bypassReverbZones = true;
-            source.Play();
+            var src = host.AddComponent<AudioSource>();
+            src.playOnAwake = false;
+            src.loop = true;
+            src.volume = 0f;
+            src.spatialBlend = 0f;
+            src.dopplerLevel = 0f;
+            src.spatialize = false;
+            src.pitch = 1f;
+            src.priority = 0;
+            src.mute = false;
+            src.ignoreListenerPause = true;
+            src.bypassEffects = false; // enables warm AudioLowPassFilter for pause/inter-wave states
+            src.bypassListenerEffects = true;
+            src.bypassReverbZones = true;
+
+            filter = host.AddComponent<AudioLowPassFilter>();
+            filter.cutoffFrequency = 20000f;
+            filter.lowpassResonanceQ = 1f;
+            return src;
         }
     }
 }

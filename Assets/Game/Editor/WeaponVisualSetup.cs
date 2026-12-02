@@ -27,6 +27,11 @@ namespace JuegoTI.EditorTools
         // Height of the bore axis in weapon-local space. Barrel, brake, muzzle and flash all share it.
         private const float BoreY = .018f;
 
+        // Exact center of the open holographic reflex sight window & glowing aiming dot.
+        // WeaponFeelController aligns ADS to -SightCenterY so the dot sits dead-center on the camera ray.
+        public const float SightCenterY = .122f;
+        public const float SightCenterZ = -.048f;
+
         // Raised .025 and pushed .05 forward from the Phase 3 value (.22, -.20, .40): the grip,
         // trigger guard and magwell now clear the bottom of the frame instead of falling outside it,
         // and the optic still sits well below the reticle. FOV, sensitivity and aiming are untouched.
@@ -114,36 +119,45 @@ namespace JuegoTI.EditorTools
                 meshes["Wpn_Barrel"] = Save(mb, "Wpn_Barrel", report);
             }
 
-            // ---- Compact optic on the receiver rail ----
+            // ---- Open-frame holographic reflex optic (wide clear sight window for true ADS) ----
             {
                 var mb = new MeshBuilder();
-                Box(mb, c(0, .086f, -.055f), s(.042f, .020f, .064f), .0020f);       // mount
-                Box(mb, c(0, .098f, -.078f), s(.030f, .024f, .020f), .0015f);       // rear ring
-                Box(mb, c(0, .098f, -.024f), s(.030f, .024f, .020f), .0015f);       // front ring
+                // Low-profile Picatinny clamp & riser base (stays strictly below window floor at Y=0.097)
+                Box(mb, c(0, .0855f, -.048f), s(.044f, .013f, .072f), .0020f);       // rail mount base
+                Box(mb, c(0, .0935f, -.048f), s(.052f, .006f, .062f), .0015f);       // lower emitter deck
+                Box(mb, c(0, .0930f, -.016f), s(.038f, .010f, .016f), .0020f);       // front battery cap (low)
+                Box(mb, c(-.0245f, .0875f, -.058f), s(.006f, .009f, .018f), .0012f); // left adjustment pod
+                Box(mb, c(.0245f, .0875f, -.046f), s(.005f, .008f, .012f), .0012f);  // right clamp nut
 
-                var zs = new[] { -.088f, -.076f, -.060f, -.044f, -.028f, -.018f, -.012f };
-                var rs = new[] { .0200f, .0205f, .0205f, .0200f, .0205f, .0230f, .0235f };
-                var spine = new List<Vector3>();
-                var radii = new List<float>();
-                for (int i = 0; i < zs.Length; i++) { spine.Add(c(0, .116f, zs[i])); radii.Add(rs[i]); }
-                MeshGen.Tube(mb, spine, radii, 12, 1f, 13, 0f, true, true, 0f, 0f);
-
-                Box(mb, c(0, .140f, -.052f), s(.014f, .012f, .014f), .0015f);       // elevation turret
+                // Slim open protective hood framing a 5.4 cm x 4.7 cm unobstructed window centered at Y=0.122
+                Box(mb, c(-.0295f, .1215f, -.048f), s(.0046f, .048f, .044f), .0012f); // left wall
+                Box(mb, c(.0295f, .1215f, -.048f), s(.0046f, .048f, .044f), .0012f);  // right wall
+                Box(mb, c(0, .1475f, -.048f), s(.0636f, .0044f, .042f), .0012f);      // top hood arch
+                // Sleek angled upper corners
+                BoxR(mb, c(-.0248f, .1428f, -.048f), s(.0095f, .0042f, .040f), Quaternion.Euler(0f, 0f, 42f), .0008f);
+                BoxR(mb, c(.0248f, .1428f, -.048f), s(.0095f, .0042f, .040f), Quaternion.Euler(0f, 0f, -42f), .0008f);
                 meshes["Wpn_Optic"] = Save(mb, "Wpn_Optic", report);
 
+                // Wafer-thin transparent anti-reflective reflex glass filling only the open window
                 var glass = new MeshBuilder();
-                MeshGen.Tube(glass, MeshGen.Spine(c(0, .116f, -.086f), Vector3.forward, .004f, 1, Vector3.zero, 14, 0f),
-                    MeshGen.Radii(.0192f, .0192f, 1, 1f), 12, 1f, 14, 0f, true, true, 0f, 0f);
+                Box(glass, c(0, SightCenterY, SightCenterZ), s(.054f, .046f, .0010f), .0002f);
                 meshes["Wpn_OpticLens"] = Save(glass, "Wpn_OpticLens", report);
+
+                // 3D Holographic reticle centered exactly at (0, SightCenterY, SightCenterZ + 0.002):
+                // crisp center dot + open-top side/bottom brackets for effortless headshot tracking.
+                var ret = new MeshBuilder();
+                Box(ret, c(0, SightCenterY, SightCenterZ + .002f), s(.0020f, .0020f, .0006f), .0002f);           // center dot
+                Box(ret, c(-.0090f, SightCenterY, SightCenterZ + .002f), s(.0048f, .0009f, .0005f), .0001f);     // left tick
+                Box(ret, c(.0090f, SightCenterY, SightCenterZ + .002f), s(.0048f, .0009f, .0005f), .0001f);      // right tick
+                Box(ret, c(0, SightCenterY - .0090f, SightCenterZ + .002f), s(.0009f, .0048f, .0005f), .0001f);  // bottom tick
+                meshes["Wpn_OpticReticle"] = Save(ret, "Wpn_OpticReticle", report);
             }
 
-            // ---- Backup front sight on the handguard rail ----
+            // ---- Folded-down low-profile backup front sight (stays completely clear of the ADS sight line) ----
             {
                 var mb = new MeshBuilder();
-                Box(mb, c(0, .082f, .300f), s(.024f, .012f, .028f), .0020f);        // base
-                Box(mb, c(0, .098f, .300f), s(.005f, .022f, .005f), .0008f);        // post
-                Box(mb, c(-.011f, .092f, .300f), s(.004f, .014f, .004f), .0008f);   // left wing
-                Box(mb, c(.011f, .092f, .300f), s(.004f, .014f, .004f), .0008f);    // right wing
+                Box(mb, c(0, .0805f, .304f), s(.024f, .007f, .028f), .0015f);        // low folded base
+                Box(mb, c(0, .0840f, .292f), s(.016f, .0045f, .020f), .0010f);       // folded leaf flush with rail
                 meshes["Wpn_FrontSight"] = Save(mb, "Wpn_FrontSight", report);
             }
 
@@ -160,7 +174,7 @@ namespace JuegoTI.EditorTools
                 meshes["Wpn_Stock"] = Save(mb, "Wpn_Stock", report);
             }
 
-            // ---- Pistol grip: raked back into the lower receiver ----
+            // ---- Pistol grip + sleek angled foregrip under handguard ----
             {
                 var mb = new MeshBuilder();
                 BoxR(mb, c(0, -.066f, -.080f), s(.042f, .056f, .058f), Quaternion.Euler(12f, 0f, 0f), .0050f);
@@ -168,6 +182,9 @@ namespace JuegoTI.EditorTools
                 for (int i = 0; i < 3; i++)
                     BoxR(mb, c(0, -.058f - i * .018f, -.056f - i * .006f), s(.040f, .008f, .012f),
                         Quaternion.Euler(12f, 0f, 0f), .0015f);
+                // Angled tactical foregrip under handguard
+                Box(mb, c(0, -.024f, .210f), s(.036f, .012f, .112f), .0030f);
+                BoxR(mb, c(0, -.042f, .220f), s(.034f, .026f, .074f), Quaternion.Euler(-18f, 0f, 0f), .0040f);
                 meshes["Wpn_Grip"] = Save(mb, "Wpn_Grip", report);
             }
 
@@ -229,17 +246,73 @@ namespace JuegoTI.EditorTools
             // Near-black rubber for the recoil pad, floorplate and grip furniture.
             mats["Rubber"] = Lit("Wpn_Rubber", new Color(.085f, .085f, .090f), .16f, .00f,
                 new Color(.006f, .006f, .007f));
-            // Coated optic glass: smooth and near-dielectric, no emission bloom.
-            mats["Glass"] = Lit("Wpn_OpticGlass", new Color(.080f, .120f, .140f), .95f, .10f,
-                new Color(.014f, .024f, .028f));
+            // True see-through coated reflex optic glass (transparent URP Lit with subtle cool sheen)
+            mats["Glass"] = TransparentGlass("Wpn_OpticGlass", new Color(.22f, .72f, .88f, .085f));
+            // Vivid glowing holographic reticle material (URP Unlit, high contrast day & night)
+            mats["Reticle"] = UnlitReticle("Wpn_OpticReticle", new Color(1f, .34f, .16f, .96f));
 
             foreach (var kv in mats)
             {
                 var m = kv.Value;
-                report.AppendLine(string.Format("  material {0}: Lit metallic {1:F2} smoothness {2:F2} emission {3}",
-                    m.name, m.GetFloat("_Metallic"), m.GetFloat("_Smoothness"), m.IsKeywordEnabled("_EMISSION")));
+                report.AppendLine(string.Format("  material {0}: shader={1}", m.name, m.shader != null ? m.shader.name : "null"));
             }
             return mats;
+        }
+
+        private static Material TransparentGlass(string name, Color tint)
+        {
+            string path = MatFolder + "/" + name + ".mat";
+            var shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader == null) shader = Shader.Find("Standard");
+
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (mat == null)
+            {
+                mat = new Material(shader) { name = name };
+                AssetDatabase.CreateAsset(mat, path);
+            }
+            mat.shader = shader;
+            mat.SetColor("_BaseColor", tint);
+            if (mat.HasProperty("_Color")) mat.SetColor("_Color", tint);
+            mat.SetFloat("_Smoothness", .92f);
+            mat.SetFloat("_Metallic", .05f);
+            if (mat.HasProperty("_Surface")) mat.SetFloat("_Surface", 1f);
+            if (mat.HasProperty("_Blend")) mat.SetFloat("_Blend", 0f);
+            if (mat.HasProperty("_SrcBlend")) mat.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+            if (mat.HasProperty("_DstBlend")) mat.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+            if (mat.HasProperty("_ZWrite")) mat.SetFloat("_ZWrite", 0f);
+            if (mat.HasProperty("_Cull")) mat.SetFloat("_Cull", 0f);
+            mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            mat.DisableKeyword("_EMISSION");
+            mat.renderQueue = (int)RenderQueue.Transparent;
+            EditorUtility.SetDirty(mat);
+            return mat;
+        }
+
+        private static Material UnlitReticle(string name, Color color)
+        {
+            string path = MatFolder + "/" + name + ".mat";
+            var shader = Shader.Find("Universal Render Pipeline/Unlit");
+            if (shader == null) shader = Shader.Find("Universal Render Pipeline/Lit");
+
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (mat == null)
+            {
+                mat = new Material(shader) { name = name };
+                AssetDatabase.CreateAsset(mat, path);
+            }
+            mat.shader = shader;
+            mat.SetColor("_BaseColor", color);
+            if (mat.HasProperty("_Color")) mat.SetColor("_Color", color);
+            if (mat.HasProperty("_Surface")) mat.SetFloat("_Surface", 1f);
+            if (mat.HasProperty("_SrcBlend")) mat.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+            if (mat.HasProperty("_DstBlend")) mat.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+            if (mat.HasProperty("_ZWrite")) mat.SetFloat("_ZWrite", 0f);
+            if (mat.HasProperty("_Cull")) mat.SetFloat("_Cull", 0f);
+            mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            mat.renderQueue = (int)RenderQueue.Transparent + 5;
+            EditorUtility.SetDirty(mat);
+            return mat;
         }
 
         private static Material Lit(string name, Color baseColor, float smoothness, float metallic, Color emission)
@@ -307,6 +380,7 @@ namespace JuegoTI.EditorTools
                 Part(rifle, "Barrel", meshes["Wpn_Barrel"], mats["Steel"]);
                 Part(rifle, "Optic", meshes["Wpn_Optic"], mats["Gunmetal"]);
                 Part(rifle, "OpticLens", meshes["Wpn_OpticLens"], mats["Glass"]);
+                Part(rifle, "OpticReticle", meshes["Wpn_OpticReticle"], mats["Reticle"]);
                 Part(rifle, "FrontSight", meshes["Wpn_FrontSight"], mats["Gunmetal"]);
                 Part(rifle, "Stock", meshes["Wpn_Stock"], mats["Polymer"]);
                 Part(rifle, "Grip", meshes["Wpn_Grip"], mats["Polymer"]);

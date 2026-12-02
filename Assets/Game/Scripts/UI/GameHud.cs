@@ -6,6 +6,7 @@ using JuegoTI.Portal;
 using JuegoTI.Waves;
 using JuegoTI.World;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace JuegoTI.UI
@@ -68,6 +69,50 @@ namespace JuegoTI.UI
         private Text healthText, clockText, stateText, waveTitleText, waveDetailText, portalText, completionTitleText, completionDetailText;
         private GameObject deathOverlay, crosshair, wavePanel, portalPanel, completionBanner;
         private float nextRefresh;
+
+        // ---- Presentation polish runtime state --------------------------------------
+        private FpsPlayerController playerController;
+        private FpsInput playerInput;
+        private RectTransform crossLeft, crossRight, crossTop, crossBottom;
+        private Image[] crossImages;
+        private float crosshairSpread;
+        private Image[] hitMarkerLines;
+        private float hitMarkerTimer;
+        private Color hitMarkerColor = Color.white;
+        private Text hitPopupText;
+        private float hitPopupTimer;
+
+        private GameObject dashPanel;
+        private RectTransform dashFill;
+        private Image dashFillImage;
+        private Text dashStateText;
+        private const float DashTrackWidth = 178f;
+
+        private GameObject scorePanel;
+        private Text scoreValueText, comboText, fpsText;
+        private RectTransform comboFill;
+        private GameObject fpsPill;
+        private float fpsSmooth = 60f;
+
+        private GameObject noticeBanner;
+        private CanvasGroup noticeGroup;
+        private Text noticeText;
+        private Image noticeAccent;
+        private float noticeTimer;
+        private float noticeAlpha;
+
+        private GameObject portalWaypoint;
+        private RectTransform portalWaypointRect;
+        private Text portalWaypointText;
+
+        private Text deathStatsText;
+        private Button deathRetryButton;
+        private GameObject victoryOverlay;
+        private Text victoryStatsText;
+        private GameObject victoryNewRecordBadge;
+        private Button victoryReplayButton;
+        private bool victoryCardShown;
+        private bool victoryFreeRoam;
 
         // ---- Ammunition runtime state -------------------------------------------------
         private GameObject ammoPanel;
@@ -157,8 +202,12 @@ namespace JuegoTI.UI
         {
             if (health == null) health = GetComponent<PlayerHealth>();
             if (weapon == null) weapon = GetComponent<HitscanWeapon>();
+            playerController = GetComponent<FpsPlayerController>();
+            playerInput = GetComponent<FpsInput>();
             if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            var canvasObject = new GameObject("GameHudCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+            TacticalUiFactory.EnsureEventSystem();
+
+            var canvasObject = new GameObject("GameHudCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvasObject.transform.SetParent(transform, false); canvasObject.layer = 5;
             var canvas = canvasObject.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 20;
             var scaler = canvasObject.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
@@ -166,16 +215,21 @@ namespace JuegoTI.UI
             RectTransform root = canvasObject.GetComponent<RectTransform>();
 
             BuildHealthPanel(root);
+            BuildDashPanel(root);
             BuildAmmoPanel(root);
             BuildWavePanel(root);
             BuildPortalPanel(root);
             BuildClockPanel(root);
+            BuildScorePanel(root);
             BuildTimeHint(root);
             BuildCompletionBanner(root);
+            BuildTacticalNotice(root);
+            BuildPortalWaypoint(root);
             BuildCrosshair(root);
             BuildWaveCountdown(root);
             BuildBossBar(root);
             BuildDeathOverlay(root);
+            BuildVictoryOverlay(root);
 
             float current = health != null ? health.CurrentHealth : healthMax;
             float maximum = health != null ? health.MaxHealth : healthMax;
@@ -224,8 +278,10 @@ namespace JuegoTI.UI
             RectTransform waveRect = Panel("WavePanel", root, new Vector2(0,1), new Vector2(0,1), new Vector2(24,-24), new Vector2(230,76), PanelColor);
             wavePanel = waveRect.gameObject;
             Panel("WaveRule", waveRect, Vector2.zero, Vector2.zero, new Vector2(0,74), new Vector2(230,1), new Color(1f,1f,1f,.07f));
-            waveTitleText = Label("WaveTitle", waveRect, "WAVE 1/3", 18, new Vector2(16,-10), new Vector2(200,26), MutedColor);
-            waveDetailText = Label("WaveDetail", waveRect, "ENEMIES: 0", 22, new Vector2(16,-38), new Vector2(200,30), Color.white);
+            waveTitleText = Label("WaveTitle", waveRect, "OLEADA 1/3", 17, new Vector2(16,-10), new Vector2(200,26), MutedColor);
+            waveTitleText.fontStyle = FontStyle.Bold;
+            waveDetailText = Label("WaveDetail", waveRect, "ENEMIGOS: 0", 21, new Vector2(16,-38), new Vector2(200,30), Color.white);
+            waveDetailText.fontStyle = FontStyle.Bold;
         }
 
         private void BuildPortalPanel(RectTransform root)
@@ -233,7 +289,8 @@ namespace JuegoTI.UI
             RectTransform portalRect = Panel("PortalPanel", root, new Vector2(0,1), new Vector2(0,1), new Vector2(24,-108), new Vector2(230,54), PanelColor);
             portalPanel = portalRect.gameObject;
             Panel("PortalRule", portalRect, Vector2.zero, Vector2.zero, new Vector2(0,52), new Vector2(230,1), new Color(1f,1f,1f,.07f));
-            portalText = Label("PortalState", portalRect, "PORTAL LOCKED", 18, new Vector2(16,-13), new Vector2(200,30), new Color(.95f,.62f,.5f));
+            portalText = Label("PortalState", portalRect, "PORTAL BLOQUEADO", 16, new Vector2(16,-13), new Vector2(204,30), new Color(.95f,.62f,.5f));
+            portalText.fontStyle = FontStyle.Bold;
         }
 
         private void BuildClockPanel(RectTransform root)
@@ -241,13 +298,83 @@ namespace JuegoTI.UI
             RectTransform right = Panel("ClockPanel", root, new Vector2(1,1), new Vector2(1,1), new Vector2(-24,-24), new Vector2(220,82), PanelColor);
             Panel("ClockRule", right, Vector2.zero, Vector2.zero, new Vector2(0,80), new Vector2(220,1), new Color(1f,1f,1f,.07f));
             clockText = Label("GlobalTime", right, "09:00", 30, new Vector2(16,-7), new Vector2(190,42), Color.white);
-            stateText = Label("DayState", right, "Day", 16, new Vector2(16,-50), new Vector2(190,24), MutedColor);
+            clockText.fontStyle = FontStyle.Bold;
+            stateText = Label("DayState", right, "Día", 16, new Vector2(16,-50), new Vector2(190,24), MutedColor);
+        }
+
+        private void BuildScorePanel(RectTransform root)
+        {
+            RectTransform panel = Panel("ScorePanel", root, new Vector2(1,1), new Vector2(1,1), new Vector2(-24,-114), new Vector2(220,76), PanelColor);
+            scorePanel = panel.gameObject;
+            Panel("ScoreRule", panel, Vector2.zero, Vector2.zero, new Vector2(0,74), new Vector2(220,1), new Color(1f,1f,1f,.07f));
+            Panel("ScoreAccent", panel, Vector2.zero, Vector2.zero, new Vector2(217,0), new Vector2(3,76), TacticalUiFactory.AccentCyan);
+
+            Text title = Label("ScoreTitle", panel, "PUNTUACIÓN", 12, new Vector2(14,-8), new Vector2(115,18), MutedColor);
+            title.fontStyle = FontStyle.Bold;
+            comboText = Label("ComboValue", panel, string.Empty, 13, new Vector2(118,-8), new Vector2(88,18), TacticalUiFactory.AccentGold);
+            comboText.alignment = TextAnchor.MiddleRight;
+            comboText.fontStyle = FontStyle.Bold;
+
+            scoreValueText = Label("ScoreValue", panel, "0", 26, new Vector2(14,-26), new Vector2(192,32), Color.white);
+            scoreValueText.fontStyle = FontStyle.Bold;
+
+            RectTransform comboTrack = Panel("ComboTrack", panel, Vector2.zero, Vector2.zero, new Vector2(14,10), new Vector2(190,5), TrackColor);
+            comboFill = Panel("ComboFill", comboTrack, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(0,5), TacticalUiFactory.AccentGold);
+
+            // Optional FPS pill right beneath ScorePanel (controlled by GameSettings.ShowFps)
+            RectTransform fpsRect = Panel("FpsPill", root, new Vector2(1,1), new Vector2(1,1), new Vector2(-24,-196), new Vector2(112,26), PanelColor);
+            fpsPill = fpsRect.gameObject;
+            fpsText = Label("FpsValue", fpsRect, "60 FPS", 13, new Vector2(10,-3), new Vector2(92,20), TacticalUiFactory.AccentGreen);
+            fpsText.alignment = TextAnchor.MiddleCenter;
+            fpsText.fontStyle = FontStyle.Bold;
+            fpsPill.SetActive(GameSettings.ShowFps);
+        }
+
+        private void BuildDashPanel(RectTransform root)
+        {
+            RectTransform panel = Panel("DashPanel", root, Vector2.zero, Vector2.zero, new Vector2(30,146), new Vector2(214,36), PanelColor);
+            dashPanel = panel.gameObject;
+            Panel("DashAccent", panel, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(3,36), TacticalUiFactory.AccentCyan);
+            Text title = Label("DashTitle", panel, "ESQUIVA [Q / LB]", 11, new Vector2(12,-4), new Vector2(128,16), MutedColor);
+            title.fontStyle = FontStyle.Bold;
+            dashStateText = Label("DashState", panel, "LISTA", 11, new Vector2(138,-4), new Vector2(64,16), TacticalUiFactory.AccentCyan);
+            dashStateText.alignment = TextAnchor.MiddleRight;
+            dashStateText.fontStyle = FontStyle.Bold;
+
+            RectTransform track = Panel("DashTrack", panel, Vector2.zero, Vector2.zero, new Vector2(12,7), new Vector2(DashTrackWidth,6), TrackColor);
+            dashFill = Panel("DashFill", track, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(DashTrackWidth,6), TacticalUiFactory.AccentCyan);
+            dashFillImage = dashFill.GetComponent<Image>();
+        }
+
+        private void BuildTacticalNotice(RectTransform root)
+        {
+            RectTransform panel = Panel("TacticalNotice", root, new Vector2(.5f,1), new Vector2(.5f,1), new Vector2(0,-108), new Vector2(560,42), new Color(.022f,.030f,.046f,.92f));
+            noticeBanner = panel.gameObject;
+            noticeGroup = noticeBanner.AddComponent<CanvasGroup>();
+            noticeGroup.alpha = 0f;
+            noticeGroup.interactable = false;
+            noticeGroup.blocksRaycasts = false;
+            noticeAccent = Panel("NoticeAccent", panel, new Vector2(.5f,1), new Vector2(.5f,1), Vector2.zero, new Vector2(560,2), TacticalUiFactory.AccentCyan).GetComponent<Image>();
+            noticeText = CenteredLabel("NoticeText", panel, string.Empty, 16, Vector2.zero, new Vector2(536,34), Color.white);
+            noticeText.fontStyle = FontStyle.Bold;
+            noticeBanner.SetActive(false);
+        }
+
+        private void BuildPortalWaypoint(RectTransform root)
+        {
+            RectTransform wp = Panel("PortalWaypoint", root, new Vector2(.5f,.5f), new Vector2(.5f,.5f), Vector2.zero, new Vector2(146,32), new Color(.02f,.05f,.07f,.88f));
+            portalWaypoint = wp.gameObject;
+            portalWaypointRect = wp;
+            Panel("WpAccent", wp, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(3,32), TacticalUiFactory.AccentCyan);
+            portalWaypointText = CenteredLabel("WpText", wp, "PORTAL · 0m", 13, new Vector2(2,0), new Vector2(134,26), TacticalUiFactory.AccentCyan);
+            portalWaypointText.fontStyle = FontStyle.Bold;
+            portalWaypoint.SetActive(false);
         }
 
         private void BuildTimeHint(RectTransform root)
         {
-            RectTransform hint = Panel("TimeHint", root, new Vector2(.5f,0), new Vector2(.5f,0), new Vector2(0,22), new Vector2(370,38), PanelColor);
-            Text instructions = Label("Instruction", hint, "Mantén T para acelerar el tiempo", 18, new Vector2(10,-4), new Vector2(350,30), Color.white);
+            RectTransform hint = Panel("TimeHint", root, new Vector2(.5f,0), new Vector2(.5f,0), new Vector2(0,22), new Vector2(500,32), new Color(.024f,.031f,.043f,.72f));
+            Text instructions = Label("Instruction", hint, "[R] Recargar  ·  [Clic Der] Apuntar  ·  [Q] Esquivar  ·  [T] Tiempo  ·  [ESC] Pausa", 13, new Vector2(10,-3), new Vector2(480,26), new Color(.84f,.89f,.94f,.92f));
             instructions.alignment = TextAnchor.MiddleCenter;
         }
 
@@ -256,9 +383,10 @@ namespace JuegoTI.UI
             RectTransform banner = Panel("CompletionBanner", root, new Vector2(.5f,1), new Vector2(.5f,1), new Vector2(0,-24), new Vector2(420,84), new Color(.03f,.05f,.045f,.92f));
             completionBanner = banner.gameObject;
             Panel("CompletionRule", banner, Vector2.zero, Vector2.zero, new Vector2(0,82), new Vector2(420,1), new Color(.6f,1f,.7f,.35f));
-            completionTitleText = Label("CompletionTitle", banner, "DEMO COMPLETE", 28, new Vector2(20,-8), new Vector2(380,38), new Color(.6f,1f,.7f));
+            completionTitleText = Label("CompletionTitle", banner, "¡VICTORIA!", 28, new Vector2(20,-8), new Vector2(380,38), new Color(.6f,1f,.7f));
             completionTitleText.alignment = TextAnchor.MiddleCenter;
-            completionDetailText = Label("CompletionDetail", banner, "MVP COMPLETADO", 18, new Vector2(20,-46), new Vector2(380,28), MutedColor);
+            completionTitleText.fontStyle = FontStyle.Bold;
+            completionDetailText = Label("CompletionDetail", banner, "TODAS LAS OLEADAS SUPERADAS", 14, new Vector2(20,-48), new Vector2(380,26), MutedColor);
             completionDetailText.alignment = TextAnchor.MiddleCenter;
             completionBanner.SetActive(false);
         }
@@ -298,8 +426,34 @@ namespace JuegoTI.UI
             var cross = new GameObject("Crosshair", typeof(RectTransform)); cross.transform.SetParent(root, false); cross.layer = 5;
             var cr = cross.GetComponent<RectTransform>(); cr.anchorMin = cr.anchorMax = cr.pivot = new Vector2(.5f,.5f); cr.anchoredPosition = Vector2.zero; cr.sizeDelta = Vector2.zero;
             crosshair = cross;
-            CrossLine(cr, new Vector2(-7,0), new Vector2(5,2)); CrossLine(cr, new Vector2(7,0), new Vector2(5,2));
-            CrossLine(cr, new Vector2(0,-7), new Vector2(2,5)); CrossLine(cr, new Vector2(0,7), new Vector2(2,5));
+            crossLeft = CrossLine(cr, new Vector2(-8,0), new Vector2(6,2));
+            crossRight = CrossLine(cr, new Vector2(8,0), new Vector2(6,2));
+            crossBottom = CrossLine(cr, new Vector2(0,-8), new Vector2(2,6));
+            crossTop = CrossLine(cr, new Vector2(0,8), new Vector2(2,6));
+            RectTransform crossDot = CrossLine(cr, Vector2.zero, new Vector2(2,2)); // crisp center dot
+            crossImages = new[]
+            {
+                crossLeft.GetComponent<Image>(),
+                crossRight.GetComponent<Image>(),
+                crossBottom.GetComponent<Image>(),
+                crossTop.GetComponent<Image>(),
+                crossDot.GetComponent<Image>()
+            };
+
+            // Tactical diagonal hitmarker X
+            hitMarkerLines = new Image[4];
+            Vector2[] offsets = { new Vector2(-9, 9), new Vector2(9, 9), new Vector2(-9, -9), new Vector2(9, -9) };
+            float[] angles = { 45f, -45f, -45f, 45f };
+            for (int i = 0; i < 4; i++)
+            {
+                RectTransform hm = Panel("HitMark" + i, cr, new Vector2(.5f,.5f), new Vector2(.5f,.5f), offsets[i], new Vector2(8, 2.2f), new Color(1,1,1,0));
+                hm.localRotation = Quaternion.Euler(0f, 0f, angles[i]);
+                hitMarkerLines[i] = hm.GetComponent<Image>();
+            }
+
+            hitPopupText = CenteredLabel("HitPopup", cr, string.Empty, 15, new Vector2(54, -22), new Vector2(180, 26), TacticalUiFactory.AccentGold);
+            hitPopupText.fontStyle = FontStyle.Bold;
+            hitPopupText.color = new Color(1,1,1,0);
         }
 
         // Center-screen wave countdown. Sits above the crosshair so the aim point stays clear,
@@ -313,11 +467,11 @@ namespace JuegoTI.UI
             countdownGroup.alpha = 0f; countdownGroup.interactable = false; countdownGroup.blocksRaycasts = false;
 
             Panel("CountdownTopRule", panel, new Vector2(.5f,.5f), new Vector2(.5f,.5f), new Vector2(0,112), new Vector2(300,2), new Color(1f,.55f,.22f,.55f));
-            Text title = CenteredLabel("CountdownTitle", panel, "NEXT WAVE", 26, new Vector2(0,66), new Vector2(480,32), Color.white);
+            Text title = CenteredLabel("CountdownTitle", panel, "SIGUIENTE OLEADA", 26, new Vector2(0,66), new Vector2(480,32), Color.white);
             title.fontStyle = FontStyle.Bold;
             countdownNumberText = CenteredLabel("CountdownNumber", panel, "10", 96, new Vector2(0,2), new Vector2(480,132), new Color(1f,.62f,.24f));
             countdownNumberText.fontStyle = FontStyle.Bold;
-            CenteredLabel("CountdownSubtitle", panel, "PREPARE FOR COMBAT", 17, new Vector2(0,-66), new Vector2(480,26), MutedColor);
+            CenteredLabel("CountdownSubtitle", panel, "PREPÁRATE PARA EL COMBATE", 17, new Vector2(0,-66), new Vector2(480,26), MutedColor);
             Panel("CountdownBottomRule", panel, new Vector2(.5f,.5f), new Vector2(.5f,.5f), new Vector2(0,-100), new Vector2(300,2), new Color(1f,.55f,.22f,.55f));
 
             countdownRoot.SetActive(false);
@@ -364,14 +518,80 @@ namespace JuegoTI.UI
 
         private void BuildDeathOverlay(RectTransform root)
         {
-            RectTransform overlay = Panel("DeathOverlay", root, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, new Color(.025f,.018f,.03f,.88f));
+            RectTransform overlay = Panel("DeathOverlay", root, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, new Color(.025f,.015f,.028f,.88f));
             overlay.anchorMin = Vector2.zero; overlay.anchorMax = Vector2.one; overlay.offsetMin = overlay.offsetMax = Vector2.zero;
+            overlay.GetComponent<Image>().raycastTarget = true;
             deathOverlay = overlay.gameObject;
-            RectTransform card = Panel("DeathMessage", overlay, new Vector2(.5f,.5f), new Vector2(.5f,.5f), Vector2.zero, new Vector2(620,180), new Color(.05f,.035f,.045f,.98f));
-            Panel("DeathRule", card, Vector2.zero, Vector2.zero, new Vector2(0,178), new Vector2(620,2), new Color(1f,.65f,.59f,.35f));
-            Text title = Label("DeathTitle", card, "HAS MUERTO", 42, new Vector2(20,-25), new Vector2(580,65), new Color(1,.65f,.59f)); title.alignment = TextAnchor.MiddleCenter;
-            Text retry = Label("RetryInstruction", card, "Presiona R para reiniciar", 24, new Vector2(20,-103), new Vector2(580,40), Color.white); retry.alignment = TextAnchor.MiddleCenter;
+            RectTransform card = Panel("DeathMessage", overlay, new Vector2(.5f,.5f), new Vector2(.5f,.5f), Vector2.zero, new Vector2(580,290), new Color(.045f,.028f,.038f,.98f));
+            Panel("DeathRule", card, Vector2.zero, Vector2.zero, new Vector2(0,287), new Vector2(580,3), CriticalColor);
+            Text title = Label("DeathTitle", card, "HAS MUERTO", 42, new Vector2(20,-22), new Vector2(540,56), new Color(1,.62f,.56f));
+            title.alignment = TextAnchor.MiddleCenter;
+            title.fontStyle = FontStyle.Bold;
+
+            deathStatsText = Label("DeathStats", card, "Puntuación: 0  ·  Eliminados: 0", 16, new Vector2(20,-84), new Vector2(540,44), MutedColor);
+            deathStatsText.alignment = TextAnchor.MiddleCenter;
+
+            Text retry = Label("RetryInstruction", card, "Presiona [R] / [B] o elige una opción", 15, new Vector2(20,-134), new Vector2(540,26), Color.white);
+            retry.alignment = TextAnchor.MiddleCenter;
+
+            deathRetryButton = TacticalUiFactory.CreateTacticalButton("BtnDeathRetry", card, "REINTENTAR NIVEL [R]",
+                new Vector2(240f, 48f), TacticalUiFactory.AccentAmber, () => { if (health != null) health.RetryCurrentLevel(); }, 16);
+            var rRt = deathRetryButton.GetComponent<RectTransform>();
+            rRt.anchorMin = rRt.anchorMax = rRt.pivot = new Vector2(.5f, 0f);
+            rRt.anchoredPosition = new Vector2(-132f, 34f);
+
+            Button menuBtn = TacticalUiFactory.CreateTacticalButton("BtnDeathMenu", card, "MENÚ PRINCIPAL",
+                new Vector2(240f, 48f), TacticalUiFactory.AccentCrimson, ReturnToMainMenu, 16);
+            var mRt = menuBtn.GetComponent<RectTransform>();
+            mRt.anchorMin = mRt.anchorMax = mRt.pivot = new Vector2(.5f, 0f);
+            mRt.anchoredPosition = new Vector2(132f, 34f);
+
             deathOverlay.SetActive(false);
+        }
+
+        private void BuildVictoryOverlay(RectTransform root)
+        {
+            RectTransform overlay = Panel("VictoryOverlay", root, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, new Color(.014f,.024f,.022f,.82f));
+            overlay.anchorMin = Vector2.zero; overlay.anchorMax = Vector2.one; overlay.offsetMin = overlay.offsetMax = Vector2.zero;
+            overlay.GetComponent<Image>().raycastTarget = true;
+            victoryOverlay = overlay.gameObject;
+
+            RectTransform card = Panel("VictoryCard", overlay, new Vector2(.5f,.5f), new Vector2(.5f,.5f), Vector2.zero, new Vector2(640,420), new Color(.028f,.042f,.046f,.98f));
+            Panel("VictoryRule", card, Vector2.zero, Vector2.zero, new Vector2(0,417), new Vector2(640,3), HealthyColor);
+
+            Text title = Label("VictoryTitle", card, "¡VICTORIA!", 40, new Vector2(20,-22), new Vector2(600,52), HealthyColor);
+            title.alignment = TextAnchor.MiddleCenter;
+            title.fontStyle = FontStyle.Bold;
+
+            RectTransform badge = Panel("NewRecordBadge", card, new Vector2(.5f,1f), new Vector2(.5f,1f), new Vector2(0,-80), new Vector2(220,26), new Color(.22f,.17f,.04f,.95f));
+            victoryNewRecordBadge = badge.gameObject;
+            Text badgeTxt = CenteredLabel("BadgeText", badge, "★ NUEVO RÉCORD ★", 13, Vector2.zero, new Vector2(210,22), TacticalUiFactory.AccentGold);
+            badgeTxt.fontStyle = FontStyle.Bold;
+            victoryNewRecordBadge.SetActive(false);
+
+            victoryStatsText = Label("VictoryStats", card, string.Empty, 17, new Vector2(40,-116), new Vector2(560,156), Color.white);
+            victoryStatsText.alignment = TextAnchor.MiddleCenter;
+            victoryStatsText.lineSpacing = 1.35f;
+
+            victoryReplayButton = TacticalUiFactory.CreateTacticalButton("BtnVictoryReplay", card, "JUGAR DE NUEVO",
+                new Vector2(190f, 48f), HealthyColor, StartFreshCampaign, 15);
+            var rpRt = victoryReplayButton.GetComponent<RectTransform>();
+            rpRt.anchorMin = rpRt.anchorMax = rpRt.pivot = new Vector2(.5f, 0f);
+            rpRt.anchoredPosition = new Vector2(-202f, 34f);
+
+            Button freeRoamBtn = TacticalUiFactory.CreateTacticalButton("BtnFreeRoam", card, "SEGUIR EXPLORANDO",
+                new Vector2(200f, 48f), TacticalUiFactory.AccentCyan, EnterVictoryFreeRoam, 14);
+            var frRt = freeRoamBtn.GetComponent<RectTransform>();
+            frRt.anchorMin = frRt.anchorMax = frRt.pivot = new Vector2(.5f, 0f);
+            frRt.anchoredPosition = new Vector2(0f, 34f);
+
+            Button menuBtn = TacticalUiFactory.CreateTacticalButton("BtnVictoryMenu", card, "MENÚ PRINCIPAL",
+                new Vector2(190f, 48f), AccentColor, ReturnToMainMenu, 15);
+            var vmRt = menuBtn.GetComponent<RectTransform>();
+            vmRt.anchorMin = vmRt.anchorMax = vmRt.pivot = new Vector2(.5f, 0f);
+            vmRt.anchoredPosition = new Vector2(202f, 34f);
+
+            victoryOverlay.SetActive(false);
         }
 
         private void OnEnable()
@@ -385,10 +605,20 @@ namespace JuegoTI.UI
             }
             if (waveManager != null) { waveManager.StateChanged -= RefreshWave; waveManager.StateChanged += RefreshWave; }
             if (portal != null) { portal.StateChanged -= RefreshPortal; portal.StateChanged += RefreshPortal; }
-            if (weapon != null) { weapon.AmmoChanged -= RefreshAmmo; weapon.AmmoChanged += RefreshAmmo; }
+            if (weapon != null)
+            {
+                weapon.AmmoChanged -= RefreshAmmo;
+                weapon.AmmoChanged += RefreshAmmo;
+                weapon.ShotResolved -= OnShotResolved;
+                weapon.ShotResolved += OnShotResolved;
+            }
             // Event-driven, so a boss spawning or dying updates the bar on the same frame instead of on a poll.
             EnemyBoss.RegistryChanged -= RefreshBoss;
             EnemyBoss.RegistryChanged += RefreshBoss;
+            CombatSupplyDirector.TacticalNotice -= ShowTacticalNotice;
+            CombatSupplyDirector.TacticalNotice += ShowTacticalNotice;
+            GameSettings.SettingsChanged -= OnSettingsChanged;
+            GameSettings.SettingsChanged += OnSettingsChanged;
         }
 
         private void Start()
@@ -401,20 +631,28 @@ namespace JuegoTI.UI
             RefreshWave();
             RefreshPortal();
             RefreshBoss();
+            RefreshScore();
+            OnSettingsChanged();
         }
 
         private void Update()
         {
             AnimateHealthBar();
             AnimateAmmo();
+            AnimateDash();
+            AnimateCrosshairAndHitmarker();
+            AnimateNotice();
+            AnimatePortalWaypoint();
             AnimateCountdown();
             AnimateBossBar();
+            AnimateScoreAndFps();
             if (Time.unscaledTime >= nextRefresh)
             {
                 RefreshClock();
                 RefreshWave();
                 RefreshPortal();
                 RefreshBoss();
+                RefreshScore();
                 nextRefresh = Time.unscaledTime + .1f;
             }
         }
@@ -458,7 +696,25 @@ namespace JuegoTI.UI
             if (GameSession.Instance == null || clock == null) return;
             // Local 24-hour presentation of a monotonic absolute clock: 1440 -> 00:00, 1980 -> 09:00.
             clockText.text = GameSession.FormatClock(GameSession.Instance.CurrentTime);
-            stateText.text = clock.VisualStateName;
+            stateText.text = LocalizeDayState(clock.VisualStateName);
+        }
+
+        private static string LocalizeDayState(string raw)
+        {
+            return raw switch
+            {
+                "Day" => "Día",
+                "Afternoon" => "Tarde",
+                "Sunset" => "Atardecer",
+                "Twilight" => "Crepúsculo",
+                "Night" => "Noche",
+                "LateNight" => "Noche Cerrada",
+                "DeepNight" => "Madrugada",
+                "PreDawn" => "Pre-Amanecer",
+                "Dawn" => "Amanecer",
+                "Morning" => "Mañana",
+                _ => raw ?? string.Empty
+            };
         }
 
         public void RefreshWave()
@@ -473,20 +729,20 @@ namespace JuegoTI.UI
             wavePanel.SetActive(true);
             if (waveManager.AllWavesCompleted)
             {
-                waveTitleText.text = $"WAVE {waveManager.TotalWaveCount}/{waveManager.TotalWaveCount}";
-                waveDetailText.text = "AREA CLEARED";
+                waveTitleText.text = $"OLEADA {waveManager.TotalWaveCount}/{waveManager.TotalWaveCount}";
+                waveDetailText.text = "¡ÁREA DESPEJADA!";
             }
             else if (waveManager.IsWaitingBetweenWaves)
             {
                 int nextWave = Mathf.Min(waveManager.TotalWaveCount, waveManager.CurrentWaveNumber + 1);
-                waveTitleText.text = $"WAVE {nextWave}/{waveManager.TotalWaveCount}";
-                waveDetailText.text = "NEXT WAVE...";
+                waveTitleText.text = $"OLEADA {nextWave}/{waveManager.TotalWaveCount}";
+                waveDetailText.text = "SIGUIENTE OLEADA...";
             }
             else
             {
                 int waveNum = Mathf.Max(1, waveManager.CurrentWaveNumber);
-                waveTitleText.text = $"WAVE {waveNum}/{waveManager.TotalWaveCount}";
-                waveDetailText.text = $"ENEMIES: {waveManager.EnemiesAlive}";
+                waveTitleText.text = $"OLEADA {waveNum}/{waveManager.TotalWaveCount}";
+                waveDetailText.text = $"ENEMIGOS: {waveManager.EnemiesAlive}";
             }
             RefreshCompletion();
         }
@@ -503,7 +759,7 @@ namespace JuegoTI.UI
             }
             portalPanel.SetActive(true);
             bool unlocked = portal.IsUnlocked;
-            string value = portal.HasConsumedEntry ? "PORTAL ENTERED" : unlocked ? "PORTAL OPEN" : "PORTAL LOCKED";
+            string value = portal.HasConsumedEntry ? "PORTAL CRUZADO" : unlocked ? "PORTAL ABIERTO" : "PORTAL BLOQUEADO";
             if (portalText.text != value)
             {
                 portalText.text = value;
@@ -517,6 +773,12 @@ namespace JuegoTI.UI
             if (completionBanner == null) return;
             bool visible = finalLevel && waveManager != null && waveManager.AllWavesCompleted;
             if (completionBanner.activeSelf != visible) completionBanner.SetActive(visible);
+
+            if (visible && !victoryCardShown && !victoryFreeRoam && victoryOverlay != null)
+            {
+                victoryCardShown = true;
+                ShowVictorySummary();
+            }
         }
 
         // Authoritative health only: PlayerHealth raises this on every change (damage, heal, death, retry).
@@ -556,6 +818,8 @@ namespace JuegoTI.UI
             if (weapon == null) return;
             weapon.AmmoChanged -= RefreshAmmo;
             weapon.AmmoChanged += RefreshAmmo;
+            weapon.ShotResolved -= OnShotResolved;
+            weapon.ShotResolved += OnShotResolved;
             RefreshAmmo(weapon.Magazine, weapon.Reserve);
             ammoFillFraction = weapon.MagazineFraction;
             if (ammoFill != null) ammoFill.sizeDelta = new Vector2(AmmoTrackWidth * ammoFillFraction, ammoFill.sizeDelta.y);
@@ -854,21 +1118,292 @@ namespace JuegoTI.UI
 
         private void ShowDeath()
         {
+            GamePauseState.SetCursorOverlayActive(true);
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            if (deathStatsText != null)
+            {
+                GameSession s = GameSession.Instance;
+                int waveNum = waveManager != null ? Mathf.Max(1, waveManager.CurrentWaveNumber) : 1;
+                int waveTot = waveManager != null ? Mathf.Max(1, waveManager.TotalWaveCount) : 3;
+                int sc = s != null ? s.Score : 0;
+                int kills = s != null ? s.TotalKills : 0;
+                deathStatsText.text = $"Oleada {waveNum}/{waveTot}  ·  Eliminados: {kills}  ·  Puntuación: {sc:N0}";
+            }
             deathOverlay.SetActive(true);
             crosshair.SetActive(false);
             // Kill the countdown instantly rather than fading it: a death must never leave a live timer on screen.
             countdownAlpha = 0f; countdownSeconds = -1;
             if (countdownGroup != null) countdownGroup.alpha = 0f;
             if (countdownRoot != null) countdownRoot.SetActive(false);
+            if (deathRetryButton != null && EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(deathRetryButton.gameObject);
+        }
+
+        private void ShowVictorySummary()
+        {
+            if (victoryOverlay == null) return;
+            GamePauseState.SetCursorOverlayActive(true);
+            if (playerInput != null) playerInput.SetCursorCaptured(false);
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+
+            GameSession s = GameSession.Instance;
+            int sc = s != null ? s.Score : 0;
+            int kills = s != null ? s.TotalKills : 0;
+            int crits = s != null ? s.HeadshotKills : 0;
+            int bosses = s != null ? s.BossesDefeated : 0;
+            float acc = s != null ? s.AccuracyPercent : 0f;
+            string elapsed = s != null ? GameSession.FormatElapsed(s.RunElapsedSeconds) : "00:00";
+
+            if (victoryNewRecordBadge != null) victoryNewRecordBadge.SetActive(s != null && s.IsNewHighScore && sc > 0);
+            if (victoryStatsText != null)
+            {
+                victoryStatsText.text =
+                    $"PUNTUACIÓN FINAL:  {sc:N0}   (RÉCORD: {GameSettings.HighScore:N0})\n" +
+                    $"ENEMIGOS ELIMINADOS:  {kills}   ·   JEFES:  {bosses}\n" +
+                    $"DISPAROS CRÍTICOS:  {crits}   ·   PRECISIÓN:  {acc:0.0}%\n" +
+                    $"TIEMPO TOTAL:  {elapsed}   ·   DIFICULTAD:  {GameSettings.DifficultyDisplayName(GameSettings.Difficulty)}";
+            }
+
+            victoryOverlay.SetActive(true);
+            if (crosshair != null) crosshair.SetActive(false);
+            if (victoryReplayButton != null && EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(victoryReplayButton.gameObject);
+        }
+
+        private void EnterVictoryFreeRoam()
+        {
+            victoryFreeRoam = true;
+            if (victoryOverlay != null) victoryOverlay.SetActive(false);
+            GamePauseState.SetCursorOverlayActive(false);
+            if (crosshair != null) crosshair.SetActive(true);
+            if (playerInput != null) playerInput.SetCursorCaptured(true);
+        }
+
+        private void StartFreshCampaign()
+        {
+            GamePauseState.Reset();
+            GameSession.GetOrCreate().ResetForNewRun(GameSession.NewRunTime);
+            SceneTransitionService.GetOrCreate().BeginTransition(GameSettings.Level01ScenePath, GameSession.DayStartTime, "VictoryReplay");
+        }
+
+        private void ReturnToMainMenu()
+        {
+            GamePauseState.Reset();
+            if (!SceneTransitionService.GetOrCreate().BeginMenuTransition(GameSettings.MainMenuScenePath, "HudReturnMenu"))
+            {
+                UnityEngine.SceneManagement.SceneManager.LoadScene(GameSettings.MainMenuScenePath);
+            }
+        }
+
+        // ---- New presentation & combat feedback helpers -------------------------------------
+
+        private void OnShotResolved(ShotResolution shot)
+        {
+            crosshairSpread = Mathf.Min(18f, crosshairSpread + (playerController != null && playerController.IsAiming ? 4f : 9f));
+            if (!shot.HitEnemy) return;
+
+            hitMarkerTimer = shot.KilledEnemy ? 0.24f : 0.16f;
+            hitMarkerColor = shot.KilledEnemy
+                ? CriticalColor
+                : shot.IsHeadshot
+                    ? TacticalUiFactory.AccentGold
+                    : Color.white;
+
+            if (hitPopupText != null && (shot.KilledEnemy || shot.IsHeadshot))
+            {
+                hitPopupTimer = 0.85f;
+                if (shot.KilledEnemy && shot.IsBoss)
+                {
+                    hitPopupText.text = $"¡JEFE DERROTADO! +{shot.PointsAwarded}";
+                    hitPopupText.color = TacticalUiFactory.AccentGold;
+                }
+                else if (shot.KilledEnemy && shot.IsHeadshot)
+                {
+                    hitPopupText.text = $"¡CRÍTICO! +{shot.PointsAwarded}";
+                    hitPopupText.color = TacticalUiFactory.AccentGold;
+                }
+                else if (shot.KilledEnemy)
+                {
+                    hitPopupText.text = $"+{shot.PointsAwarded}";
+                    hitPopupText.color = Color.white;
+                }
+                else
+                {
+                    hitPopupText.text = "¡CRÍTICO!";
+                    hitPopupText.color = TacticalUiFactory.AccentGold;
+                }
+            }
+        }
+
+        private void ShowTacticalNotice(string message, Color color)
+        {
+            if (noticeBanner == null || noticeText == null) return;
+            noticeText.text = message;
+            noticeText.color = Color.Lerp(color, Color.white, 0.35f);
+            if (noticeAccent != null) noticeAccent.color = color;
+            noticeTimer = 3.4f;
+            noticeBanner.SetActive(true);
+        }
+
+        private void OnSettingsChanged()
+        {
+            if (fpsPill != null) fpsPill.SetActive(GameSettings.ShowFps);
+        }
+
+        private void RefreshScore()
+        {
+            if (scoreValueText == null || GameSession.Instance == null) return;
+            GameSession s = GameSession.Instance;
+            scoreValueText.text = s.Score.ToString("N0");
+            if (comboText != null)
+            {
+                comboText.text = s.ComboMultiplier > 1 ? $"COMBO x{s.ComboMultiplier}" : string.Empty;
+            }
+        }
+
+        private void AnimateScoreAndFps()
+        {
+            if (comboFill != null && GameSession.Instance != null)
+            {
+                float frac = GameSession.Instance.ComboRemainingFraction;
+                comboFill.sizeDelta = new Vector2(190f * frac, comboFill.sizeDelta.y);
+            }
+
+            if (fpsPill != null && fpsPill.activeSelf && fpsText != null)
+            {
+                float inst = Time.unscaledDeltaTime > 0.0001f ? 1f / Time.unscaledDeltaTime : 60f;
+                fpsSmooth = Mathf.Lerp(fpsSmooth, inst, Time.unscaledDeltaTime * 5f);
+                fpsText.text = $"{Mathf.RoundToInt(fpsSmooth)} FPS";
+            }
+        }
+
+        private void AnimateDash()
+        {
+            if (dashFill == null || playerController == null) return;
+            float frac = playerController.DashCooldownFraction;
+            dashFill.sizeDelta = new Vector2(DashTrackWidth * frac, dashFill.sizeDelta.y);
+            bool ready = playerController.IsDashReady;
+            Color col = ready ? TacticalUiFactory.AccentCyan : CautionColor;
+            if (dashFillImage != null) dashFillImage.color = col;
+            if (dashStateText != null)
+            {
+                dashStateText.text = ready ? "LISTA" : $"{playerController.DashCooldownRemaining:0.0}s";
+                dashStateText.color = col;
+            }
+        }
+
+        private void AnimateCrosshairAndHitmarker()
+        {
+            float dt = Time.unscaledDeltaTime;
+            float aimBlend = playerController != null ? playerController.AimBlend : 0f;
+            float moveSpread = playerController != null ? playerController.NormalizedMoveSpeed * 7f : 0f;
+            float aimFactor = Mathf.Lerp(1f, 0.35f, aimBlend);
+            crosshairSpread = Mathf.MoveTowards(crosshairSpread, 0f, dt * 36f);
+            float gap = (7f + moveSpread + crosshairSpread) * aimFactor;
+
+            if (crossLeft != null) crossLeft.anchoredPosition = new Vector2(-gap, 0f);
+            if (crossRight != null) crossRight.anchoredPosition = new Vector2(gap, 0f);
+            if (crossTop != null) crossTop.anchoredPosition = new Vector2(0f, gap);
+            if (crossBottom != null) crossBottom.anchoredPosition = new Vector2(0f, -gap);
+
+            // Fade out the 2D HUD crosshair smoothly in ADS so the 3D holographic reflex sight takes over cleanly
+            if (crossImages != null)
+            {
+                float hudCrossAlpha = 0.85f * (1f - Mathf.SmoothStep(0.25f, 0.85f, aimBlend));
+                Color c = new Color(1f, 1f, 1f, hudCrossAlpha);
+                for (int i = 0; i < crossImages.Length; i++)
+                    if (crossImages[i] != null) crossImages[i].color = c;
+            }
+
+            if (hitMarkerLines != null)
+            {
+                hitMarkerTimer = Mathf.MoveTowards(hitMarkerTimer, 0f, dt);
+                float a = Mathf.Clamp01(hitMarkerTimer / 0.14f);
+                Color c = new Color(hitMarkerColor.r, hitMarkerColor.g, hitMarkerColor.b, a);
+                for (int i = 0; i < hitMarkerLines.Length; i++)
+                    if (hitMarkerLines[i] != null) hitMarkerLines[i].color = c;
+            }
+
+            if (hitPopupText != null)
+            {
+                if (hitPopupTimer > 0f)
+                {
+                    hitPopupTimer = Mathf.MoveTowards(hitPopupTimer, 0f, dt);
+                    float t = 1f - Mathf.Clamp01(hitPopupTimer / 0.85f);
+                    Color c = hitPopupText.color;
+                    hitPopupText.color = new Color(c.r, c.g, c.b, Mathf.Clamp01(hitPopupTimer / 0.35f));
+                    hitPopupText.rectTransform.anchoredPosition = new Vector2(54f, -22f + t * 24f);
+                }
+                else if (hitPopupText.color.a > 0f)
+                {
+                    Color c = hitPopupText.color;
+                    hitPopupText.color = new Color(c.r, c.g, c.b, 0f);
+                }
+            }
+        }
+
+        private void AnimateNotice()
+        {
+            if (noticeBanner == null || noticeGroup == null) return;
+            float dt = Time.unscaledDeltaTime;
+            if (noticeTimer > 0f) noticeTimer = Mathf.Max(0f, noticeTimer - dt);
+            float target = noticeTimer > 0f ? 1f : 0f;
+            noticeAlpha = Mathf.MoveTowards(noticeAlpha, target, dt * 3.5f);
+            noticeGroup.alpha = noticeAlpha;
+            bool vis = noticeAlpha > 0.01f;
+            if (noticeBanner.activeSelf != vis) noticeBanner.SetActive(vis);
+            if (vis)
+            {
+                float targetY = (BossBarVisible || CompletionVisible) ? -108f : -24f;
+                var rt = noticeBanner.GetComponent<RectTransform>();
+                rt.anchoredPosition = new Vector2(0f, Mathf.Lerp(rt.anchoredPosition.y, targetY, 1f - Mathf.Exp(-14f * dt)));
+            }
+        }
+
+        private void AnimatePortalWaypoint()
+        {
+            if (portalWaypoint == null) return;
+            bool active = portal != null && portal.IsUnlocked && !portal.HasConsumedEntry
+                && (health == null || !health.IsDead) && !GamePauseState.IsPaused;
+            if (!active)
+            {
+                if (portalWaypoint.activeSelf) portalWaypoint.SetActive(false);
+                return;
+            }
+
+            Camera cam = playerController != null ? playerController.GameplayCamera : Camera.main;
+            if (cam == null) { portalWaypoint.SetActive(false); return; }
+
+            Vector3 worldTarget = portal.transform.position + Vector3.up * 2.4f;
+            float dist = Vector3.Distance(cam.transform.position, portal.transform.position);
+            Vector3 vp = cam.WorldToViewportPoint(worldTarget);
+            bool behind = vp.z < 0f;
+            if (behind)
+            {
+                vp.x = 1f - vp.x;
+                vp.y = 0.08f;
+            }
+
+            float x = (Mathf.Clamp(vp.x, 0.08f, 0.92f) - 0.5f) * 1280f;
+            float y = (Mathf.Clamp(vp.y, 0.14f, 0.84f) - 0.5f) * 720f;
+            portalWaypointRect.anchoredPosition = new Vector2(x, y);
+            string arrow = behind ? "▼ " : vp.x < 0.1f ? "◄ " : vp.x > 0.9f ? "► " : "◆ ";
+            portalWaypointText.text = $"{arrow}PORTAL · {Mathf.RoundToInt(dist)}m";
+            if (!portalWaypoint.activeSelf) portalWaypoint.SetActive(true);
         }
 
         private void OnDisable()
         {
             if (health != null) { health.HealthChanged -= RefreshHealth; health.Died -= ShowDeath; }
-            if (weapon != null) weapon.AmmoChanged -= RefreshAmmo;
+            if (weapon != null) { weapon.AmmoChanged -= RefreshAmmo; weapon.ShotResolved -= OnShotResolved; }
             if (waveManager != null) waveManager.StateChanged -= RefreshWave;
             if (portal != null) portal.StateChanged -= RefreshPortal;
             EnemyBoss.RegistryChanged -= RefreshBoss;
+            CombatSupplyDirector.TacticalNotice -= ShowTacticalNotice;
+            GameSettings.SettingsChanged -= OnSettingsChanged;
+            GamePauseState.SetCursorOverlayActive(false);
             DetachBoss();
         }
 
@@ -898,10 +1433,11 @@ namespace JuegoTI.UI
             return text;
         }
 
-        private void CrossLine(RectTransform parent, Vector2 position, Vector2 size)
+        private RectTransform CrossLine(RectTransform parent, Vector2 position, Vector2 size)
         {
             var line = Panel("Line", parent, new Vector2(.5f,.5f), new Vector2(.5f,.5f), position, size, new Color(1,1,1,.85f));
             var outline = line.gameObject.AddComponent<Outline>(); outline.effectColor = new Color(0,0,0,.8f); outline.effectDistance = Vector2.one;
+            return line;
         }
     }
 }
